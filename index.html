@@ -461,7 +461,7 @@ function loadAll(){S.partial=[];return Promise.all([api('orders.list'),api('menu
 function badge(){var n=S.orders.filter(function(o){return o.status==='new'}).length,b=$('#bdo');if(b){b.textContent=n;b.classList.toggle('show',n>0)}var nb=bkNew().length,bb=$('#bdb');if(bb){bb.textContent=nb;bb.classList.toggle('show',nb>0)}
 // дзвіночок і назва вкладки браузера = непрочитані події; на «Клієнтах» і «Відгуках» — непрочитані події цих розділів
 var U=evUnread(),cnt=function(t){return U.filter(function(e){return t.indexOf(e.type)>-1}).length},put=function(sel,k){var x=$(sel);if(x){x.textContent=k>99?'99+':k;x.classList.toggle('show',k>0)}};
-put('#bdc',cnt(['client','gift','gift_used','welcome','admin_msg','marketing']));put('#bdr',cnt(['rating','rating_comment']));put('#bell',U.length);
+put('#bdr',revUnseen());put('#bell',U.length);
 document.title=(U.length?'('+U.length+') ':'')+'Coffee AI — адмін'}
 
 /* ===== Огляд ===== */
@@ -632,7 +632,7 @@ return '<div class="card"><h3>Інформація про заклад <span cla
 
 /* ===== Рендер та події ===== */
 var VIEWS={overview:vOverview,orders:vOrders,menu:vMenu,clients:vClients,reviews:vReviews,loyalty:vLoyalty,posts:vPosts,bookings:vBookings,setup:vSetup};
-function nav(){$('#nav').innerHTML='<div class="logo"><i style="position:relative">☕<span class="steam"></span><span class="steam"></span><span class="steam"></span></i><b>Coffee AI</b></div>'+NAV.map(function(n){return '<a class="nv'+(S.view===n[0]?' on':'')+'" title="'+n[1]+'" href="#'+n[0]+'">'+ic(n[2])+'<span>'+n[1]+'</span>'+(n[0]==='orders'?'<span class="bd" id="bdo"></span>':n[0]==='bookings'?'<span class="bd" id="bdb" title="Нові заявки на бронювання"></span>':n[0]==='clients'?'<span class="bd" id="bdc" title="Нові події клієнтів"></span>':n[0]==='reviews'?'<span class="bd" id="bdr" title="Нові оцінки"></span>':'')+'</a>'}).join('')+'<div class="sp"></div><div class="shop"><b>Coffee AI</b><span class="muted">вул. Кавова, 7, Київ</span><div class="live"><span class="dot"></span>'+(CFG.apiBase?'на зв’язку з ботом':'демо-режим')+'</div></div><a class="nv" title="Вийти" href="#out" id="out">'+'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg><span>Вийти</span></a>';badge()}
+function nav(){$('#nav').innerHTML='<div class="logo"><i style="position:relative">☕<span class="steam"></span><span class="steam"></span><span class="steam"></span></i><b>Coffee AI</b></div>'+NAV.map(function(n){return '<a class="nv'+(S.view===n[0]?' on':'')+'" title="'+n[1]+'" href="#'+n[0]+'">'+ic(n[2])+'<span>'+n[1]+'</span>'+(n[0]==='orders'?'<span class="bd" id="bdo"></span>':n[0]==='bookings'?'<span class="bd" id="bdb" title="Нові заявки на бронювання"></span>':n[0]==='reviews'?'<span class="bd" id="bdr" title="Нові оцінки"></span>':'')+'</a>'}).join('')+'<div class="sp"></div><div class="shop"><b>Coffee AI</b><span class="muted">вул. Кавова, 7, Київ</span><div class="live"><span class="dot"></span>'+(CFG.apiBase?'на зв’язку з ботом':'демо-режим')+'</div></div><a class="nv" title="Вийти" href="#out" id="out">'+'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg><span>Вийти</span></a>';badge()}
 function render(keepScroll){var y=window.scrollY,v=$('#view'),f=VIEWS[S.view]||vOverview;Promise.resolve(f()).then(function(h){v.innerHTML=h;v.classList.remove('view');void v.offsetWidth;v.classList.add('view');window.scrollTo(0,keepScroll?y:0);nav();if(S.view==='overview'&&!keepScroll)countUp();$('#cr').textContent=(NAV.filter(function(n){return n[0]===S.view})[0]||NAV[0])[1]});}
 function route(){var h=location.hash.replace('#','');if(h==='out')return;S.view=VIEWS[h]?h:'overview';render()}
 window.addEventListener('hashchange',route);
@@ -753,6 +753,11 @@ paintTools();
 var LIVE={tick:0,known:{},init:false,fresh:{},pending:false,busyO:false,busyR:false,off:false};
 function evRead(){var v=0;try{v=+localStorage.getItem('ca_ev_read')||0}catch(e){}return v}
 function evSeen(){try{return JSON.parse(localStorage.getItem('ca_ev_seen')||'{}')||{}}catch(e){return {}}}
+// «Відгуки»: лічильник = оцінки, що прийшли після останнього відкриття вкладки (час — у localStorage цього пристрою, ключ ratingsSeenAt).
+// Поки вкладка «Відгуки» відкрита, усе нове одразу вважається переглянутим.
+function revSeenAt(){var v=0;try{v=+localStorage.getItem('ratingsSeenAt')||0}catch(e){}return v}
+function revMarkSeen(){try{localStorage.setItem('ratingsSeenAt',String(Date.now()))}catch(e){}}
+function revUnseen(){if(S.view==='reviews'&&!$('#app').hidden){revMarkSeen();return 0}var t=revSeenAt();if(!t){revMarkSeen();return 0}return (S.events||[]).filter(function(e){return (e.type==='rating'||e.type==='rating_comment')&&Date.parse(e.at)>t}).length}
 function evUnread(){var r=evRead(),sn=evSeen();return (S.events||[]).filter(function(e){return Date.parse(e.at)>r&&!sn[e.id]})}
 function evMarkAll(){try{localStorage.setItem('ca_ev_read',String(Date.now()));localStorage.setItem('ca_ev_seen','{}')}catch(e){}badge();if(!$('#evp').hidden)evPanel(true)}
 function evMarkOne(id){var sn=evSeen();sn[id]=1;var k=Object.keys(sn);if(k.length>400)k.slice(0,k.length-400).forEach(function(x){delete sn[x]});try{localStorage.setItem('ca_ev_seen',JSON.stringify(sn))}catch(e){}}

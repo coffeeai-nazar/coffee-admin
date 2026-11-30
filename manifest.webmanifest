@@ -1,0 +1,17 @@
+{
+  "name": "Coffee AI адмін",
+  "short_name": "Coffee AI адмін",
+  "description": "Замовлення, бронювання, меню і відгуки Coffee AI",
+  "lang": "uk",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#120E0B",
+  "theme_color": "#120E0B",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

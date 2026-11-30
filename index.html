@@ -4,6 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
+<!-- «Додати на головний екран»: маніфест + іконки (service worker немає) -->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#120E0B">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Coffee AI адмін">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <title>Coffee AI Admin</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;700;800&family=Space+Grotesk:wght@500;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
@@ -71,6 +80,18 @@ h1,h2,h3{font-family:var(--disp);margin:0;letter-spacing:-.01em;font-weight:700}
 .fresh-row{background:rgba(227,168,87,.10)!important;border-radius:10px;animation:flash 2.4s ease-out}
 tr.fresh-row td{background:rgba(227,168,87,.10)}
 #netbar{position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:80;background:var(--bad);color:#fff;padding:9px 18px;border-radius:999px;font-weight:600;font-size:13.5px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.bkk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}.bkk .card{padding:14px 16px;display:flex;flex-direction:column;gap:4px}.bkk b{font:700 26px var(--disp)}
+.bkgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:18px;align-items:start}
+.bkts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.bkt{border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--panel2);min-height:84px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.bkt.busy{border-color:rgba(227,168,87,.45)}.bkt-h{display:flex;justify-content:space-between;align-items:baseline;gap:6px}.bkt-h b{font:700 15px var(--disp)}.bkt-h span{font-size:12px;color:var(--muted);white-space:nowrap}
+.bkc{display:block;width:100%;text-align:left;border-radius:8px;padding:5px 8px;font:600 12px var(--body);border:1px solid;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:none}
+.bkc.st-new{color:var(--warn);border-color:rgba(232,176,74,.5);background:rgba(232,176,74,.12)}.bkc.st-ok{color:var(--ok);border-color:rgba(123,196,127,.5);background:rgba(123,196,127,.12)}.bkc.st-x{color:var(--bad);border-color:rgba(224,103,90,.35);background:rgba(224,103,90,.06);opacity:.6;text-decoration:line-through}
+.bkc.sel,.bkr.sel{box-shadow:0 0 0 2px var(--accent)}.bkr.sel{border-radius:10px}
+.bkleg{display:flex;flex-wrap:wrap;gap:12px;font:500 12px var(--body);color:var(--muted)}.bkleg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.bkd{margin-top:18px;border-color:var(--accent)}.bkf{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin:14px 0}.bkf>div{background:var(--panel2);border-radius:10px;padding:10px 12px;min-width:0;word-break:break-word}.bkf span{display:block;font-size:12px;color:var(--muted);margin-bottom:2px}.bkf .wide{grid-column:1/-1}
+@media(max-width:900px){.bkgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.bkts{grid-template-columns:repeat(2,minmax(0,1fr))}.bkk{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .rvb{display:flex;align-items:center;gap:8px;font-size:13px;margin:4px 0}.rvb .bar{flex:1;height:8px;border-radius:999px;background:var(--panel2);overflow:hidden}.rvb .bar i{display:block;height:100%;background:var(--accent)}
 .gsw+.tb-r{margin-left:0}
 .ibt{position:relative;width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--panel);display:grid;place-items:center;color:var(--muted);transition:all .2s}
@@ -352,6 +373,66 @@ table tbody tr:hover td:first-child{box-shadow:inset 3px 0 var(--accent)}
 .apv .add{margin-left:auto;width:30px;height:30px;border-radius:calc(var(--r) - 4px);background:var(--pac);color:var(--pacx);display:grid;place-items:center;font:700 18px Onest;flex:none}.apv.tiles .add{margin:6px 0 0 auto}
 .apv .cart{background:var(--pac);color:var(--pacx);border-radius:var(--r);padding:13px;font:600 14px Onest;display:flex;justify-content:space-between;margin-top:10px}
 .apv .nav{display:flex;justify-content:space-around;margin-top:12px;padding-top:10px;border-top:1px solid var(--pline);font:500 11px Onest;color:var(--pmut)}.apv .nav .on{color:var(--pac)}
+/* ===== Телефон і планшет (≤800px): нижня панель, один стовпчик, великі кнопки. Десктоп цей блок не зачіпає. ===== */
+.nv-more{display:none}
+#msh{position:fixed;inset:0;z-index:60;background:rgba(5,3,2,.55);display:flex;align-items:flex-end;animation:fd .2s}
+#msh .shb{width:100%;background:var(--panel);border-top:1px solid var(--line);border-radius:20px 20px 0 0;padding:14px max(14px,env(safe-area-inset-left,0px)) calc(14px + env(safe-area-inset-bottom,0px));display:grid;gap:8px;animation:up .25s cubic-bezier(.2,.8,.2,1)}
+#msh a,#msh button{display:flex;align-items:center;gap:12px;min-height:50px;padding:0 16px;border-radius:14px;color:var(--text);background:var(--panel2);border:1px solid var(--line);font:600 15px var(--body);text-decoration:none;width:100%;text-align:left}
+#msh a.on{color:var(--accent);border-color:var(--accent)}#msh svg{width:20px;height:20px;flex:none}
+@media (max-width:800px){
+  html,body{overflow-x:hidden}
+  #app{grid-template-columns:minmax(0,1fr)!important}
+  nav.side{position:fixed!important;left:0;right:0;bottom:0;top:auto!important;height:auto!important;z-index:40!important;flex-direction:row;justify-content:space-around;align-items:stretch;gap:0;padding:6px max(6px,env(safe-area-inset-left,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-right,0px))!important;border-right:0;border-top:1px solid var(--line);overflow:visible!important;background:var(--navbg2);backdrop-filter:blur(12px)}
+  nav.side .logo,nav.side .sp,nav.side .shop,nav.side .nv-x{display:none!important}
+  nav.side .nv{display:flex!important;flex:1 1 0;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;width:auto!important;min-height:54px;padding:6px 2px!important;font-size:11px;font-family:var(--body);border-radius:12px;background:none;border:0;color:var(--muted);animation:none}
+  nav.side .nv.on{color:var(--accent);background:rgba(227,168,87,.12)}
+  nav.side .nv svg{width:22px;height:22px}
+  nav.side .nv>span:not(.bd){display:block!important;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  nav.side .nv.on::before{display:none}
+  nav.side .nv.nv-x{display:none!important}
+  nav.side .nv[href="#orders"]{order:1}nav.side .nv[href="#bookings"]{order:2}nav.side .nv[href="#menu"]{order:3}nav.side .nv[href="#reviews"]{order:4}nav.side .nv-more{order:5}
+  .col .empty{padding:14px 10px}
+  nav.side .nv .bd{position:absolute;top:2px;left:calc(50% + 6px);right:auto;min-width:18px;height:18px;font-size:11px;padding:0 5px}
+  main{padding:0 max(14px,env(safe-area-inset-left,0px)) calc(96px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-right,0px))!important}
+  .tbar{gap:8px;padding:max(10px,env(safe-area-inset-top,0px)) 0 10px;margin-bottom:6px}.tbar .gsw,.tbar .me{display:none!important}
+  .crumb{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}.tb-r{gap:6px;margin-left:auto}.ibt{width:40px;height:40px}
+  .evp{position:fixed;left:8px;right:8px;top:62px;width:auto;max-height:70vh}
+  .top{gap:10px;margin-bottom:16px}.top h1{font-size:26px}
+  input,select,textarea{font-size:16px!important;max-width:100%}
+  .btn{min-height:44px}.btn.sm{min-height:40px;padding:8px 14px;font-size:14px}
+  .chip{min-height:38px;padding:8px 14px}
+  .sw{width:52px;height:32px}.sw::after{top:3px;left:3px;width:24px;height:24px}.sw.on::after{transform:translateX(20px)}
+  .two,.g2,.g3,.g21,.g12{grid-template-columns:minmax(0,1fr)!important}
+  #view .row{flex-wrap:wrap;min-width:0}
+  #view .line{flex-wrap:wrap}#view .line>div:first-child{min-width:0;flex:1 1 200px}
+  #view .card{min-width:0}#view .card *{max-width:100%}
+  .md{width:100%!important;max-width:100%;max-height:92vh;border-radius:20px 20px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px))}
+  .ov{place-items:end center;padding:0}
+  /* Замовлення: колонки одна під одною, великі кнопки в картці */
+  .kan{grid-template-columns:minmax(0,1fr)!important;overflow:visible}
+  .col{min-height:0}
+  .oc .acts{gap:8px}.oc .acts .btn,.oc .acts button{min-height:44px;flex:1 1 calc(50% - 8px);justify-content:center;font-size:14px}
+  /* Таблиці (меню, клієнти, розсилки) → картки */
+  #view .tw{overflow:visible;border:0;background:none}
+  #view table{min-width:0!important;display:block}#view thead{display:none}#view tbody{display:block}
+  #view tbody tr{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+  #view tbody td{display:block;padding:0!important;border:0!important;text-align:left!important;font-size:14px;max-width:100%!important}
+  #view tbody td:first-child{flex:1 1 100%}
+  #view[data-view="menu"] tbody td:nth-child(4){margin-left:auto}
+  #view[data-view="clients"] tbody td:nth-child(n+2)::before,#view[data-view="posts"] tbody td:nth-child(n+3)::before{color:var(--muted);font-size:12px;margin-right:4px}
+  #view[data-view="clients"] td:nth-child(2)::before{content:"Штампи"}#view[data-view="clients"] td:nth-child(3)::before{content:"Бали"}#view[data-view="clients"] td:nth-child(4)::before{content:"Замовлень"}#view[data-view="clients"] td:nth-child(5)::before{content:"Витрачено"}#view[data-view="clients"] td:nth-child(6)::before{content:"Останнє:"}
+  #view[data-view="posts"] tbody td:nth-child(2){flex:1 1 100%;order:-1}#view[data-view="posts"] td:nth-child(3)::before{content:"Кому"}#view[data-view="posts"] td:nth-child(4)::before{content:"Доставлено"}#view[data-view="posts"] td:nth-child(5)::before{content:"Кліків"}
+  /* Бронювання: картка броні — знизу на всю ширину, над нижньою панеллю */
+  .bkd{position:fixed!important;left:0;right:0;bottom:calc(66px + env(safe-area-inset-bottom,0px));z-index:35;margin:0!important;max-height:min(70vh,640px);overflow:auto;border-radius:20px 20px 0 0!important;box-shadow:0 -20px 50px rgba(0,0,0,.5);padding:16px!important}
+  .bkd .btn{flex:1 1 calc(50% - 8px);justify-content:center}
+  .bkd .bkf{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bkc{min-height:34px;font-size:13px}
+  /* Вхід: форма вгорі, щоб клавіатура не перекривала кнопку */
+  #login{place-items:start center;padding:max(24px,env(safe-area-inset-top,0px)) 16px 24px;overflow:auto}
+  .lg{padding:26px 20px;margin-top:4vh}
+  .eye{width:44px;height:44px}
+}
+@media (max-width:380px){nav.side .nv{font-size:10px}.top h1{font-size:23px}.bkd .bkf{grid-template-columns:minmax(0,1fr)}}
 </style>
 <div id="login">
   <form class="lg" id="lf" autocomplete="off">
@@ -359,7 +440,7 @@ table tbody tr:hover td:first-child{box-shadow:inset 3px 0 var(--accent)}
     <h2>Вхід для адміністратора</h2>
     <p class="muted sm">Керуйте замовленнями, меню, лояльністю та розсилками в одному місці.</p>
     <label for="pw">Пароль</label>
-    <div class="pwr"><input class="in" id="pw" type="password" placeholder="Введіть пароль" autofocus><button type="button" class="eye" id="eye" title="Показати пароль" aria-label="Показати пароль" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+    <div class="pwr"><input class="in" id="pw" type="password" placeholder="Введіть пароль" autofocus autocomplete="current-password" enterkeyhint="go" autocapitalize="off" spellcheck="false"><button type="button" class="eye" id="eye" title="Показати пароль" aria-label="Показати пароль" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
     <div id="lerr" class="xs" style="color:var(--bad);min-height:18px;margin-top:6px"></div>
     <button class="btn" style="width:100%;justify-content:center;margin-top:8px" type="submit">Увійти</button>
     <div class="demo-tag" id="dtag">Демо-режим: підійде будь-який пароль, дані умовні.</div>
@@ -437,6 +518,8 @@ case 'clients.list':return clone(DB.clients);
 case 'clients.bonus':DB.clients.forEach(function(c){if(c.id===d.id)c.bonus=Math.max(0,c.bonus+d.delta)});return {ok:true};
 case 'clients.message':return {ok:true};
 case 'loyalty.get':return clone(DB.loy);
+case 'addons.get':return clone(DB.addons||ADD0);
+case 'addons.save':DB.addons=clone(d.addons);return Object.assign({ok:true},clone(d.addons));
 case 'loyalty.save':DB.loy=clone(d.loy);return {ok:true};
 case 'settings.get':return clone(DB.cfg);
 case 'settings.save':DB.cfg=clone(d.cfg);return {ok:true};
@@ -457,7 +540,7 @@ function closeModal(){$('#ov').hidden=true;$('#md').innerHTML=''}
 function lvlBadge(l){if(l==null||l==='')return '';return '<span class="badge '+(l==='Свій'?'gold':l==='Постійний'?'info':'')+'">'+esc(l)+'</span>'}
 function tgl(on,act,id,gold){return '<button type="button" class="sw'+(on?' on':'')+(gold?' gold':'')+'" data-act="'+act+'"'+(id!=null?' data-id="'+id+'"':'')+' aria-pressed="'+(on?'true':'false')+'"></button>'}
 function safe(a,fb){return api(a).then(function(r){if(r&&r.ok===false)throw 0;return r}).catch(function(){S.partial=(S.partial||[]);S.partial.push(a);return fb()})}
-function loadAll(){S.partial=[];return Promise.all([api('orders.list'),api('menu.list'),safe('clients.list',function(){return []}),safe('posts.list',function(){return []}),safe('bookings.list',function(){return []}),safe('settings.get',function(){return demo('settings.get')}),safe('loyalty.get',function(){return demo('loyalty.get')}),CFG.apiBase?api('events.list').catch(function(){return null}):Promise.resolve(null)]).then(function(r){if(r[7])evLoad(r[7]);S.orders=r[0];S.menu=r[1];S.clients=r[2];S.posts=r[3];S.bookings=r[4];S.cfg=r[5];S.loy=r[6];if(S.partial.length)setTimeout(function(){toast('Підключені: замовлення й меню. Решта розділів — поки без даних')},800)})}
+function loadAll(){S.partial=[];return Promise.all([api('orders.list'),api('menu.list'),safe('clients.list',function(){return []}),safe('posts.list',function(){return []}),safe('bookings.list',function(){return []}),safe('settings.get',function(){return demo('settings.get')}),safe('loyalty.get',function(){return demo('loyalty.get')}),CFG.apiBase?api('events.list').catch(function(){return null}):Promise.resolve(null),CFG.apiBase?api('addons.get').catch(function(){return null}):Promise.resolve(demo('addons.get'))]).then(function(r){if(r[7])evLoad(r[7]);S.addons=r[8]&&Array.isArray(r[8].list)?{list:r[8].list,cats:r[8].cats||[]}:clone(ADD0);S.orders=r[0];S.menu=r[1];S.clients=r[2];S.posts=r[3];S.bookings=r[4];S.cfg=r[5];S.loy=r[6];if(S.partial.length)setTimeout(function(){toast('Підключені: замовлення й меню. Решта розділів — поки без даних')},800)})}
 function badge(){var n=S.orders.filter(function(o){return o.status==='new'}).length,b=$('#bdo');if(b){b.textContent=n;b.classList.toggle('show',n>0)}var nb=bkNew().length,bb=$('#bdb');if(bb){bb.textContent=nb;bb.classList.toggle('show',nb>0)}
 // дзвіночок і назва вкладки браузера = непрочитані події; на «Клієнтах» і «Відгуках» — непрочитані події цих розділів
 var U=evUnread(),cnt=function(t){return U.filter(function(e){return t.indexOf(e.type)>-1}).length},put=function(sel,k){var x=$(sel);if(x){x.textContent=k>99?'99+':k;x.classList.toggle('show',k>0)}};
@@ -506,8 +589,20 @@ function setOrder(id,to){return api('orders.status',{id:id,status:to}).then(func
 /* ===== Меню ===== */
 function vMenu(){var cats=['Усі'].concat(S.menu.map(function(m){return m.cat}).filter(function(c,i,a){return a.indexOf(c)===i}));var q=S.menuQ.toLowerCase();var l=S.menu.filter(function(m){return (S.menuCat==='Усі'||(S.menuCat==='__stop'?m.stop:m.cat===S.menuCat))&&(!q||m.name.toLowerCase().indexOf(q)>-1)});var stops=S.menu.filter(function(m){return m.stop}).length;
 return '<div class="top"><div><h1>Меню</h1><div class="sub">'+S.menu.length+' позицій'+(stops?' · <span style="color:var(--bad)">у стоп-листі: '+stops+'</span>':'')+'</div></div><button class="btn" data-act="madd">+ Нова позиція</button></div><div class="row" style="margin-bottom:16px"><input class="in" id="mq" style="max-width:280px" placeholder="Пошук за назвою…" value="'+esc(S.menuQ)+'"><div class="chips">'+cats.map(function(c){return '<button class="chip'+(S.menuCat===c?' on':'')+'" data-act="mcat" data-id="'+esc(c)+'">'+esc(c)+'</button>'}).join('')+(stops?'<button class="chip'+(S.menuCat==='__stop'?' on':'')+'" data-act="mcat" data-id="__stop">⛔ Стоп-лист ('+stops+')</button>':'')+'</div></div>'
-+'<div class="tw"><table><thead><tr><th>Позиція</th><th>Категорія</th><th class="r">Ціна</th><th>В наявності</th><th></th></tr></thead><tbody>'+(l.length?l.map(function(m){return '<tr class="clk" data-act="medit" data-id="'+m.id+'"><td><div class="row" style="flex-wrap:nowrap;gap:12px">'+thumb(m)+'<div><b style="font-weight:600">'+esc(m.name)+'</b>'+(m.pop?' <span class="badge gold">⭐ Популярне</span>':'')+(m.stop?' <span class="badge bad">Стоп</span>':'')+'</div></div></td><td class="muted">'+esc(m.cat)+'</td><td class="r">'+money(m.price)+'</td><td>'+tgl(!m.stop,'mstop',m.id)+'</td><td class="r"><button class="btn ghost sm" data-act="medit" data-id="'+m.id+'">Редагувати</button></td></tr>'}).join(''):'<tr><td colspan="5" class="empty">Нічого не знайдено</td></tr>')+'</tbody></table></div>'}
++'<div class="tw"><table><thead><tr><th>Позиція</th><th>Категорія</th><th class="r">Ціна</th><th>В наявності</th><th></th></tr></thead><tbody>'+(l.length?l.map(function(m){return '<tr class="clk" data-act="medit" data-id="'+m.id+'"><td><div class="row" style="flex-wrap:nowrap;gap:12px">'+thumb(m)+'<div><b style="font-weight:600">'+esc(m.name)+'</b>'+(m.pop?' <span class="badge gold">⭐ Популярне</span>':'')+(m.stop?' <span class="badge bad">Стоп</span>':'')+'</div></div></td><td class="muted">'+esc(m.cat)+'</td><td class="r">'+money(m.price)+'</td><td>'+tgl(!m.stop,'mstop',m.id)+'</td><td class="r"><button class="btn ghost sm" data-act="medit" data-id="'+m.id+'">Редагувати</button></td></tr>'}).join(''):'<tr><td colspan="5" class="empty">Нічого не знайдено</td></tr>')+'</tbody></table></div>'+addonsCard()}
 var CATS0=['Кава','Чай та какао','Холодні напої','Десерти','Їжа'];
+/* ===== Добавки (сиропи, додатковий шот…): довідник у Coffee_AI_Settings «addons», для позиції — колонка «addons» (null = за категорією, [] = без добавок, [id] = лише ці) ===== */
+var ADD0={list:[{id:'caramel',name:'Карамельний сироп',price:15,on:true},{id:'vanilla',name:'Ванільний сироп',price:15,on:true},{id:'hazelnut',name:'Сироп лісовий горіх',price:15,on:true},{id:'shot',name:'Подвійний еспресо (додатковий шот)',price:30,on:true},{id:'cream',name:'Збиті вершки',price:20,on:true}],cats:['Кава','Чай та какао','Холодні напої']};
+function addonsCard(){var A=S.addons||clone(ADD0),cats=allCats();
+return '<div class="card" style="margin-top:18px"><h3>Добавки <span class="muted" style="font:500 13px var(--body)">· сиропи, додатковий шот тощо — клієнт може обрати кілька</span></h3>'
++(A.list.length?A.list.map(function(a,i){return '<div style="display:flex;gap:8px;align-items:center;margin-bottom:8px"><input class="in" data-ad="'+i+'" data-k="name" placeholder="Назва" maxlength="40" value="'+esc(a.name)+'" style="flex:1;min-width:0"><div class="row" style="gap:6px;flex-wrap:nowrap;align-items:center"><span class="muted">+</span><input class="in" type="number" min="0" max="1000" data-ad="'+i+'" data-k="price" value="'+(+a.price||0)+'" style="width:90px"><span class="muted">₴</span></div>'+tgl(a.on!==false,'adon',i)+'<button type="button" class="btn bad sm" data-act="addel" data-id="'+i+'" aria-label="Видалити">✕</button></div>'}).join(''):'<div class="muted" style="margin-bottom:10px">Добавок ще немає</div>')
++'<button type="button" class="chip" data-act="adadd">+ Додати добавку</button>'
++'<div class="xs muted" style="margin:14px 0 8px">За замовчуванням добавки доступні в категоріях:</div><div class="chips">'+cats.map(function(c){return '<button type="button" class="chip'+(A.cats.indexOf(c)>-1?' on':'')+'" data-act="adcat" data-id="'+esc(c)+'">'+esc(c)+'</button>'}).join('')+'</div>'
++'<p class="xs muted" style="margin:8px 0 14px">Для окремої позиції це можна змінити в її картці: «Редагувати» → «Добавки до цієї позиції». Вимкнена добавка не показується клієнтам.</p>'
++'<button type="button" class="btn" data-act="adsave">Зберегти добавки</button></div>'}
+function addonsField(m){var A=(S.addons||ADD0).list,mode=m.addons==null?'def':(m.addons.length?'pick':'none'),byCat=((S.addons||ADD0).cats||[]).indexOf(m.cat)>-1;
+return '<div class="fld"><label>Добавки до цієї позиції</label><div class="chips">'+[['def','За категорією · '+(byCat?'так':'ні')],['none','Без добавок'],['pick','Вибрати']].map(function(x){return '<button type="button" class="chip'+(mode===x[0]?' on':'')+'" data-act="madm" data-id="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div>'
++(mode==='pick'?'<div class="chips" style="margin-top:8px">'+A.map(function(a){var on=m.addons.indexOf(a.id)>-1;return '<button type="button" class="chip'+(on?' on':'')+'" data-act="madx" data-id="'+esc(a.id)+'">'+(on?'✓ ':'')+esc(a.name)+' · '+(+a.price||0)+' ₴'+(a.on===false?' (вимкнена)':'')+'</button>'}).join('')+'</div>':'')+'</div>'}
 function allCats(){var r=CATS0.slice();S.menu.forEach(function(m){if(r.indexOf(m.cat)<0)r.push(m.cat)});return r}
 function thumb(m,big){var sz=big?96:44;return '<span style="width:'+sz+'px;height:'+sz+'px;border-radius:'+(big?16:12)+'px;flex:none;overflow:hidden;display:block;background:'+(m.photo?'#2A1E16':'radial-gradient(circle at 50% 52%,#F4E3C8 0 12%,#C18D5E 13% 22%,#6A4330 23% 25%,#FBF7F1 26% 36%,rgba(0,0,0,.1) 37% 38%,transparent 39%),#2A1E16')+'">'+(m.photo?'<img alt="" src="'+esc(m.photo)+'" style="width:100%;height:100%;object-fit:cover;display:block">':'')+'</span>'}
 function menuPrev(m){var acc='#E3A857',sz=(m.sizes||[]).filter(function(x){return x.l}),mk=(m.milks||[]).filter(function(x){return x.l});
@@ -532,7 +627,7 @@ modal('<div class="row" style="justify-content:space-between;margin-bottom:16px"
 +'<div class="two"><div class="fld"><label>Категорія</label><select class="in" id="f_c">'+cats.map(function(c){return '<option value="'+esc(c)+'"'+(m.cat===c?' selected':'')+'>'+esc(c)+'</option>'}).join('')+'<option value="__new">＋ Нова категорія…</option></select><input class="in" id="f_cn" data-ef="catnew" placeholder="Назва нової категорії" style="display:none;margin-top:8px"></div><div class="fld"><label>Ціна, грн</label><input class="in" type="number" min="0" data-ef="price" value="'+esc(m.price)+'"></div></div>'
 +'<div class="fld"><label>Опис</label><textarea class="in" data-ef="desc" style="min-height:70px">'+esc(m.desc)+'</textarea></div><div class="fld"><label>Склад</label><input class="in" data-ef="comp" placeholder="еспресо, молоко" value="'+esc(m.comp)+'"></div>'
 +'<div class="fld"><label>Об’єм (доплата за варіант)</label><div id="szr">'+optRows(m.sizes,'so')+'</div><button type="button" class="btn ghost sm" data-act="oadd" data-key="sizes" style="justify-self:start">+ Додати об’єм</button></div>'
-+'<div class="fld"><label>Молоко / добавки</label><div id="mkr">'+optRows(m.milks,'mo')+'</div><button type="button" class="btn ghost sm" data-act="oadd" data-key="milks" style="justify-self:start">+ Додати варіант</button></div>'
++'<div class="fld"><label>Молоко</label><div id="mkr">'+optRows(m.milks,'mo')+'</div><button type="button" class="btn ghost sm" data-act="oadd" data-key="milks" style="justify-self:start">+ Додати варіант</button></div>'+addonsField(m)
 +'<div class="fld"><label>Харчова цінність · на порцію</label><div class="nut"><div><span>Калорії, ккал</span><input class="in" type="number" min="0" data-ef="kcal" value="'+esc(m.kcal)+'"></div><div><span>Білки, г</span><input class="in" type="number" min="0" data-ef="prot" value="'+esc(m.prot)+'"></div><div><span>Жири, г</span><input class="in" type="number" min="0" data-ef="fat" value="'+esc(m.fat)+'"></div><div><span>Вуглеводи, г</span><input class="in" type="number" min="0" data-ef="carb" value="'+esc(m.carb)+'"></div></div></div>'
 +'<div class="two"><div class="fld"><label>Вага / об’єм порції</label><input class="in" data-ef="weight" placeholder="напр. 300 мл або 120 г" value="'+esc(m.weight)+'"></div><div class="fld"><label>Кофеїн, мг</label><input class="in" type="number" min="0" data-ef="caf" value="'+esc(m.caf)+'"></div></div>'
 +'<div class="fld"><label>Час приготування, хв</label><input class="in" type="number" min="0" data-ef="prep" value="'+esc(m.prep)+'" style="max-width:140px"></div>'
@@ -597,9 +692,46 @@ function bkNewBlock(){var L=bkNew();
 if(!L.length)return '<div class="card" style="margin-bottom:18px;padding:14px 18px"><b style="font-weight:600;color:var(--ok)">Нових заявок немає ✓</b></div>';
 return '<div class="card" style="margin-bottom:18px;border-color:var(--accent)"><h3>🔔 Нові заявки ('+L.length+')</h3>'+L.map(function(b){var d=new Date(bkDate(b)+'T12:00:00'),dl=isNaN(d)?bkDate(b):d.toLocaleDateString('uk-UA',{weekday:'short',day:'numeric',month:'long'}),tel=String(b.phone||'').replace(/[^\d+]/g,'');
 return '<div class="line'+(isFresh('b:'+b.id)?' fresh-row':'')+'"><div><b>'+esc(dl)+' · '+esc(b.time)+' · '+esc(b.name||'Без імені')+'</b><span>'+b.guests+' гост.'+(b.zone?' · '+esc(b.zone):'')+(b.kids?' · дит. стільці: '+b.kids:'')+(b.phone?' · <a href="tel:'+esc(tel)+'" style="color:inherit">'+esc(b.phone)+'</a>':'')+(b.note?' · '+esc(b.note):'')+'</span></div><div class="row" style="gap:6px;flex-wrap:nowrap"><button class="btn sm" data-act="bk" data-id="'+b.id+'" data-to="confirmed">Підтвердити</button><button class="btn bad sm" data-act="bk" data-id="'+b.id+'" data-to="declined">Відхилити</button></div></div>'}).join('')+'</div>'}
+/* «Бронювання» (01.12): лічильники дня, плитки по робочих годинах, список дня, картка вибраної броні.
+   Вибрана бронь — S.bkSel (id); автооновлення перемальовує вкладку з тією ж бронню, тож картка не закривається і показує свіжий статус. */
+var BKST={new:['Чекає','warn','st-new'],confirmed:['Підтверджено','ok','st-ok'],cancelled:['Скасовано клієнтом','bad','st-x'],declined:['Відхилено','bad','st-x']};
+function bkStatus(b){return BKST[b.status]||BKST.new}
+function bkDayDate(i){return new Date(Date.now()+i*864e5)}
+// години плиток: «Графік роботи» з Налаштувань для дня тижня; немає — 09:00–21:00; плюс години броней поза графіком
+function bkHours(i,list){var d=bkDayDate(i),h=(S.cfg&&S.cfg.hours||[])[(d.getDay()+6)%7],a=9,z=21,closed=false;
+  if(h&&/^\d{1,2}:\d{2}$/.test(h.from||'')&&/^\d{1,2}:\d{2}$/.test(h.to||'')){if(h.closed)closed=true;else{a=+h.from.split(':')[0];var tz=h.to.split(':');z=+tz[0]+(+tz[1]>0?1:0);if(z<=a)z=24}}
+  var hs=[];if(!closed)for(var k=a;k<z;k++)hs.push(k);
+  list.forEach(function(b){var x=parseInt(String(b.time||'').split(':')[0],10);if(!isNaN(x)&&hs.indexOf(x)<0)hs.push(x)});
+  return {hours:hs.sort(function(p,q){return p-q}),closed:closed}}
+function bkHourOf(b){return parseInt(String(b.time||'').split(':')[0],10)}
+function bkChipsOf(b){return '👥'+(+b.guests||0)+(+b.kids>0?' 🍼':'')+(String(b.note||'').trim()?' 💬':'')}
+function bkWhenLabel(b){var dt=new Date(bkDate(b)+'T12:00:00');return (isNaN(dt)?bkDate(b):dt.toLocaleDateString('uk-UA',{weekday:'long',day:'numeric',month:'long'}))+', '+esc(b.time)}
+function bkCreated(b){var v=String(b.created||'').trim();if(!v)return '';var t=Date.parse(/^\d{4}-\d{2}-\d{2} \d/.test(v)?v.replace(' ','T')+'Z':v);if(isNaN(t))return '';var d=new Date(t);return 'Створено '+pad(d.getDate())+'.'+pad(d.getMonth()+1)+' о '+pad(d.getHours())+':'+pad(d.getMinutes())+(b.source?' через '+esc(b.source):'')}
+function bkDetail(b){var st=bkStatus(b),tel=String(b.phone||'').replace(/[^\d+]/g,''),un=String(b.username||'').replace(/^@/,''),tg=/^[A-Za-z0-9_]{5,32}$/.test(un)?'https://t.me/'+un:(/^\d{4,}$/.test(String(b.client_chat_id||''))?'tg://user?id='+b.client_chat_id:'');
+  var c=(S.clients||[]).filter(function(x){return String(x.id)===String(b.client_chat_id||'')})[0],fut=Date.parse(bkDate(b)+'T'+(('0'+b.time).slice(-5))+':00')>Date.now();
+  var f=function(l,v,w){return '<div'+(w?' class="wide"':'')+'><span>'+l+'</span>'+v+'</div>'};
+  return '<div class="card bkd" id="bkd"><div class="row" style="justify-content:space-between;align-items:flex-start;gap:12px"><div><h3 style="margin:0 0 4px">Бронь № '+esc(b.id)+' · '+esc(b.name||'Клієнт')+'</h3><div class="xs muted">'+bkCreated(b)+'</div></div><div class="row" style="gap:8px;flex-wrap:nowrap"><span class="badge '+st[1]+'">'+st[0]+'</span><button type="button" class="btn ghost sm" data-act="bksel" data-id="'+b.id+'" aria-label="Закрити">×</button></div></div>'
+  +'<div class="bkf">'+f('Час і день',bkWhenLabel(b))+f('Гостей',esc(b.guests))+f('Дитячий стілець',+b.kids>0?'Так'+(+b.kids>1?' · '+(+b.kids):''):'Ні')+f('Телефон',b.phone?'<a href="tel:'+esc(tel)+'" style="color:inherit">'+esc(b.phone)+'</a>':'—')+(String(b.zone||'').trim()?f('Зона',esc(b.zone)):'')+f('Побажання',String(b.note||'').trim()?esc(b.note):'—',true)+'</div>'
+  +(c?'<div class="xs muted" style="margin:-4px 0 14px">Клієнт: '+(+c.orders||0)+' '+(c.orders%10===1&&c.orders%100!==11?'візит':c.orders%10>=2&&c.orders%10<=4&&(c.orders%100<12||c.orders%100>14)?'візити':'візитів')+' · '+(+(c.points!=null?c.points:c.bonus)||0)+' балів</div>':'')
+  +'<div class="row" style="gap:8px">'+(b.status==='new'?'<button class="btn sm" data-act="bk" data-id="'+b.id+'" data-to="confirmed">✅ Підтвердити</button><button class="btn bad sm" data-act="bk" data-id="'+b.id+'" data-to="declined">✖ Відхилити</button>':'')
+  +(b.status==='confirmed'&&fut?'<button class="btn bad sm" data-act="bkcx" data-id="'+b.id+'">✖ Скасувати</button>':'')
+  +(tel?'<a class="btn ghost sm" href="tel:'+esc(tel)+'">📞 Зателефонувати</a>':'')+(tg?'<a class="btn ghost sm" href="'+esc(tg)+'" target="_blank" rel="noopener">💬 Написати в Telegram</a>':'')+'</div></div>'}
 function vBookings(){var days=[],i;for(i=0;i<7;i++){var d=new Date(Date.now()+i*864e5);days.push(i===0?'Сьогодні':i===1?'Завтра':d.toLocaleDateString('uk-UA',{weekday:'short',day:'numeric'}))}
-var times=S.cfg.times.split(',').map(function(t){return t.trim()}).filter(Boolean),tb=+S.cfg.tables||3,l=S.bookings.filter(function(b){return b.day===S.bookDay&&b.status!=='declined'});
-return '<div class="top"><div><h1>Бронювання</h1><div class="sub">Столиків на один час: '+tb+' · до '+S.cfg.maxGuests+' гостей</div></div></div>'+bkNewBlock()+'<div class="chips" style="margin-bottom:18px">'+days.map(function(d,i){return '<button class="chip'+(S.bookDay===i?' on':'')+'" data-act="bday" data-id="'+i+'">'+d+'</button>'}).join('')+'</div><div class="grid g12"><div class="card"><h3>Зайнятість залу</h3>'+times.map(function(t){var bs=l.filter(function(b){return b.time===t&&b.status!=='cancelled'});var cells='';for(var k=0;k<tb;k++){var b=bs[k];cells+='<div class="tb'+(b?' busy':'')+'">'+(b?esc(b.name.split(' ')[0])+' · '+b.guests:'вільно')+'</div>'}return '<div class="slot"><div class="t">'+t+'</div>'+cells+'</div>'}).join('')+'</div><div class="card"><h3>Заявки на цей день</h3>'+(l.length?l.sort(function(a,b){return a.time<b.time?-1:1}).map(function(b){return '<div class="line'+(isFresh('b:'+b.id)?' fresh-row':'')+'"'+(b.status==='cancelled'?' style="opacity:.55"':'')+'><div><b>'+b.time+' · '+esc(b.name)+'</b><span>'+b.guests+' гост.'+(b.zone?' · '+esc(b.zone):'')+(b.kids?' · дит. стільці: '+b.kids:'')+(b.note?' · '+esc(b.note):'')+'</span></div>'+(b.status==='new'?'<div class="row" style="gap:6px"><button class="btn sm" data-act="bk" data-id="'+b.id+'" data-to="confirmed">Підтвердити</button><button class="btn bad sm" data-act="bk" data-id="'+b.id+'" data-to="declined">Відхилити</button></div>':b.status==='cancelled'?'<span class="badge">Скасовано клієнтом</span>':'<span class="badge ok">Підтверджено</span>')+'</div>'}).join(''):'<div class="empty">На цей день броней немає</div>')+'</div></div>'}
+var tb=+S.cfg.tables||3,all=S.bookings.filter(function(b){return b.day===S.bookDay}).sort(function(a,b){return a.time<b.time?-1:a.time>b.time?1:0});
+var live=all.filter(function(b){return b.status==='new'||b.status==='confirmed'}),wait=all.filter(function(b){return b.status==='new'}).length,conf=all.filter(function(b){return b.status==='confirmed'}).length,guests=live.reduce(function(s,b){return s+(+b.guests||0)},0);
+var H=bkHours(S.bookDay,all),sel=S.bkSel!=null?S.bookings.filter(function(b){return String(b.id)===String(S.bkSel)})[0]:null;
+var chip=function(b){return '<button type="button" class="bkc '+bkStatus(b)[2]+(sel&&sel.id===b.id?' sel':'')+'" data-act="bksel" data-id="'+b.id+'" title="'+esc(b.time+' · '+(b.name||'')+' · '+bkStatus(b)[0])+'">'+esc(String(b.name||'Клієнт').split(' ')[0])+' · '+bkChipsOf(b)+'</button>'};
+var tiles=H.hours.map(function(h){var bs=all.filter(function(b){return bkHourOf(b)===h}),g=bs.filter(function(b){return b.status==='new'||b.status==='confirmed'}).reduce(function(s,b){return s+(+b.guests||0)},0);
+  return '<div class="bkt'+(bs.length?' busy':'')+'"><div class="bkt-h"><b>'+pad(h)+':00</b>'+(g?'<span>👥 '+g+'</span>':'')+'</div>'+(bs.length?bs.map(chip).join(''):'<div class="xs muted">вільно</div>')+'</div>'}).join('');
+return '<div class="top"><div><h1>Бронювання</h1><div class="sub">Столиків на один час: '+tb+' · до '+S.cfg.maxGuests+' гостей</div></div></div>'+bkNewBlock()
++'<div class="chips" style="margin-bottom:14px">'+days.map(function(d,i){return '<button class="chip'+(S.bookDay===i?' on':'')+'" data-act="bday" data-id="'+i+'">'+d+'</button>'}).join('')+'</div>'
++'<div class="bkk"><div class="card"><span class="xs muted">Усього броней</span><b>'+all.length+'</b></div><div class="card"><span class="xs muted">Чекають відповіді</span><b style="color:var(--warn)">'+wait+'</b></div><div class="card"><span class="xs muted">Підтверджено</span><b style="color:var(--ok)">'+conf+'</b></div><div class="card"><span class="xs muted">Гостей очікуємо</span><b>'+guests+'</b></div></div>'
++'<div class="bkgrid"><div class="card"><div class="row" style="justify-content:space-between;align-items:baseline;margin-bottom:12px"><h3 style="margin:0">Бронювання по годинах</h3><div class="bkleg"><span><i style="background:var(--warn)"></i>чекає</span><span><i style="background:var(--ok)"></i>підтверджено</span><span><i style="background:var(--bad);opacity:.6"></i>скасовано</span></div></div>'
++(H.closed?'<div class="xs muted" style="margin-bottom:10px">За графіком у цей день вихідний'+(all.length?' — показано лише години з бронями':'')+'.</div>':'')
++(H.hours.length?'<div class="bkts">'+tiles+'</div>':'<div class="empty">Броней немає</div>')+'</div>'
++'<div class="card"><div class="row" style="justify-content:space-between;align-items:baseline;margin-bottom:6px"><h3 style="margin:0">Заявки на цей день</h3>'+(wait?'<span class="badge warn">'+wait+' '+(wait%10===1&&wait%100!==11?'нова':wait%10>=2&&wait%10<=4&&(wait%100<12||wait%100>14)?'нові':'нових')+'</span>':'')+'</div>'
++(all.length?all.map(function(b){var st=bkStatus(b);return '<div class="line clk bkr'+(isFresh('b:'+b.id)?' fresh-row':'')+(sel&&sel.id===b.id?' sel':'')+'" data-act="bksel" data-id="'+b.id+'"'+(st[2]==='st-x'?' style="opacity:.55"':'')+'><div><b>'+esc(b.time)+' · '+esc(b.name||'Клієнт')+'</b><span>👥 '+(+b.guests||0)+(+b.kids>0?' · 🍼':'')+(String(b.note||'').trim()?' · 💬':'')+'</span></div><span class="badge '+st[1]+'">'+st[0]+'</span></div>'}).join(''):'<div class="empty">На цей день броней немає</div>')+'</div></div>'
++(sel?bkDetail(sel):'')}
 
 /* ===== Налаштування ===== */
 function zonesBlock(c){var b=c.booking;if(!b||!b.zones)return '';return '<div class="lab" style="margin-top:6px">Зони (де сидять гості)</div>'+b.zones.map(function(z,i){return '<div class="row" style="gap:8px;flex-wrap:nowrap;margin-bottom:8px"><input class="in" data-z="'+i+'" data-zk="name" value="'+esc(z.name)+'" style="flex:1;min-width:0"><input class="in" type="number" min="1" max="500" data-z="'+i+'" data-zk="seats" value="'+z.seats+'" style="width:84px"><span class="xs muted">місць</span>'+tgl(z.enabled,'zon',i)+'<button class="btn bad sm" data-act="zdel" data-id="'+i+'">✕</button></div>'}).join('')+(b.zones.length<10?'<button class="chip" data-act="zadd">+ Додати зону</button>':'')+'<div class="line"><div><b>Дитячі стільці</b><span>Клієнт вказує, скільки потрібно</span></div>'+tgl(b.kidsChairs,'kid')+'</div><p class="xs muted" style="margin:8px 0 0">Вимкнена зона не показується клієнтам. Хоча б одна має бути увімкнена.</p>'}
@@ -632,8 +764,8 @@ return '<div class="card"><h3>Інформація про заклад <span cla
 
 /* ===== Рендер та події ===== */
 var VIEWS={overview:vOverview,orders:vOrders,menu:vMenu,clients:vClients,reviews:vReviews,loyalty:vLoyalty,posts:vPosts,bookings:vBookings,setup:vSetup};
-function nav(){$('#nav').innerHTML='<div class="logo"><i style="position:relative">☕<span class="steam"></span><span class="steam"></span><span class="steam"></span></i><b>Coffee AI</b></div>'+NAV.map(function(n){return '<a class="nv'+(S.view===n[0]?' on':'')+'" title="'+n[1]+'" href="#'+n[0]+'">'+ic(n[2])+'<span>'+n[1]+'</span>'+(n[0]==='orders'?'<span class="bd" id="bdo"></span>':n[0]==='bookings'?'<span class="bd" id="bdb" title="Нові заявки на бронювання"></span>':n[0]==='reviews'?'<span class="bd" id="bdr" title="Нові оцінки"></span>':'')+'</a>'}).join('')+'<div class="sp"></div><div class="shop"><b>Coffee AI</b><span class="muted">вул. Кавова, 7, Київ</span><div class="live"><span class="dot"></span>'+(CFG.apiBase?'на зв’язку з ботом':'демо-режим')+'</div></div><a class="nv" title="Вийти" href="#out" id="out">'+'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg><span>Вийти</span></a>';badge()}
-function render(keepScroll){var y=window.scrollY,v=$('#view'),f=VIEWS[S.view]||vOverview;Promise.resolve(f()).then(function(h){v.innerHTML=h;v.classList.remove('view');void v.offsetWidth;v.classList.add('view');window.scrollTo(0,keepScroll?y:0);nav();if(S.view==='overview'&&!keepScroll)countUp();$('#cr').textContent=(NAV.filter(function(n){return n[0]===S.view})[0]||NAV[0])[1]});}
+function nav(){$('#nav').innerHTML='<div class="logo"><i style="position:relative">☕<span class="steam"></span><span class="steam"></span><span class="steam"></span></i><b>Coffee AI</b></div>'+NAV.map(function(n){return '<a class="nv'+(NAV_MAIN.indexOf(n[0])<0?' nv-x':'')+(S.view===n[0]?' on':'')+'" title="'+n[1]+'" href="#'+n[0]+'">'+ic(n[2])+'<span>'+n[1]+'</span>'+(n[0]==='orders'?'<span class="bd" id="bdo"></span>':n[0]==='bookings'?'<span class="bd" id="bdb" title="Нові заявки на бронювання"></span>':n[0]==='reviews'?'<span class="bd" id="bdr" title="Нові оцінки"></span>':'')+'</a>'}).join('')+'<button type="button" class="nv nv-more'+(NAV_MAIN.indexOf(S.view)<0?' on':'')+'" id="nvmore" title="Ще" aria-label="Ще" aria-haspopup="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></svg><span>Ще</span></button><div class="sp"></div><div class="shop"><b>Coffee AI</b><span class="muted">вул. Кавова, 7, Київ</span><div class="live"><span class="dot"></span>'+(CFG.apiBase?'на зв’язку з ботом':'демо-режим')+'</div></div><a class="nv nv-x" title="Вийти" href="#out" id="out">'+'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg><span>Вийти</span></a>';badge()}
+function render(keepScroll){var y=window.scrollY,v=$('#view'),f=VIEWS[S.view]||vOverview;Promise.resolve(f()).then(function(h){v.dataset.view=S.view;v.innerHTML=h;v.classList.remove('view');void v.offsetWidth;v.classList.add('view');window.scrollTo(0,keepScroll?y:0);nav();if(S.view==='overview'&&!keepScroll)countUp();$('#cr').textContent=(NAV.filter(function(n){return n[0]===S.view})[0]||NAV[0])[1]});}
 function route(){var h=location.hash.replace('#','');if(h==='out')return;S.view=VIEWS[h]?h:'overview';render()}
 window.addEventListener('hashchange',route);
 
@@ -653,6 +785,13 @@ case 'fpop':S.edit.pop=!S.edit.pop;t.classList.toggle('on',S.edit.pop);t.setAttr
 case 'fstop':S.edit.stop=!S.edit.stop;t.classList.toggle('on',!S.edit.stop);t.setAttribute('aria-pressed',!S.edit.stop);prevUp();break;
 case 'phdel':S.edit.photo='';prevUp();break;
 case 'oadd':S.edit[t.dataset.key].push({l:'',a:0});menuForm(S.edit);break;
+case 'madm':S.edit.addons=id==='def'?null:id==='none'?[]:(S.edit.addons&&S.edit.addons.length?S.edit.addons:(S.addons||ADD0).list.filter(function(a){return a.on!==false}).map(function(a){return a.id}));menuForm(S.edit);break;
+case 'madx':var mx=S.edit.addons||[];S.edit.addons=mx.indexOf(id)>-1?mx.filter(function(x){return x!==id}):mx.concat(id);menuForm(S.edit);break;
+case 'adadd':S.addons=S.addons||clone(ADD0);S.addons.list.push({id:'',name:'',price:15,on:true});render(true);break;
+case 'addel':S.addons.list.splice(+id,1);render(true);break;
+case 'adon':S.addons.list[+id].on=S.addons.list[+id].on===false;render(true);break;
+case 'adcat':var ac=S.addons.cats,ai=ac.indexOf(id);if(ai>-1)ac.splice(ai,1);else ac.push(id);render(true);break;
+case 'adsave':if(S.addons.list.some(function(a){return !String(a.name||'').trim()})){toast('Вкажіть назву кожної добавки',1);break}t.disabled=true;api('addons.save',{addons:{list:S.addons.list.map(function(a){return {id:a.id||'',name:String(a.name).trim(),price:+a.price||0,on:a.on!==false}}),cats:S.addons.cats}}).then(function(r){if(r&&r.ok===false)throw new Error(r.error||'');S.addons={list:r.list,cats:r.cats};toast('Добавки збережено. Mini App покаже їх одразу');render(true)}).catch(function(e){t.disabled=false;toast(e&&e.message?e.message:'Не вдалося зберегти добавки',1)});break;
 case 'odel':S.edit[t.dataset.key].splice(+id,1);menuForm(S.edit);break;
 case 'msave':var E=S.edit,nm=(E.name||'').trim(),pr=E.price;if(!nm||pr===''||pr==null||!(+pr>=0)){toast('Вкажіть назву та ціну',1);break}var it=Object.assign({},E,{name:nm,price:+pr,cat:(E.cat||'').trim()||'Інше',sizes:E.sizes.filter(function(x){return x.l.trim()}),milks:E.milks.filter(function(x){return x.l.trim()})});['kcal','prot','fat','carb','caf','prep'].forEach(function(k){it[k]=(it[k]===''||it[k]==null)?null:+it[k]});api('menu.save',{item:it}).then(function(){return api('menu.list')}).then(function(l){S.menu=l;closeModal();toast('Позицію збережено');render(true)});break;
 case 'mdel':api('menu.delete',{id:+id}).then(function(){S.menu=S.menu.filter(function(x){return x.id!=id});closeModal();toast('Позицію видалено');render(true)});break;
@@ -678,6 +817,8 @@ case 'ptest':api('posts.send',{draft:pdata(),test:true}).then(function(){toast('
 case 'psend':var cnt=segCount(S.draft.segment);modal('<h2>Підтвердіть розсилку</h2><p class="muted" style="margin-top:0">Повідомлення '+(S.draft.when==='later'?'буде надіслано '+esc(S.draft.at.replace('T',' о '))+' ':'піде одразу ')+'для <b style="color:var(--text)">'+cnt+' клієнтів</b> ('+esc(SEG[S.draft.segment])+'). Скасувати відправлену розсилку не можна.</p><div class="ft"><button class="btn ghost" data-act="close">Назад</button><button class="btn" data-act="pgo">Так, надіслати</button></div>');break;
 case 'pgo':api('posts.send',{draft:pdata()}).catch(function(e){closeModal();toast(e&&e.message?e.message:'Не вдалося надіслати',1);return null}).then(function(r){if(!r)return;return api('posts.list').then(function(l){S.posts=l;closeModal();toast(S.draft.when==='later'?'Розсилку заплановано':'Розсилку надіслано '+r.recipients+' клієнтам ✓');render()})});break;
 case 'bday':S.bookDay=+id;render(true);break;
+case 'bksel':S.bkSel=String(S.bkSel)===String(id)?null:id;render(true);if(S.bkSel!=null)setTimeout(function(){var x=$('#bkd');if(x)x.scrollIntoView({behavior:'smooth',block:'nearest'})},60);break;
+case 'bkcx':if(t.disabled)break;var bx=S.bookings.filter(function(b){return b.id==id})[0];if(!window.confirm('Скасувати бронь № '+id+(bx?' ('+bx.name+', '+bx.time+')':'')+'? Клієнт отримає повідомлення.'))break;t.disabled=true;api('bookings.status',{id:+id,status:'cancelled'}).then(function(){S.bookings.forEach(function(b){if(b.id==id)b.status='declined'});toast('Бронь скасовано, клієнт отримав повідомлення');render(true)}).catch(function(e){t.disabled=false;toast(e&&e.message?e.message:'Не вдалося скасувати бронь',1)});break;
 case 'bk':if(t.disabled)break;$$('[data-act="bk"][data-id="'+id+'"]').forEach(function(x){x.disabled=true});api('bookings.status',{id:+id,status:t.dataset.to}).then(function(){S.bookings.forEach(function(b){if(b.id==id)b.status=t.dataset.to});toast(t.dataset.to==='confirmed'?'Бронь підтверджено, клієнт отримав повідомлення':'Бронь відхилено, клієнт отримав повідомлення');render(true)}).catch(function(e){$$('[data-act="bk"][data-id="'+id+'"]').forEach(function(x){x.disabled=false});toast(e&&e.message?e.message:'Не вдалося змінити статус броні',1)});break;
 case 'hday':S.cfg.hours[+id].closed=!S.cfg.hours[+id].closed;render(true);break;
 case 'ign':S.cfg.ignoreHours=!S.cfg.ignoreHours;render(true);break;
@@ -814,6 +955,18 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'){var p=$('#e
 function vReviews(){var R=S.reviews||[],avg=S.revAvg,mx=1,d=[5,4,3,2,1].map(function(n){var k=R.filter(function(x){return x.rating===n}).length;if(k>mx)mx=k;return [n,k]});
   var st=function(n){return '<span style="color:var(--accent)">'+'★'.repeat(n)+'</span><span class="muted">'+'★'.repeat(5-n)+'</span>'};
   return '<div class="top"><div><h1>Відгуки</h1><div class="sub">Оцінки клієнтів після замовлення (⭐1–5) і коментарі · оновлюються самі</div></div></div><div class="grid g12" style="align-items:start"><div class="card"><h3>Середня оцінка</h3><div style="font:700 46px var(--disp);line-height:1">'+(avg!=null?Number(avg).toFixed(1):'—')+'</div><div class="muted" style="margin:6px 0 14px">'+(avg!=null?st(Math.round(avg))+' · ':'')+R.length+' '+(R.length%10===1&&R.length%100!==11?'оцінка':R.length%10>=2&&R.length%10<=4&&(R.length%100<12||R.length%100>14)?'оцінки':'оцінок')+'</div>'+d.map(function(x){return '<div class="rvb"><span style="width:28px">'+x[0]+'★</span><span class="bar"><i style="width:'+Math.round(x[1]/mx*100)+'%"></i></span><span class="muted" style="width:24px;text-align:right">'+x[1]+'</span></div>'}).join('')+'</div><div class="card"><h3>Останні оцінки</h3>'+(R.length?R.map(function(x){return '<div class="line'+(isFresh('r:'+x.id)?' fresh-row':'')+'"><div><b>'+st(x.rating)+' · '+esc(x.name||'Клієнт')+'</b><span>'+(x.order?'№'+esc(x.order)+' · ':'')+evTime(x.at)+'</span>'+(x.feedback?'<div style="margin-top:4px">«'+esc(x.feedback)+'»</div>':'')+'</div></div>'}).join(''):'<div class="empty">Оцінок ще немає. Бот просить оцінити замовлення після видачі.</div>')+'</div></div>'}
+
+// поля довідника добавок на вкладці «Меню»: зберігаємо введене без перемальовування (фокус не губиться)
+document.addEventListener('input',function(e){var a=e.target;if(a.dataset&&a.dataset.ad!=null&&S.addons&&S.addons.list[+a.dataset.ad]){S.addons.list[+a.dataset.ad][a.dataset.k]=a.dataset.k==='price'?(+a.value||0):a.value}});
+
+/* ===== Телефон: «Ще» в нижній панелі — аркуш з рештою розділів і «Вийти» ===== */
+var NAV_MAIN=['orders','bookings','menu','reviews'];
+function moreSheet(open){var x=$('#msh');if(!open){if(x)x.remove();return}if(x)return;var d=document.createElement('div');d.id='msh';d.setAttribute('role','dialog');d.setAttribute('aria-label','Інші розділи');
+  d.innerHTML='<div class="shb">'+NAV.filter(function(n){return NAV_MAIN.indexOf(n[0])<0}).map(function(n){return '<a href="#'+n[0]+'" class="'+(S.view===n[0]?'on':'')+'">'+ic(n[2])+'<span>'+n[1]+'</span></a>'}).join('')+'<button type="button" data-msh="out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg><span>Вийти</span></button></div>';
+  document.body.appendChild(d)}
+document.addEventListener('click',function(e){var t=e.target;if(t.closest('#nvmore')){e.preventDefault();moreSheet(!$('#msh'));return}
+  var m=$('#msh');if(!m)return;if(t.closest('[data-msh="out"]')){moreSheet(false);$('#out').click();return}if(t.closest('#msh a')||!t.closest('.shb'))moreSheet(false)});
+window.addEventListener('hashchange',function(){moreSheet(false)});
 
 /* ===== Показати пароль ===== */
 $('#eye').addEventListener('click',function(){var i=$('#pw'),s=i.type==='password';i.type=s?'text':'password';this.setAttribute('aria-pressed',s?'true':'false');this.title=s?'Сховати пароль':'Показати пароль';this.innerHTML=s?EYE0:EYE1;i.focus()});

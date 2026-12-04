@@ -11,6 +11,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Coffee AI адмін">
+<!-- збережений вхід: поки перевіряємо токен, екран пароля не блимає -->
+<script>try{if(localStorage.getItem('cai_admin_token'))document.documentElement.classList.add('tok')}catch(e){}</script>
+<style>.tok #login{visibility:hidden}</style>
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <title>Coffee AI Admin</title>
@@ -30,7 +33,6 @@
 :root[data-theme="light"] .badge.warn{border-color:rgba(148,96,14,.45);background:rgba(148,96,14,.09)}
 :root[data-theme="light"] .badge.bad{border-color:rgba(185,62,50,.45);background:rgba(185,62,50,.08)}
 :root[data-theme="light"] .badge.info{border-color:rgba(35,112,158,.45);background:rgba(35,112,158,.08)}
-:root[data-theme="light"] .oc .cm{color:#7A4E08;background:rgba(191,106,24,.12)}
 :root[data-theme="light"] .nv.on{background:linear-gradient(90deg,rgba(191,106,24,.16),rgba(191,106,24,.04))}
 :root[data-theme="light"] .kpi:hover{box-shadow:0 14px 34px rgba(80,50,20,.14)}
 :root[data-theme="light"] .gsr{box-shadow:0 20px 50px rgba(80,50,20,.2)}
@@ -39,7 +41,6 @@
 :root[data-theme="light"] .sw.on{background:rgba(35,122,73,.18)}
 :root[data-theme="light"] .sw.gold.on{background:rgba(191,106,24,.2);border-color:rgba(191,106,24,.6)}
 :root[data-theme="light"] .slot .tb.busy{color:#8A4E0E;background:rgba(191,106,24,.12)}
-:root[data-theme="light"] .col h3 b{color:var(--text)}
 /* карти, які навмисно темні (бонусна картка клієнта, перегляд Telegram) */
 .loy{--text:#F3EADF;--muted:#BBA993;color:#F3EADF}
 .loy .badge.gold,:root[data-theme="light"] .loy .badge.gold{color:#E3A857;border-color:rgba(227,168,87,.5);background:rgba(227,168,87,.12)}
@@ -80,18 +81,11 @@ h1,h2,h3{font-family:var(--disp);margin:0;letter-spacing:-.01em;font-weight:700}
 .fresh-row{background:rgba(227,168,87,.10)!important;border-radius:10px;animation:flash 2.4s ease-out}
 tr.fresh-row td{background:rgba(227,168,87,.10)}
 #netbar{position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:80;background:var(--bad);color:#fff;padding:9px 18px;border-radius:999px;font-weight:600;font-size:13.5px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
-.bkk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}.bkk .card{padding:14px 16px;display:flex;flex-direction:column;gap:4px}.bkk b{font:700 26px var(--disp)}
-.bkgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:18px;align-items:start}
-.bkts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-.bkt{border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--panel2);min-height:84px;display:flex;flex-direction:column;gap:6px;min-width:0}
-.bkt.busy{border-color:rgba(227,168,87,.45)}.bkt-h{display:flex;justify-content:space-between;align-items:baseline;gap:6px}.bkt-h b{font:700 15px var(--disp)}.bkt-h span{font-size:12px;color:var(--muted);white-space:nowrap}
-.bkc{display:block;width:100%;text-align:left;border-radius:8px;padding:5px 8px;font:600 12px var(--body);border:1px solid;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:none}
-.bkc.st-new{color:var(--warn);border-color:rgba(232,176,74,.5);background:rgba(232,176,74,.12)}.bkc.st-ok{color:var(--ok);border-color:rgba(123,196,127,.5);background:rgba(123,196,127,.12)}.bkc.st-x{color:var(--bad);border-color:rgba(224,103,90,.35);background:rgba(224,103,90,.06);opacity:.6;text-decoration:line-through}
-.bkc.sel,.bkr.sel{box-shadow:0 0 0 2px var(--accent)}.bkr.sel{border-radius:10px}
-.bkleg{display:flex;flex-wrap:wrap;gap:12px;font:500 12px var(--body);color:var(--muted)}.bkleg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
-.bkd{margin-top:18px;border-color:var(--accent)}.bkf{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin:14px 0}.bkf>div{background:var(--panel2);border-radius:10px;padding:10px 12px;min-width:0;word-break:break-word}.bkf span{display:block;font-size:12px;color:var(--muted);margin-bottom:2px}.bkf .wide{grid-column:1/-1}
-@media(max-width:900px){.bkgrid{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.bkts{grid-template-columns:repeat(2,minmax(0,1fr))}.bkk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* 05.12 «Огляд»: броні, стоп-лист, відгуки, підказка про екран баристи */
+.ovhint{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:16px;border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}.ovhint .e{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:21px;flex:none;background:rgba(227,168,87,.14)}.ovhint>div{flex:1 1 240px;min-width:0}.ovhint b{display:block;font-size:15px}.ovhint span{font-size:13px;color:var(--muted)}.ovhint .btn{flex:none;text-decoration:none}
+.ovn{display:flex;gap:28px;flex-wrap:wrap}.ovn span{display:block;font-size:12px;color:var(--muted)}.ovn b{display:block;font:700 34px var(--disp);line-height:1.1}
+.ovst{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.ovok{color:var(--ok);font-weight:600}
+.line.low{border-left:3px solid var(--bad);padding-left:10px}.line.low b{color:var(--bad)}
 .rvb{display:flex;align-items:center;gap:8px;font-size:13px;margin:4px 0}.rvb .bar{flex:1;height:8px;border-radius:999px;background:var(--panel2);overflow:hidden}.rvb .bar i{display:block;height:100%;background:var(--accent)}
 .gsw+.tb-r{margin-left:0}
 .ibt{position:relative;width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--panel);display:grid;place-items:center;color:var(--muted);transition:all .2s}
@@ -111,19 +105,6 @@ tr.fresh-row td{background:rgba(227,168,87,.10)}
 .hello{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-bottom:22px}
 .hello h1{font-size:clamp(22px,3vw,30px)}
 .hello .sub{color:var(--muted);margin-top:6px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:14px}
-.att{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
-.at{display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--panel2);text-decoration:none;color:var(--text);transition:transform .2s,border-color .2s}
-.at:hover{transform:translateY(-2px);border-color:var(--accent)}
-.at .e{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:19px;flex:none;background:rgba(227,168,87,.14)}
-.at.bad .e{background:rgba(224,103,90,.16)}.at.ok .e{background:rgba(123,196,127,.16)}.at.info .e{background:rgba(111,177,217,.16)}
-.at b{display:block;font-size:14px}.at span{font-size:12.5px;color:var(--muted)}
-.strip{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
-.strip .p{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:var(--panel);border:1px solid var(--line);font-size:13px;color:var(--muted)}
-.strip .p b{color:var(--text)}
-.strip .p.fl{cursor:pointer;transition:all .2s}.strip .p.fl:hover{border-color:var(--accent);color:var(--text)}
-.strip .p.fl.on{background:var(--accent);border-color:var(--accent);color:var(--ink);font-weight:700}.strip .p.fl.on b{color:var(--ink)}
-.strip .p.lt{color:var(--bad);border-color:rgba(224,103,90,.5)}.strip .p.lt b{color:var(--bad)}.strip .p.lt.on{background:var(--bad);border-color:var(--bad);color:#fff}.strip .p.lt.on b{color:#fff}
-.ogrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;align-items:start}.ogrid .oc{margin:0}
 .steam{position:absolute;left:21px;top:-1px;width:3px;height:10px;border-radius:3px;background:linear-gradient(180deg,transparent,rgba(255,243,220,.85));opacity:0;animation:steam 3s infinite}
 .steam:nth-child(2){left:27px;animation-delay:1s}.steam:nth-child(3){left:33px;animation-delay:2s}
 @keyframes steam{0%{opacity:0;transform:translateY(6px)}40%{opacity:.8}100%{opacity:0;transform:translateY(-10px)}}
@@ -202,23 +183,6 @@ main{padding:0 32px 60px;min-width:0}
 .hrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;margin-bottom:12px}
 .hrow .bar{grid-column:1/3;height:7px;border-radius:7px;background:var(--panel2);overflow:hidden}
 .hrow .bar i{display:block;height:100%;border-radius:7px;background:linear-gradient(90deg,var(--accent2),var(--accent));transition:width .8s cubic-bezier(.2,.8,.2,1)}
-/* kanban */
-.kan{display:grid;grid-template-columns:repeat(4,minmax(240px,1fr));gap:14px;overflow-x:auto;padding-bottom:10px;align-items:start}
-.col{background:var(--colbg);border:1px solid var(--line);border-radius:var(--r);padding:12px;min-height:300px;transition:border-color .2s,background .2s}
-.col.over{border-color:var(--accent);background:rgba(227,168,87,.06)}
-.col h3{font:600 13px var(--body);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);display:flex;align-items:center;justify-content:space-between;padding:4px 6px 12px}
-.col h3 b{background:var(--panel2);border-radius:999px;padding:2px 10px;color:var(--text)}
-.oc{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:10px;cursor:grab;animation:in .4s}
-.oc.fresh{border-color:var(--accent);box-shadow:0 0 0 3px rgba(227,168,87,.14)}
-.oc.late{border-color:rgba(224,103,90,.6)}
-@keyframes in{from{opacity:0;transform:translateY(-8px)}}
-.oc .h{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
-.oc .h b{font-family:var(--disp);font-size:14px}
-.oc ul{list-style:none;margin:8px 0;padding:0;font-size:14px}
-.oc li{display:flex;justify-content:space-between;gap:10px}
-.oc .cm{font-size:13px;color:var(--warn);background:rgba(232,176,74,.08);border-radius:8px;padding:6px 10px;margin:8px 0}
-.oc .f{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
-.oc .f b{font-size:16px}.oc .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
 /* table */
 .tw{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--panel)}
 table{width:100%;border-collapse:collapse;min-width:640px}
@@ -291,7 +255,7 @@ nav.side{position:fixed;inset:auto 0 0 0;top:auto;height:auto;z-index:30;flex-di
 nav.side .logo,.side .sp{display:none}
 .nv{flex-direction:column;gap:3px;font-size:11px;padding:7px 12px;flex:none;width:auto}.nv>span:not(.bd){display:inline}.nv.on::before{display:none}
 main{padding:0 max(16px,env(safe-area-inset-left,0px)) 110px max(16px,env(safe-area-inset-right,0px))}
-.g4,.g2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.kpi .v{font-size:22px}.kan{grid-template-columns:repeat(4,86%)}
+.g4,.g2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.kpi .v{font-size:22px}
 .tbar .gsw{display:none}
 }
 
@@ -303,14 +267,12 @@ nav.side,main,.tbar{position:relative;z-index:1}
 .btn:not(.ghost):not(.bad):hover{background-position:-50% 0;transition:background-position .8s,transform .18s,box-shadow .25s}
 .rip{position:absolute;border-radius:50%;background:color-mix(in srgb,var(--accent) 45%,transparent);transform:scale(0);animation:rp .6s ease-out forwards;pointer-events:none}
 @keyframes rp{to{transform:scale(1);opacity:0}}
-.btn,.nv,.chip,.strip .p{position:relative;overflow:hidden}
+.btn,.nv,.chip{position:relative;overflow:hidden}
 .nv.on{animation:glowp 3s ease-in-out infinite}
 @keyframes glowp{50%{box-shadow:0 0 22px -6px var(--accent)}}
-.nv .bd,.badge.bad,.late{animation:pls 1.8s ease-in-out infinite}
+.nv .bd,.badge.bad{animation:pls 1.8s ease-in-out infinite}
 @keyframes pls{50%{transform:scale(1.12);box-shadow:0 0 0 5px color-mix(in srgb,var(--bad) 18%,transparent)}}
-.oc{animation:pop .5s cubic-bezier(.3,1.5,.5,1) both}
 @keyframes pop{from{opacity:0;transform:scale(.85) translateY(10px)}}
-.oc.fresh{animation:pop .6s cubic-bezier(.3,1.5,.5,1) both,flash 2.4s ease-out}
 @keyframes flash{0%,30%{box-shadow:0 0 0 2px var(--accent),0 0 30px color-mix(in srgb,var(--accent) 60%,transparent)}}
 .logo svg,.logo .ic{animation:flt 4s ease-in-out infinite}
 @keyframes flt{50%{transform:translateY(-3px) rotate(-4deg)}}
@@ -324,9 +286,9 @@ nav.side,main,.tbar{position:relative;z-index:1}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 /* ===== живі наведення ===== */
-.card,.oc,.clk,.kpi{position:relative;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,border-color .25s,background .25s}
-.card:hover,.oc:hover,.clk:hover{border-color:color-mix(in srgb,var(--accent) 55%,var(--line));box-shadow:0 10px 30px -12px color-mix(in srgb,var(--accent) 45%,transparent)}
-.kpi:hover,.oc:hover,.clk:hover{transform:translateY(-3px)}
+.card,.clk,.kpi{position:relative;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,border-color .25s,background .25s}
+.card:hover,.clk:hover{border-color:color-mix(in srgb,var(--accent) 55%,var(--line));box-shadow:0 10px 30px -12px color-mix(in srgb,var(--accent) 45%,transparent)}
+.kpi:hover,.clk:hover{transform:translateY(-3px)}
 .kpi:hover .v{color:var(--accent)}
 .kpi .v{transition:color .25s,transform .25s;display:inline-block}.kpi:hover .v{transform:scale(1.06)}
 .btn{transition:transform .18s,box-shadow .25s,background .25s,color .2s,filter .2s}
@@ -338,8 +300,8 @@ nav.side,main,.tbar{position:relative;z-index:1}
 .nv:hover{background:color-mix(in srgb,var(--accent) 13%,transparent);color:var(--accent);transform:translateX(4px)}
 .nv:hover svg,.nv:hover .ic{transform:scale(1.18) rotate(-6deg)}
 .nv svg,.nv .ic{transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
-.chip,.strip .p,.tabs button{transition:transform .18s,background .2s,color .2s,border-color .2s}
-.chip:hover,.strip .p:hover,.tabs button:hover{transform:translateY(-2px);border-color:var(--accent);color:var(--accent)}
+.chip,.tabs button{transition:transform .18s,background .2s,color .2s,border-color .2s}
+.chip:hover,.tabs button:hover{transform:translateY(-2px);border-color:var(--accent);color:var(--accent)}
 .chip.on:hover{color:var(--ink)}
 table tbody tr,.row.hv{transition:background .18s}
 table tbody tr:hover{background:color-mix(in srgb,var(--accent) 9%,transparent)}
@@ -355,7 +317,6 @@ table tbody tr:hover td:first-child{box-shadow:inset 3px 0 var(--accent)}
 .view>*{animation:rise .45s cubic-bezier(.2,.8,.2,1) both}
 .view>*:nth-child(2){animation-delay:.05s}.view>*:nth-child(3){animation-delay:.1s}.view>*:nth-child(4){animation-delay:.15s}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.kan .oc{cursor:grab}.kan .oc:active{cursor:grabbing;transform:rotate(-1.5deg) scale(1.02)}
 .spark:hover path,.spark:hover polyline{filter:drop-shadow(0 0 5px var(--accent))}
 .prog>*{transition:filter .2s}.prog:hover>*{filter:brightness(1.2)}
 .thumb,.th{transition:transform .35s}.card:hover .thumb,.card:hover .th{transform:scale(1.05) rotate(-1deg)}
@@ -390,8 +351,7 @@ table tbody tr:hover td:first-child{box-shadow:inset 3px 0 var(--accent)}
   nav.side .nv>span:not(.bd){display:block!important;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   nav.side .nv.on::before{display:none}
   nav.side .nv.nv-x{display:none!important}
-  nav.side .nv[href="#orders"]{order:1}nav.side .nv[href="#bookings"]{order:2}nav.side .nv[href="#menu"]{order:3}nav.side .nv[href="#reviews"]{order:4}nav.side .nv-more{order:5}
-  .col .empty{padding:14px 10px}
+  nav.side .nv[href="#overview"]{order:1}nav.side .nv[href="#menu"]{order:2}nav.side .nv[href="#clients"]{order:3}nav.side .nv[href="#reviews"]{order:4}nav.side .nv-more{order:5}
   nav.side .nv .bd{position:absolute;top:2px;left:calc(50% + 6px);right:auto;min-width:18px;height:18px;font-size:11px;padding:0 5px}
   main{padding:0 max(14px,env(safe-area-inset-left,0px)) calc(96px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-right,0px))!important}
   .tbar{gap:8px;padding:max(10px,env(safe-area-inset-top,0px)) 0 10px;margin-bottom:6px}.tbar .gsw,.tbar .me{display:none!important}
@@ -408,10 +368,6 @@ table tbody tr:hover td:first-child{box-shadow:inset 3px 0 var(--accent)}
   #view .card{min-width:0}#view .card *{max-width:100%}
   .md{width:100%!important;max-width:100%;max-height:92vh;border-radius:20px 20px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px))}
   .ov{place-items:end center;padding:0}
-  /* Замовлення: колонки одна під одною, великі кнопки в картці */
-  .kan{grid-template-columns:minmax(0,1fr)!important;overflow:visible}
-  .col{min-height:0}
-  .oc .acts{gap:8px}.oc .acts .btn,.oc .acts button{min-height:44px;flex:1 1 calc(50% - 8px);justify-content:center;font-size:14px}
   /* Таблиці (меню, клієнти, розсилки) → картки */
   #view .tw{overflow:visible;border:0;background:none}
   #view table{min-width:0!important;display:block}#view thead{display:none}#view tbody{display:block}
@@ -422,17 +378,12 @@ table tbody tr:hover td:first-child{box-shadow:inset 3px 0 var(--accent)}
   #view[data-view="clients"] tbody td:nth-child(n+2)::before,#view[data-view="posts"] tbody td:nth-child(n+3)::before{color:var(--muted);font-size:12px;margin-right:4px}
   #view[data-view="clients"] td:nth-child(2)::before{content:"Штампи"}#view[data-view="clients"] td:nth-child(3)::before{content:"Бали"}#view[data-view="clients"] td:nth-child(4)::before{content:"Замовлень"}#view[data-view="clients"] td:nth-child(5)::before{content:"Витрачено"}#view[data-view="clients"] td:nth-child(6)::before{content:"Останнє:"}
   #view[data-view="posts"] tbody td:nth-child(2){flex:1 1 100%;order:-1}#view[data-view="posts"] td:nth-child(3)::before{content:"Кому"}#view[data-view="posts"] td:nth-child(4)::before{content:"Доставлено"}#view[data-view="posts"] td:nth-child(5)::before{content:"Кліків"}
-  /* Бронювання: картка броні — знизу на всю ширину, над нижньою панеллю */
-  .bkd{position:fixed!important;left:0;right:0;bottom:calc(66px + env(safe-area-inset-bottom,0px));z-index:35;margin:0!important;max-height:min(70vh,640px);overflow:auto;border-radius:20px 20px 0 0!important;box-shadow:0 -20px 50px rgba(0,0,0,.5);padding:16px!important}
-  .bkd .btn{flex:1 1 calc(50% - 8px);justify-content:center}
-  .bkd .bkf{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .bkc{min-height:34px;font-size:13px}
   /* Вхід: форма вгорі, щоб клавіатура не перекривала кнопку */
   #login{place-items:start center;padding:max(24px,env(safe-area-inset-top,0px)) 16px 24px;overflow:auto}
   .lg{padding:26px 20px;margin-top:4vh}
   .eye{width:44px;height:44px}
 }
-@media (max-width:380px){nav.side .nv{font-size:10px}.top h1{font-size:23px}.bkd .bkf{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:380px){nav.side .nv{font-size:10px}.top h1{font-size:23px}}
 /* ===== 04.12 Налаштування: кожен блок — окрема картка з шапкою, підрозділи, приглушення вимкнених ===== */
 .sset,.sgrow,.sgrid{display:grid;gap:30px;align-items:start}
 .scard{--sline:color-mix(in srgb,var(--text) 10%,transparent);background:color-mix(in srgb,var(--panel) 97%,#fff);border:1px solid var(--sline);border-radius:16px;padding:22px 24px}
@@ -481,12 +432,59 @@ table tbody tr:hover td:first-child{box-shadow:inset 3px 0 var(--accent)}
   #view .row.hrs input[type=time]{padding:8px 6px!important;text-align:center}
   #view .row.hrs input[type=time]::-webkit-calendar-picker-indicator{display:none}
 }
+/* ===== 05.12 «Автоматизація»: картки сценаріїв (за макетом adm.html) ===== */
+.ash{margin:26px 0 12px;font:700 16px/1.3 var(--disp);letter-spacing:.01em}
+.asum{margin-bottom:4px}.asum .kpi .v{font-size:28px}
+.agrid{align-items:start}
+.ac{padding:0;overflow:hidden;transition:opacity .25s,border-color .2s}.ac.off{opacity:.62}.ac.off:hover,.ac.off:focus-within{opacity:.9}
+.ach{display:flex;gap:12px;align-items:center;padding:16px 18px 12px}
+.aci{width:44px;height:44px;border-radius:12px;background:linear-gradient(145deg,var(--accent),var(--accent2));display:grid;place-items:center;font-size:22px;flex:none}
+.acn{flex:1;min-width:0}.acn h3{margin:0 0 2px;font-size:16px}.acn .sm{display:block;line-height:1.4}
+.acr{display:flex;gap:10px;align-items:center;flex:none}
+.flow{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;margin:0 18px 12px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.flow div small{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px}
+.flow div b{font-weight:600;font-size:13px;line-height:1.35;display:block}
+.fa{color:var(--accent);font-weight:700}
+.acc{display:flex;gap:10px 16px;align-items:center;flex-wrap:wrap;margin:0 18px 12px}
+.aci2{display:inline-flex;gap:8px;align-items:center;cursor:default}
+.amore{margin:0 18px 12px;border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--panel2) 50%,transparent)}
+.amore>summary{cursor:pointer;padding:10px 12px;font-weight:600;font-size:13px;color:var(--accent);list-style:none}
+.amore>summary::-webkit-details-marker{display:none}.amore>summary::before{content:"▸ ";}.amore[open]>summary::before{content:"▾ "}
+.amb{padding:4px 12px 12px}.amb .sgrp+.sgrp{margin-top:16px}
+.acf{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 18px;border-top:1px solid var(--line);background:rgba(255,255,255,.015)}
+.stt{color:var(--muted);font-size:12.5px;flex:1 1 200px}
+.apb{padding:12px 18px 16px;border-top:1px dashed var(--line);background:rgba(255,255,255,.015)}
+.abub{max-width:360px;background:#1f2a35;color:#eef3f7;border-radius:14px 14px 14px 4px;padding:10px 14px;font-size:13px;line-height:1.45;word-break:break-word}
+.abub .tm{display:block;text-align:right;color:#8ea0b0;font-size:11px;margin-top:4px}
+.abtns{max-width:360px;display:grid;gap:4px;margin-top:4px}.abtns span{display:block;text-align:center;background:#2b3a48;color:#eef3f7;border-radius:8px;padding:7px;font-weight:600;font-size:12.5px}
+.atest{margin-top:16px}
+/* «Розсилки»: плитки аудиторії */
+.aud{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.au{position:relative;text-align:left;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:12px 14px;color:var(--text);cursor:pointer;font:inherit;display:flex;flex-direction:column;gap:3px;transition:border-color .2s,background .2s}
+.au:hover{border-color:color-mix(in srgb,var(--accent) 60%,var(--line))}
+.au i{font-style:normal;font-size:20px}.au b{font-size:13.5px;padding-right:34px}.au span{color:var(--muted);font-size:11.5px;line-height:1.3}
+.au em{position:absolute;right:12px;top:10px;font-style:normal;font-weight:700;color:var(--accent);font-size:15px}
+.au.on{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 30%,transparent);background:color-mix(in srgb,var(--accent) 9%,transparent)}
+/* «Огляд»: Потребує уваги */
+.att{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.at{display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--panel2);text-decoration:none;color:var(--text);transition:transform .2s,border-color .2s}
+.at:hover{transform:translateY(-2px);border-color:var(--accent)}
+.at .e{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:19px;flex:none;background:rgba(227,168,87,.14)}
+.at.bad .e{background:rgba(224,103,90,.16)}.at.ok .e{background:rgba(123,196,127,.16)}.at.info .e{background:rgba(111,177,217,.16)}
+.at>div{min-width:0}.at b{display:block;font-size:14px}.at span{font-size:12.5px;color:var(--muted);display:block;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:800px){
+  .flow{grid-template-columns:minmax(0,1fr)}.fa{display:none}
+  .ach{flex-wrap:wrap;padding:14px 14px 10px}.acn{flex:1 1 160px}.acr{margin-left:auto}
+  .flow,.acc,.amore{margin-left:14px;margin-right:14px}.acf,.apb{padding-left:14px;padding-right:14px}
+  .asum{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px}.asum .kpi{padding:14px}.asum .kpi .v{font-size:22px}
+  .aud{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 </style>
 <div id="login">
   <form class="lg" id="lf" autocomplete="off">
     <div class="logo"><i>☕</i>Coffee AI</div>
     <h2>Вхід для адміністратора</h2>
-    <p class="muted sm">Керуйте замовленнями, меню, лояльністю та розсилками в одному місці.</p>
+    <p class="muted sm">Меню, клієнти, лояльність, розсилки й статистика в одному місці.</p>
     <label for="pw">Пароль</label>
     <div class="pwr"><input class="in" id="pw" type="password" placeholder="Введіть пароль" autofocus autocomplete="current-password" enterkeyhint="go" autocapitalize="off" spellcheck="false"><button type="button" class="eye" id="eye" title="Показати пароль" aria-label="Показати пароль" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
     <div id="lerr" class="xs" style="color:var(--bad);min-height:18px;margin-top:6px"></div>
@@ -501,7 +499,7 @@ table tbody tr:hover td:first-child{box-shadow:inset 3px 0 var(--accent)}
   <main>
     <header class="tbar">
       <div class="crumb">Coffee AI <span style="opacity:.5">/</span> <b id="cr">Огляд</b></div>
-      <div class="gsw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input class="in" id="gs" placeholder="Пошук: клієнт, позиція меню, замовлення…" autocomplete="off"><span class="kbd">/</span><div class="gsr" id="gsr" hidden></div></div>
+      <div class="gsw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input class="in" id="gs" placeholder="Пошук: клієнт або позиція меню…" autocomplete="off"><span class="kbd">/</span><div class="gsr" id="gsr" hidden></div></div>
       <div class="tb-r"><button class="ibt" id="snd" type="button" aria-label="Звук"></button><button class="ibt" id="thm" type="button" aria-label="Тема"></button><button class="ibt" id="bellb" type="button" title="Події" aria-label="Події" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg><i id="bell"></i></button><div class="evp" id="evp" hidden></div><div class="me"><u>А</u><div><b style="font-weight:600">Адміністратор</b><small>Coffee AI · Київ</small></div></div></div>
     </header>
     <div id="view" class="view"></div>
@@ -520,11 +518,11 @@ var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){retu
 var money=function(n){return new Intl.NumberFormat('uk-UA').format(Math.round(n))+' ₴'};
 var pad=function(n){return String(n).padStart(2,'0')};
 var hhmm=function(d){d=new Date(d);return pad(d.getHours())+':'+pad(d.getMinutes())};
-var ago=function(iso){var m=Math.max(0,Math.round((Date.now()-new Date(iso))/60000));return m<1?'щойно':m<60?m+' хв тому':Math.floor(m/60)+' год тому'};
-var IC={ov:'<path d="M3 13h8V3H3zm0 8h8v-6H3zm10 0h8V11h-8zm0-18v6h8V3z"/>',ord:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/>',menu:'<path d="M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 9h2a2 2 0 0 1 0 5h-2M7 3v2M11 3v2M15 3v2"/>',cli:'<path d="M16 20v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2M9.5 10a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M21 20v-2a4 4 0 0 0-3-3.9M16 3.1a3.5 3.5 0 0 1 0 6.8"/>',loy:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',post:'<path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/>',rev:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12z"/><path d="M12 8.3l1.1 2.2 2.4.3-1.8 1.6.5 2.4-2.2-1.2-2.2 1.2.5-2.4-1.8-1.6 2.4-.3z"/>',book:'<path d="M5 4h14a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1M4 9h16M8 2v4M16 2v4"/>',setup:'<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0M14 4v4M8 10v4M16 16v4"/>'};
+var IC={auto:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',ov:'<path d="M3 13h8V3H3zm0 8h8v-6H3zm10 0h8V11h-8zm0-18v6h8V3z"/>',menu:'<path d="M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 9h2a2 2 0 0 1 0 5h-2M7 3v2M11 3v2M15 3v2"/>',cli:'<path d="M16 20v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2M9.5 10a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M21 20v-2a4 4 0 0 0-3-3.9M16 3.1a3.5 3.5 0 0 1 0 6.8"/>',loy:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',post:'<path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/>',rev:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12z"/><path d="M12 8.3l1.1 2.2 2.4.3-1.8 1.6.5 2.4-2.2-1.2-2.2 1.2.5-2.4-1.8-1.6 2.4-.3z"/>',setup:'<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0M14 4v4M8 10v4M16 16v4"/>'};
 var ic=function(n){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+IC[n]+'</svg>'};
 var EYE1='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',EYE0='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.9 17.9A10.1 10.1 0 0 1 12 19c-6.4 0-10-7-10-7a18 18 0 0 1 5.1-5.9M9.9 5.2A9.7 9.7 0 0 1 12 5c6.4 0 10 7 10 7a18 18 0 0 1-2.2 3.2M1 1l22 22M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>';
-var NAV=[['overview','Огляд','ov'],['orders','Замовлення','ord'],['menu','Меню','menu'],['clients','Клієнти','cli'],['reviews','Відгуки','rev'],['loyalty','Лояльність','loy'],['posts','Розсилки','post'],['bookings','Бронювання','book'],['setup','Налаштування','setup']];
+// 05.12: «Замовлення» і «Бронювання» прибрано — їх веде екран баристи
+var NAV=[['overview','Огляд','ov'],['menu','Меню','menu'],['clients','Клієнти','cli'],['reviews','Відгуки','rev'],['loyalty','Лояльність','loy'],['posts','Розсилки','post'],['auto','Автоматизація','auto'],['setup','Налаштування','setup']];
 
 /* ===== Демо-база ===== */
 function ago2(min){return new Date(Date.now()-min*60000).toISOString()}
@@ -542,22 +540,16 @@ bookings:[],
 cfg:{hours:[['Пн','08:00','21:00',0],['Вт','08:00','21:00',0],['Ср','08:00','21:00',0],['Чт','08:00','21:00',0],['Пт','08:00','22:00',0],['Сб','09:00','22:00',0],['Нд','09:00','20:00',0]].map(function(h){return {d:h[0],from:h[1],to:h[2],closed:!!h[3]}}),times:'10:00, 12:00, 14:00, 16:00, 18:00, 19:00, 20:00',tables:3,daysAhead:7,maxGuests:8,ignoreHours:false,report:true,aiEnabled:false,reminders:true,theme:'A',chat:'-1004323588734',remindMin:30,info:{name:'Coffee AI',tagline:'Свіжообсмажена кава, випічка щодня і замовлення без черги.',address:'вул. Кавова, 7, Київ',phone:'+380 44 000 00 00',admin:'@coffee_ai_admin',instagram:'@coffee_ai_demo',map:'https://maps.google.com/?q=50.4501,30.5234'}},
 loy:{levels:[{name:'Гість',emoji:'☕',pct:5,orders:0,spent:0},{name:'Постійний',emoji:'🥐',pct:7,orders:10,spent:2000},{name:'Свій',emoji:'⭐',pct:10,orders:30,spent:6000}],welcome:50,expire:60,maxSpend:30,bday:15,stamps:false,stampsNeeded:6}};
 (function(){var t=['12:00','12:00','14:00','18:00','19:00','19:00','20:00'],n=['Олена К.','Ігор М.','Андрій Т.','Софія Б.','Катерина М.','Анна Р.','Ірина К.'];for(var i=0;i<7;i++)DB.bookings.push({id:i+1,name:n[i],guests:[2,4,2,3,2,6,2][i],time:t[i],day:i<4?0:i<6?1:2,status:i%3===0?'new':'confirmed',note:i===5?'День народження':'',phone:'+380 67 '+(1234500+i*7)});DB.bookings.push({id:8,name:'Марко Д.',guests:5,time:'18:00',day:12,status:'new',note:'Біля вікна',phone:'+380 50 765 43 21',zone:'Тераса'})})();
-var nextOrder=1052;
-var NAMES=['Роман С.','Тетяна В.','Павло Л.','Оксана Д.','Максим Г.'],ITEMS=[['Капучино',85],['Лате',95],['Американо',65],['Матча лате',120],['Круасан мигдальний',85],['Флет вайт',100]];
-function demoNewOrder(){var k=1+Math.floor(Math.random()*2),its=[],tot=0;for(var i=0;i<k;i++){var it=ITEMS[Math.floor(Math.random()*ITEMS.length)],q=1+Math.floor(Math.random()*2);its.push({n:it[0],q:q,p:it[1]});tot+=q*it[1]}var d=new Date(Date.now()+15*60000);var o={id:nextOrder++,name:NAMES[Math.floor(Math.random()*NAMES.length)],level:['Гість','Постійний','Свій'][Math.floor(Math.random()*3)],items:its,total:tot,pickup:hhmm(d),comment:Math.random()<.3?'з собою':'',status:'new',at:new Date().toISOString(),fresh:true};DB.orders.unshift(o);return o}
 function clone(x){return JSON.parse(JSON.stringify(x))}
 function levelOf(c,L){var r=L.levels[0];L.levels.forEach(function(l){if(l.orders>0&&(c.orders>=l.orders||c.spent>=l.spent))r=l});return r}
 function statsFor(range){var live=DB.orders.filter(function(o){return o.status!=='cancelled'}),cnt=live.length,rev=live.reduce(function(s,o){return s+o.total},0);
 if(range==='today'){var hs=[9,10,11,12,13,14,15,16,17,18,19,20],base=[4,9,14,12,8,6,5,7,9,11,8,4],tot=base.reduce(function(a,b){return a+b},0),k=rev/tot;var cur=new Date().getHours();return {kpi:{orders:cnt,revenue:rev,avg:cnt?rev/cnt:0,newClients:3,d:[12,8,-3,25]},hours:hs.map(function(h,i){return {h:h,v:Math.round(base[i]*k)}}),top:topOf(live),cur:cur}}
 var m=range==='week'?7:30,hs2=[9,10,11,12,13,14,15,16,17,18,19,20],b2=[22,48,70,64,41,33,29,38,52,66,47,20];return {kpi:{orders:112*m/7|0,revenue:(112*m/7|0)*118,avg:118,newClients:range==='week'?19:74,d:[9,11,2,16]},hours:hs2.map(function(h,i){return {h:h,v:Math.round(b2[i]*m/7)*118/10|0}}),top:[['Капучино',96],['Лате',88],['Круасан мигдальний',64],['Флет вайт',52],['Чізкейк Нью-Йорк',41]].map(function(x){return {n:x[0],q:Math.round(x[1]*m/7)}}),cur:-1}}
 function topOf(os){var m={};os.forEach(function(o){o.items.forEach(function(i){m[i.n]=(m[i.n]||0)+i.q})});return Object.keys(m).map(function(k){return {n:k,q:m[k]}}).sort(function(a,b){return b.q-a.q}).slice(0,5)}
-function segMatch(c,seg){if(c.sub===false)return false;return seg==='all'||(seg==='active'&&c.last<=30)||(seg==='lapsed'&&c.last>=14)||(seg==='top'&&c.level==='Свій')}
+function segMatch(c,seg){if(c.sub===false)return false;var has=c.last!=null&&c.last!=='';return seg==='all'||(seg==='active'&&has&&c.last<=30)||(seg==='lapsed'&&has&&c.last>=14)||(seg==='top'&&c.level==='Свій')}
 function demo(a,d){switch(a){
 case 'login':return {ok:true,token:'demo'};
 case 'stats':var sx=statsFor(d.range),rv=sx.kpi.revenue,on=sx.kpi.orders;sx.split={pos:{n:Math.round(on*.4),sum:Math.round(rv*.35)},mini:{n:on-Math.round(on*.4),sum:rv-Math.round(rv*.35)},bot:{n:0,sum:0}};sx.pay={card:{n:Math.round(on*.25),sum:Math.round(rv*.22)},cash:{n:Math.round(on*.4)-Math.round(on*.25),sum:Math.round(rv*.35)-Math.round(rv*.22)},online:{n:on-Math.round(on*.4),sum:rv-Math.round(rv*.35)}};if(d.range!=='today'){var nd=d.range==='week'?7:30;sx.days=[];for(var di=nd-1;di>=0;di--){var dd=new Date(Date.now()-di*864e5);sx.days.push({d:dd.toISOString().slice(0,10),v:Math.round(rv/nd*(.7+((di*37)%10)/16)),n:Math.round(on/nd)})}}return sx;
-case 'orders.list':return clone(DB.orders);
-case 'orders.status':DB.orders.forEach(function(o){if(o.id===d.id){o.status=d.status;o.fresh=false}});return {ok:true};
-case 'orders.simulate':return clone(demoNewOrder());
 case 'menu.list':return clone(DB.menu);
 case 'menu.save':if(d.item.id){DB.menu=DB.menu.map(function(m){return m.id===d.item.id?Object.assign({},m,d.item):m})}else{d.item.id=Date.now();DB.menu.push(d.item)}return {ok:true};
 case 'menu.stop':DB.menu.forEach(function(m){if(m.id===d.id)m.stop=d.stop});return {ok:true};
@@ -573,84 +565,68 @@ case 'settings.get':return clone(DB.cfg);
 case 'settings.save':DB.cfg=clone(d.cfg);return {ok:true};
 case 'posts.list':return clone(DB.posts);
 case 'posts.send':var n=DB.clients.filter(function(c){return segMatch(c,d.draft.segment)}).length;if(!d.test){DB.posts.unshift({id:Date.now(),text:d.draft.text,seg:d.draft.segment,sent:d.draft.when==='later'?0:n,clicks:0,at:d.draft.when==='later'?d.draft.at:new Date().toISOString(),status:d.draft.when==='later'?'scheduled':'sent'})}return {ok:true,recipients:d.test?1:n};
-case 'bookings.list':return clone(DB.bookings);
-case 'bookings.status':DB.bookings.forEach(function(b){if(b.id===d.id)b.status=d.status});return {ok:true};
+case 'overview':var dy=function(n){var L=DB.bookings.filter(function(b){return b.day===n&&(b.status==='new'||b.status==='confirmed')});return {total:L.length,confirmed:L.filter(function(b){return b.status==='confirmed'}).length,waiting:L.filter(function(b){return b.status==='new'}).length,alt:0,guests:L.reduce(function(a,b){return a+b.guests},0)}};return {ok:true,bookings:{today:dy(0),tomorrow:dy(1)},stop:DB.menu.filter(function(m){return m.stop}).map(function(m){return {kind:'item',name:m.name}}),baristaUrl:BAR_URL};
 }return {ok:false}}
-var api=function(a,d){d=d||{};if(CFG.apiBase){return fetch(CFG.apiBase,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+CFG.token,'ngrok-skip-browser-warning':'1'},body:JSON.stringify(Object.assign({action:a},d))}).then(function(r){if(!r.ok)return r.json().catch(function(){return {}}).then(function(j){throw new Error((j&&(j.error||j.message))||('HTTP '+r.status))});return r.json()})}return new Promise(function(res){setTimeout(function(){res(demo(a,d))},90)})};
+var api=function(a,d){d=d||{};if(CFG.apiBase){return fetch(CFG.apiBase,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+CFG.token,'ngrok-skip-browser-warning':'1'},body:JSON.stringify(Object.assign({action:a},d))}).then(function(r){if(!r.ok)return r.json().catch(function(){return {}}).then(function(j){var er=new Error((j&&(j.error||j.message))||('HTTP '+r.status));er.status=r.status;if((r.status===401||r.status===403)&&a!=='login'){er.auth=true;authLost()}throw er});return r.json()})}return new Promise(function(res){setTimeout(function(){res(demo(a,d))},90)})};
 
 /* ===== Стан та помічники ===== */
-var S={edit:null,ordF:'all',view:'overview',range:'today',orders:[],menu:[],clients:[],posts:[],bookings:[],events:[],reviews:[],revAvg:null,cfg:null,loy:null,menuCat:'Усі',menuQ:'',cliQ:'',bookDay:0,sampleClient:1,draft:{text:'☕ Нова осінь у меню: гарбузовий лате вже в Coffee AI!\nЗаходьте до нас, {імʼя} — на вас чекає знижка.',segment:'all',btn:'Відкрити меню',link:'https://coffeeai-nazar.github.io/coffee-miniapp/',when:'now',at:''},stats:null};
+var S={edit:null,view:'overview',range:'today',ov:null,menu:[],clients:[],posts:[],events:[],reviews:[],revAvg:null,cfg:null,loy:null,menuCat:'Усі',menuQ:'',cliQ:'',sampleClient:1,draft:{text:'☕ Нова осінь у меню: гарбузовий лате вже в Coffee AI!\nЗаходьте до нас, {імʼя} — на вас чекає знижка.',segment:'all',btn:'Відкрити меню',link:'https://coffeeai-nazar.github.io/coffee-miniapp/',when:'now',at:''},stats:null};
 var SEG={all:'Усі клієнти',active:'Активні (замовляли за 30 днів)',lapsed:'Давно не були (14+ днів)',top:'Рівень «Свій»'};
-var ST={new:['Нові','info'],preparing:['Готуються','warn'],ready:['Готові','ok'],done:['Видані',''],cancelled:['Скасовані','bad']};
 function toast(t,bad){var e=document.createElement('div');e.className='ts'+(bad?' bad':'');e.textContent=t;$('#toasts').appendChild(e);setTimeout(function(){e.style.opacity='0';e.style.transition='opacity .4s';setTimeout(function(){e.remove()},400)},3600)}
 function modal(html,drawer){var m=$('#md');m.className='md'+(drawer?' dr':'');m.innerHTML=html;$('#ov').hidden=false}
 function closeModal(){$('#ov').hidden=true;$('#md').innerHTML=''}
 function lvlBadge(l){if(l==null||l==='')return '';return '<span class="badge '+(l==='Свій'?'gold':l==='Постійний'?'info':'')+'">'+esc(l)+'</span>'}
 function tgl(on,act,id,gold){return '<button type="button" class="sw'+(on?' on':'')+(gold?' gold':'')+'" data-act="'+act+'"'+(id!=null?' data-id="'+id+'"':'')+' aria-pressed="'+(on?'true':'false')+'"></button>'}
 function safe(a,fb){return api(a).then(function(r){if(r&&r.ok===false)throw 0;return r}).catch(function(){S.partial=(S.partial||[]);S.partial.push(a);return fb()})}
-function loadAll(){S.partial=[];return Promise.all([api('orders.list'),api('menu.list'),safe('clients.list',function(){return []}),safe('posts.list',function(){return []}),safe('bookings.list',function(){return []}),safe('settings.get',function(){return demo('settings.get')}),safe('loyalty.get',function(){return demo('loyalty.get')}),CFG.apiBase?api('events.list').catch(function(){return null}):Promise.resolve(null),CFG.apiBase?api('addons.get').catch(function(){return null}):Promise.resolve(demo('addons.get')),CFG.apiBase?api('growth.get').catch(function(){return null}):Promise.resolve(null)]).then(function(r){if(r[7])evLoad(r[7]);S.growth=r[9]&&r[9].growth?r[9]:{growth:growDef(),stats:null};S.grEdit=null;S.addons=r[8]&&Array.isArray(r[8].list)?{list:r[8].list,cats:r[8].cats||[]}:clone(ADD0);S.orders=r[0];S.menu=r[1];S.clients=r[2];S.posts=r[3];S.bookings=r[4];S.cfg=r[5];S.loy=r[6];if(S.partial.length)setTimeout(function(){toast('Підключені: замовлення й меню. Решта розділів — поки без даних')},800)})}
-/* ===== Передзамовлення (02.12): orders.list дає pre «YYYY-MM-DD HH:MM», pre_date, pre_time ===== */
+function loadAll(){S.partial=[];return Promise.all([api('menu.list'),safe('clients.list',function(){return []}),safe('posts.list',function(){return []}),safe('settings.get',function(){return demo('settings.get')}),safe('loyalty.get',function(){return demo('loyalty.get')}),CFG.apiBase?api('events.list').catch(function(){return null}):Promise.resolve(null),CFG.apiBase?api('addons.get').catch(function(){return null}):Promise.resolve(demo('addons.get')),CFG.apiBase?api('growth.get').catch(function(){return null}):Promise.resolve(null)]).then(function(r){if(r[5])evLoad(r[5]);S.growth=r[7]&&r[7].growth?r[7]:{growth:growDef(),stats:null};S.grEdit=null;S.addons=r[6]&&Array.isArray(r[6].list)?{list:r[6].list,cats:r[6].cats||[]}:clone(ADD0);S.menu=r[0];S.clients=r[1];S.posts=r[2];S.cfg=r[3];S.loy=r[4];S.cfgSaved=clone(r[3]);S.loySaved=loyNorm(clone(r[4]||null));S.au=null;if(S.partial.length)setTimeout(function(){toast('Підключено меню. Решта розділів — поки без даних')},800)})}
 function kyivNowA(){var p={};new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Kyiv',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});return {date:p.year+'-'+p.month+'-'+p.day,min:(+p.hour%24)*60+(+p.minute)}}
-function openMinOf(iso){var h=(S.cfg&&S.cfg.hours)||[],x=h[(new Date(iso+'T12:00:00').getDay()+6)%7];var m=x&&!x.closed&&/^(\d{1,2}):(\d{2})/.exec(x.from||'');return m?(+m[1])*60+(+m[2]):0}
-// передзамовлення «чекає ранку»: день видачі ще не настав або заклад ще не відкрився — не рахується в «Нові», «Затримка», лічильнику в меню
-function preWait(o){if(!o.pre_date||o.status!=='new')return false;var n=kyivNowA();return n.date<o.pre_date||(n.date===o.pre_date&&n.min<openMinOf(o.pre_date))}
-function preWord(o){if(!o.pre_date)return '';var n=kyivNowA(),k=Math.round((Date.parse(o.pre_date+'T12:00:00Z')-Date.parse(n.date+'T12:00:00Z'))/864e5);return (k===0?'сьогодні':k===1?'завтра':o.pre_date.slice(8,10)+'.'+o.pre_date.slice(5,7))+' '+o.pre_time}
-// «Затримка»: звичайне — понад 10 хв від оформлення; передзамовлення — понад 10 хв від відкриття в день видачі
-function isLate(o){if(o.status!=='new'||preWait(o))return false;var ref=new Date(o.at).getTime();if(o.pre_date){var n=kyivNowA();if(n.date===o.pre_date)ref=Math.max(ref,Date.now()-(n.min-openMinOf(o.pre_date))*60000)}return Date.now()-ref>10*60000}
-function isFuturePre(o){return !!o.pre_date&&o.pre_date>kyivNowA().date}
-function preSort(a,b){return a.pre<b.pre?-1:a.pre>b.pre?1:0}
 function badge(){if(S.view==='reviews'&&!$('#app').hidden)evDoneReviews(); // відкрита вкладка «Відгуки» = нові відгуки переглянуто
 // дзвіночок і назва вкладки браузера = непрочитані події; на «Клієнтах» і «Відгуках» — непрочитані події цих розділів
 var U=evUnread(),cnt=function(t){return U.filter(function(e){return t.indexOf(e.type)>-1}).length},put=function(sel,k){var x=$(sel);if(x){x.textContent=k>99?'99+':k;x.classList.toggle('show',k>0)}};
-// 03.12: лічильники = непрочитані події свого розділу (нічні передзамовлення до відкриття в «Замовленнях» не рахуються, як і раніше)
-var evPre=function(e){var o=S.orders.filter(function(x){return String(x.id)===String(e.ref)})[0];return !!o&&preWait(o)};
-put('#bdo',U.filter(function(e){return EV_ORDER.indexOf(e.type)>-1&&!evPre(e)}).length);put('#bdb',cnt(EV_BOOK));put('#bdr',cnt(EV_REV.concat(['rating_low'])));put('#bell',U.length);
+put('#bdr',cnt(EV_REV.concat(['rating_low'])));put('#bell',U.length);
 document.title=(U.length?'('+U.length+') ':'')+'Coffee AI — адмін'}
 
 /* ===== Огляд ===== */
 function greet(){var h=new Date().getHours();return (h<5?'Доброї ночі':h<12?'Доброго ранку':h<18?'Доброго дня':'Доброго вечора')+' ☕'}
 function openBadge(){var d=(new Date().getDay()+6)%7,h=S.cfg.hours[d],n=new Date(),t=pad(n.getHours())+':'+pad(n.getMinutes());if(h.closed)return '<span class="badge bad">Сьогодні вихідний</span>';return t>=h.from&&t<h.to?'<span class="badge ok"><span class="dot"></span>Відкрито до '+h.to+'</span>':'<span class="badge warn">Зараз зачинено · '+h.from+'–'+h.to+'</span>'}
 function spark(seed,up){var pts=[],v=50,i,r=seed*9301+49297;for(i=0;i<14;i++){r=(r*9301+49297)%233280;v+=(r/233280-.42+(up?.07:-.05))*22;v=Math.max(10,Math.min(90,v));pts.push(v)}var w=200,h=34,st=w/13,mx=Math.max.apply(null,pts),mn=Math.min.apply(null,pts),y=function(p){return h-3-(p-mn)/(mx-mn||1)*(h-8)},d='M'+pts.map(function(p,i){return (i*st).toFixed(1)+','+y(p).toFixed(1)}).join(' L'),col=up?'var(--ok)':'var(--bad)';return '<svg class="spark" viewBox="0 0 200 34" preserveAspectRatio="none"><defs><linearGradient id="g'+seed+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+col+'" stop-opacity=".28"/><stop offset="1" stop-color="'+col+'" stop-opacity="0"/></linearGradient></defs><path d="'+d+' L200,34 L0,34Z" fill="url(#g'+seed+')"/><path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>'}
-function attention(){var late=S.orders.filter(function(o){return isLate(o)}).length,stops=S.menu.filter(function(m){return m.stop}),bk=S.bookings.filter(function(x){return x.day===0&&x.status==='new'}).length,lap=S.clients.filter(function(c){return c.sub!==false&&c.last>=14}).length,L=[];
-if(late)L.push(['bad','⏰',late+' замовл. чекає понад 10 хв','Прийміть, щоб клієнт не чекав','#orders']);
-if(stops.length)L.push(['','⛔','Стоп-лист: '+stops.length+' поз.',esc(stops.slice(0,2).map(function(m){return m.name}).join(', ')),'#menu']);
-if(bk)L.push(['info','📅',bk+' броней без підтвердження','Сьогодні','#bookings']);
-if(lap)L.push(['ok','💌',lap+' клієнтів давно не були','Надішліть їм «Сумуємо!»','#posts']);
-return '<div class="card" style="margin-top:16px"><h3>Потребує уваги</h3>'+(L.length?'<div class="att">'+L.map(function(x){return '<a class="at '+x[0]+'" href="'+x[4]+'"><span class="e">'+x[1]+'</span><div><b>'+x[2]+'</b><span>'+x[3]+'</span></div></a>'}).join('')+'</div>':'<div class="empty">Усе під контролем ☕</div>')+'</div>'}
+/* 05.12: «Огляд» — лише читання: Admin API «stats» (замовлення, виручка, каса / Mini App, оплата, графіки) і «overview» (броні сьогодні / завтра, стоп-лист, посилання на екран баристи); відгуки — з events.list.
+   Оновлюється кожні 60 с, поки вкладка відкрита (liveTick). Замовлення й броні обробляються на екрані баристи. */
+function ovBookings(ov){var B=ov&&ov.bookings;if(!B)return '<div class="card"><h3>📅 Броні</h3><div class="muted">Дані тимчасово недоступні</div></div>';var w=(+B.today.waiting||0)+(+B.tomorrow.waiting||0),alt=(+B.today.alt||0)+(+B.tomorrow.alt||0);
+  return '<div class="card"><h3>📅 Броні</h3><div class="ovn"><div><span>Сьогодні</span><b>'+B.today.total+'</b></div><div><span>Завтра</span><b>'+B.tomorrow.total+'</b></div></div>'
+  +'<div class="sm" style="margin-top:12px">'+(w?'<span class="badge warn">Чекають рішення баристи: '+w+'</span>':'<span class="ovok">Рішення баристи не потрібне ✓</span>')+'</div>'
+  +'<div class="xs muted" style="margin-top:8px">Гостей сьогодні: '+(+B.today.guests||0)+(alt?' · ще '+alt+' чекають відповіді гостя (запропоновано іншу годину)':'')+'</div></div>'}
+function ovStop(ov){var L=ov&&Array.isArray(ov.stop)?ov.stop:null;if(!L)return '<div class="card"><h3>⛔ Стоп-лист</h3><div class="muted">Дані тимчасово недоступні</div></div>';
+  return '<div class="card"><h3>⛔ Стоп-лист</h3>'+(L.length?'<div><b style="color:var(--bad)">Зараз немає: '+L.length+'</b></div><div class="ovst">'+L.map(function(x){return '<span class="badge bad">'+esc(x.name)+(x.kind==='option'?' <span class="muted" style="font-weight:400">· опція</span>':'')+'</span>'}).join('')+'</div><div class="xs muted" style="margin-top:10px">Повертає бариста на екрані «Стоп-лист»; щоранку о 05:00 усе повертається само.</div>':'<div class="ovok" style="font-size:16px">✓ Усе в наявності</div>')+'</div>'}
+function ovReviews(){var R=(S.reviews||[]).slice().sort(function(a,b){return String(a.at)<String(b.at)?1:String(a.at)>String(b.at)?-1:0}).slice(0,3),st=function(n){return '★'.repeat(n)+'<span class="muted">'+'★'.repeat(5-n)+'</span>'};
+  return '<div class="card"><div class="row" style="justify-content:space-between"><h3>⭐ Останні відгуки</h3><a class="xs" href="#reviews" style="color:var(--accent)">Усі →</a></div>'+(R.length?R.map(function(x){var low=+x.rating<=2;return '<div class="line'+(low?' low':'')+'"><div><b'+(low?'':' style="color:var(--accent)"')+'>'+st(+x.rating||0)+'</b> <span style="display:inline">'+esc(x.name||'Клієнт')+' · '+evTime(x.at)+'</span>'+(x.feedback?'<div style="margin-top:4px">«'+esc(x.feedback)+'»</div>':'')+'</div></div>'}).join(''):'<div class="empty">Оцінок ще немає</div>')+'</div>'}
+function ovHint(ov){var u=(ov&&ov.baristaUrl)||(S.bar&&S.bar.url)||BAR_URL;return '<div class="card ovhint"><span class="e">☕</span><div><b>Замовлення й броні обробляються на екрані баристи</b><span>Прийняти й видати замовлення, підтвердити бронь, стоп-лист — там. Тут — огляд і налаштування.</span></div><a class="btn sm" href="'+esc(u)+'" target="_blank" rel="noopener">Відкрити екран баристи</a></div>'}
+/* 05.12: «Потребує уваги» (скорочено, без посилань на прибрані вкладки): стоп-лист і броні — з «overview», «давно не були» — clients.list (як сегмент розсилки «lapsed»),
+   низькі оцінки ⭐1–2 за 7 днів — з events.list. Нема пунктів — «Усе під контролем ☕». */
+function plur(n,a,b,c){var m=n%10,h=n%100;return n+' '+(m===1&&h!==11?a:m>=2&&m<=4&&(h<12||h>14)?b:c)}
+function ovAttention(ov){var L=[],bu=(ov&&ov.baristaUrl)||(S.bar&&S.bar.url)||BAR_URL;
+  var stop=ov&&Array.isArray(ov.stop)?ov.stop:null;if(stop&&stop.length)L.push(['','⛔','Стоп-лист: '+plur(stop.length,'позиція','позиції','позицій'),esc(stop.slice(0,2).map(function(x){return x.name}).join(', ')+(stop.length>2?'…':'')),'#menu','']);
+  var B=ov&&ov.bookings,w=B?(+B.today.waiting||0)+(+B.tomorrow.waiting||0):0;if(w)L.push(['info','📅',plur(w,'бронь чекає','броні чекають','броней чекають')+' рішення баристи','Відкрити екран баристи →',esc(bu),' target="_blank" rel="noopener"']);
+  var lap=segCount('lapsed');if(lap)L.push(['ok','💌',plur(lap,'клієнт давно не був','клієнти давно не були','клієнтів давно не були'),'Надішліть їм повідомлення →','#posts',' data-seg="lapsed"']);
+  var wk=Date.now()-7*864e5,low=(S.reviews||[]).filter(function(r){var t=Date.parse(r.at);return +r.rating>=1&&+r.rating<=2&&!(t<wk)}).sort(function(a,b){return String(a.at)<String(b.at)?1:-1});
+  if(low.length)L.push(['bad','⚠️','Низька оцінка ⭐'+low[0].rating+(low.length>1?' · ще '+(low.length-1):''),esc((low[0].name||'Клієнт')+(low[0].feedback?': «'+low[0].feedback+'»':' · '+evTime(low[0].at))),'#reviews','']);
+  return '<div class="card" style="margin-top:16px"><h3>Потребує уваги</h3>'+(L.length?'<div class="att">'+L.map(function(x){return '<a class="at '+x[0]+'" href="'+x[4]+'"'+x[5]+'><span class="e">'+x[1]+'</span><div><b>'+x[2]+'</b><span>'+x[3]+'</span></div></a>'}).join('')+'</div>':'<div class="empty">Усе під контролем ☕</div>')+'</div>'}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-seg]');if(a&&AUD[a.dataset.seg])S.draft.segment=a.dataset.seg});
+function vOverview(){return Promise.all([api('stats',{range:S.range}).catch(function(){return null}),api('overview').catch(function(){return null})]).then(function(r){var st=r[0]&&r[0].kpi?r[0]:null,ov=r[1]&&r[1].ok!==false?r[1]:null;if(st)S.stats=st;if(ov)S.ov=ov;st=st||S.stats;ov=ov||S.ov;
+function kp(l,v,d,sd,raw,mon){return '<div class="card kpi"><div class="l">'+l+'</div><div class="v" data-cnt="'+raw+'" data-mon="'+(mon?1:0)+'">'+v+'</div><div class="d '+(d>=0?'up':'dn')+'">'+(d>=0?'▲':'▼')+' '+Math.abs(d)+'% до попереднього періоду</div>'+spark(sd,d>=0)+'</div>'}
+var head='<div class="hello"><div><h1>'+greet()+'</h1><div class="sub"><span>'+new Date().toLocaleDateString('uk-UA',{weekday:'long',day:'numeric',month:'long'})+'</span>'+openBadge()+'</div></div><div class="tabs">'+[['today','Сьогодні'],['week','Тиждень'],['month','Місяць']].map(function(t){return '<button data-act="range" data-id="'+t[0]+'" class="'+(S.range===t[0]?'on':'')+'">'+t[1]+'</button>'}).join('')+'</div></div>';
+var mid='<div class="grid g3" style="margin-top:16px">'+ovBookings(ov)+ovStop(ov)+ovReviews()+'</div>';
+if(!st)return head+'<div class="card" style="margin-top:4px"><div class="muted">Статистика тимчасово недоступна. Спробуємо ще раз за хвилину.</div></div>'+ovAttention(ov)+mid+ovHint(ov);
+var k=st.kpi,mx=Math.max.apply(null,st.hours.map(function(h){return h.v}))||1,tq=st.top.length?st.top[0].q:1;
+return head+'<div class="grid g4">'+kp('Замовлення',k.orders,k.d[0],3,k.orders,0)+kp('Виручка',money(k.revenue),k.d[1],7,k.revenue,1)+kp('Середній чек',money(k.avg),k.d[2],11,k.avg,1)+kp('Нові клієнти',k.newClients,k.d[3],5,k.newClients,0)+'</div>'+ovAttention(ov)+mid+'<div class="grid g2" style="margin-top:16px">'+growthStatsCard()+srcPayCard(st)+'</div>'
++'<div class="grid g21" style="margin-top:16px"><div class="card"><div class="row" style="justify-content:space-between"><h3>'+(S.range==='today'?'Замовлення за годинами':'Виручка за годинами, грн')+'</h3><span class="xs muted">найактивніша година: '+st.hours.reduce(function(a,b){return b.v>a.v?b:a}).h+':00</span></div><div class="bars">'+st.hours.map(function(h){return '<div class="b'+(h.h===st.cur?' cur':'')+'"><i data-v="'+h.v+'" style="height:'+Math.max(2,Math.round(h.v/mx*100))+'%"></i><small>'+h.h+'</small></div>'}).join('')+'</div></div>'
++'<div class="card"><h3>Топ позицій</h3>'+(st.top.length?st.top.map(function(t){return '<div class="hrow"><span>'+esc(t.n)+'</span><b>'+t.q+' шт</b><div class="bar"><i style="width:'+Math.round(t.q/tq*100)+'%"></i></div></div>'}).join(''):'<div class="empty">Ще немає замовлень</div>')+'</div></div>'+daysCard(st)+ovHint(ov)})}
 function countUp(){$$('[data-cnt]').forEach(function(e){var to=+e.dataset.cnt,mon=e.dataset.mon==='1',t0=performance.now(),dur=800;function f(t){var p=Math.min(1,(t-t0)/dur),v=to*(1-Math.pow(1-p,3));e.textContent=mon?money(v):Math.round(v);if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)})}
 
-function localStats(range){var live=S.orders.filter(function(o){return o.status!=='cancelled'}),cnt=live.length,rev=live.reduce(function(a,o){return a+(+o.total||0)},0),hs=[9,10,11,12,13,14,15,16,17,18,19,20],m={},cl={};live.forEach(function(o){var h=new Date(o.at).getHours();m[h]=(m[h]||0)+(+o.total||0);cl[o.name]=1});var tp={};live.forEach(function(o){(o.items||[]).forEach(function(i){tp[i.n]=(tp[i.n]||0)+(i.q||1)})});
-// 04.12: розбивка «Каса / Mini App / Бот» і за оплатою (запасний локальний розрахунок, коли сервер без «stats»)
-var g=function(f){var L=live.filter(f);return {n:L.length,sum:Math.round(L.reduce(function(a,o){return a+(+o.total||0)},0))}},isPos=function(o){return o.source==='каса'};
-return {split:{pos:g(isPos),mini:g(function(o){return o.source==='miniapp'}),bot:g(function(o){return !isPos(o)&&o.source!=='miniapp'})},pay:{card:g(function(o){return isPos(o)&&o.pay==='card'}),cash:g(function(o){return isPos(o)&&o.pay!=='card'}),online:g(function(o){return !isPos(o)})},kpi:{orders:cnt,revenue:rev,avg:cnt?Math.round(rev/cnt):0,newClients:Object.keys(cl).length,d:[0,0,0,0]},hours:hs.map(function(h){return {h:h,v:m[h]||0}}),top:Object.keys(tp).map(function(k){return {n:k,q:tp[k]}}).sort(function(a,b){return b.q-a.q}).slice(0,5),cur:new Date().getHours()}}
-function vOverview(){return api('stats',{range:S.range}).catch(function(){return localStats(S.range)}).then(function(st){S.stats=st;var k=st.kpi,mx=Math.max.apply(null,st.hours.map(function(h){return h.v}))||1,tq=st.top.length?st.top[0].q:1;
-var live=S.orders.filter(function(o){return (o.status==='new'&&!preWait(o))||o.status==='preparing'}).slice(0,4);
-var bk=S.bookings.filter(function(b){return b.day===0&&b.status!=='cancelled'&&b.status!=='declined'}).slice(0,4);
-function kp(l,v,d,sd,raw,mon){return '<div class="card kpi"><div class="l">'+l+'</div><div class="v" data-cnt="'+raw+'" data-mon="'+(mon?1:0)+'">'+v+'</div><div class="d '+(d>=0?'up':'dn')+'">'+(d>=0?'▲':'▼')+' '+Math.abs(d)+'% до попереднього періоду</div>'+spark(sd,d>=0)+'</div>'}
-return '<div class="hello"><div><h1>'+greet()+'</h1><div class="sub"><span>'+new Date().toLocaleDateString('uk-UA',{weekday:'long',day:'numeric',month:'long'})+'</span>'+openBadge()+'</div></div><div class="tabs">'+[['today','Сьогодні'],['week','Тиждень'],['month','Місяць']].map(function(t){return '<button data-act="range" data-id="'+t[0]+'" class="'+(S.range===t[0]?'on':'')+'">'+t[1]+'</button>'}).join('')+'</div></div>'
-+'<div class="grid g4">'+kp('Замовлення',k.orders,k.d[0],3,k.orders,0)+kp('Виручка',money(k.revenue),k.d[1],7,k.revenue,1)+kp('Середній чек',money(k.avg),k.d[2],11,k.avg,1)+kp('Нові клієнти',k.newClients,k.d[3],5,k.newClients,0)+'</div>'+attention()+'<div class="grid g2" style="margin-top:16px">'+growthStatsCard()+srcPayCard(st)+'</div>'
-+'<div class="grid g21" style="margin-top:16px"><div class="card"><div class="row" style="justify-content:space-between"><h3>'+(S.range==='today'?'Замовлення за годинами':'Виручка за годинами, грн')+'</h3><span class="xs muted">найактивніша година: '+st.hours.reduce(function(a,b){return b.v>a.v?b:a}).h+':00</span></div><div class="bars">'+st.hours.map(function(h){return '<div class="b'+(h.h===st.cur?' cur':'')+'"><i data-v="'+h.v+'" style="height:'+Math.max(2,Math.round(h.v/mx*100))+'%"></i><small>'+h.h+'</small></div>'}).join('')+'</div></div>'
-+'<div class="card"><h3>Топ позицій</h3>'+(st.top.length?st.top.map(function(t){return '<div class="hrow"><span>'+esc(t.n)+'</span><b>'+t.q+' шт</b><div class="bar"><i style="width:'+Math.round(t.q/tq*100)+'%"></i></div></div>'}).join(''):'<div class="empty">Ще немає замовлень</div>')+'</div></div>'+daysCard(st)
-+'<div class="grid g2" style="margin-top:16px"><div class="card"><div class="row" style="justify-content:space-between"><h3>Живі замовлення</h3><a class="xs" href="#orders" style="color:var(--accent)">Усі →</a></div>'+(live.length?live.map(function(o){return '<div class="line"><div><b>#'+esc(oShort(o.id))+' · '+esc(o.name)+'</b><span>'+o.items.map(function(i){return esc(i.n)+(i.q>1?' ×'+i.q:'')}).join(', ')+'</span></div><div style="text-align:right"><span class="badge '+ST[o.status][1]+'">'+ST[o.status][0]+'</span><div class="xs muted" style="margin-top:4px">на '+o.pickup+'</div></div></div>'}).join(''):'<div class="empty">Усі замовлення оброблено ☕</div>')+'</div>'
-+'<div class="card"><div class="row" style="justify-content:space-between"><h3>Бронювання сьогодні</h3><a class="xs" href="#bookings" style="color:var(--accent)">Усі →</a></div>'+(bk.length?bk.map(function(b){return '<div class="line'+(isFresh('b:'+b.id)?' fresh-row':'')+'"'+(b.status==='cancelled'?' style="opacity:.55"':'')+'><div><b>'+b.time+' · '+esc(b.name)+'</b><span>'+b.guests+' гост.'+(b.zone?' · '+esc(b.zone):'')+(b.kids?' · дит. стільці: '+b.kids:'')+(b.note?' · '+esc(b.note):'')+'</span></div><span class="badge '+(b.status==='confirmed'?'ok':'warn')+'">'+(b.status==='confirmed'?'Підтверджено':'Очікує')+'</span></div>'}).join(''):'<div class="empty">На сьогодні броней немає</div>')+'</div></div>'})}
 
-/* ===== Замовлення ===== */
 // 03.12: короткий номер замовлення — як бачить клієнт («F56»); повний id показуємо дрібно сірим
 function oShort(id){var p=String(id==null?'':id).split('-').filter(Boolean);var l=p.length?p[p.length-1]:String(id==null?'':id);return l.length>=2?l:String(id==null?'':id).slice(-3)}
 function evT(s){return String(s==null?'':s).replace(/(№|#)(COFFEE-[0-9A-Za-z-]+)/g,function(m,p,id){return p+oShort(id)})}
-function oCard(o){var t=ST[o.status];var late=isLate(o);var acts='';
-if(o.status==='new')acts='<button class="btn sm" data-act="ost" data-id="'+o.id+'" data-to="preparing">Прийняти</button><button class="btn sm bad" data-act="ost" data-id="'+o.id+'" data-to="cancelled">Скасувати</button>';
-else if(o.status==='preparing')acts='<button class="btn sm" data-act="ost" data-id="'+o.id+'" data-to="ready">Готово ☕</button><button class="btn sm bad" data-act="ost" data-id="'+o.id+'" data-to="cancelled">Скасувати</button>';
-else if(o.status==='ready')acts='<button class="btn sm" data-act="ost" data-id="'+o.id+'" data-to="done">Видано</button>';
-return '<div class="oc'+(o.fresh?' fresh':'')+(late?' late':'')+'" draggable="true" data-oid="'+o.id+'"><div class="h"><b>#'+esc(oShort(o.id))+' <small class="xs muted" style="font-weight:400" title="Повний номер">'+esc(o.id)+'</small>'+(o.pre?' <span class="badge warn" title="Передзамовлення">📅 '+esc(preWord(o))+'</span>':'')+'</b><span class="xs '+(late?'dn':'muted')+'">'+ago(o.at)+'</span></div><div class="row" style="gap:8px"><b style="font-weight:600">'+esc(o.name)+'</b>'+lvlBadge(o.level)+'</div><ul>'+o.items.map(function(i){return '<li><span>'+esc(i.n)+(i.q>1?' ×'+i.q:'')+'</span><span class="muted">'+money(i.q*i.p)+'</span></li>'}).join('')+'</ul>'+(o.comment?'<div class="cm">💬 '+esc(o.comment)+'</div>':'')+'<div class="f"><span class="sm muted">'+(o.pre?'Забрати <b style="color:var(--text)">'+esc(preWord(o))+'</b>':'Забрати о <b style="color:var(--text)">'+o.pickup+'</b>')+'</span><b>'+money(o.total)+'</b></div>'+(acts?'<div class="acts">'+acts+'</div>':'')+'</div>'}
-function vOrders(){var cols=['new','preparing','ready','done'];
-return '<div class="top"><div><h1>Замовлення</h1><div class="sub">Перетягуйте картки між колонками або натискайте кнопки. Клієнт отримує повідомлення в боті.</div></div><div class="row"><button class="btn ghost" data-act="sim">+ Симулювати нове замовлення</button></div></div>'+ordStrip()+(S.ordF==='all'?preBlock()+'<div class="kan">'+cols.map(function(c){var l=S.orders.filter(function(o){return o.status===c&&!(c==='new'&&preWait(o))});return '<div class="col" data-col="'+c+'"><h3><span>'+ST[c][0]+'</span><b>'+l.length+'</b></h3>'+(l.length?l.map(oCard).join(''):'<div class="empty xs">Порожньо</div>')+'</div>'}).join('')+'</div>':filtList())+(S.orders.some(function(o){return o.status==='cancelled'})?'<div class="muted sm" style="margin-top:14px">Скасовано сьогодні: '+S.orders.filter(function(o){return o.status==='cancelled'}).length+'</div>':'')}
-function preBlock(){var P=S.orders.filter(preWait).sort(preSort);return P.length?'<div class="card" style="margin-bottom:14px"><div class="row" style="justify-content:space-between"><h3>📅 Передзамовлення <span class="muted" style="font-family:var(--body);font-weight:500">· '+P.length+'</span></h3><span class="xs muted">Прийміть зранку, коли відкриєтесь</span></div><div class="ogrid" style="margin-top:10px">'+P.map(oCard).join('')+'</div></div>':''}
-function ordStrip(){var a=S.orders.filter(function(o){return o.status!=='cancelled'}),n=function(s){return a.filter(function(o){return o.status===s&&!(s==='new'&&preWait(o))}).length},pre=S.orders.filter(function(o){return o.pre&&o.status!=='cancelled'&&o.status!=='done'}).length,late=S.orders.filter(function(o){return isLate(o)}).length,sum=a.filter(function(o){return !isFuturePre(o)}).reduce(function(s,o){return s+o.total},0);
-var P=[['all','Усі',a.length],['new','Нові',n('new')],['preparing','Готуються',n('preparing')],['ready','Чекають видачі',n('ready')],['done','Видані',n('done')]];if(late)P.push(['late','⏰ Затримка',late]);if(pre)P.push(['pre','📅 Передзамовлення',pre]);
-return '<div class="strip">'+P.map(function(p){return '<button type="button" class="p fl'+(S.ordF===p[0]?' on':'')+(p[0]==='late'?' lt':'')+'" data-act="ofil" data-id="'+p[0]+'">'+p[1]+' <b>'+p[2]+'</b></button>'}).join('')+'<span class="p" style="margin-left:auto">Сума за день <b>'+money(sum)+'</b></span></div>'}
-function filtList(){var f=S.ordF,l=S.orders.filter(function(o){return f==='late'?(isLate(o)):f==='pre'?(o.pre&&o.status!=='cancelled'&&o.status!=='done'):o.status===f&&!(f==='new'&&preWait(o))});if(f==='pre')l.sort(preSort);var title=f==='late'?'Затримка: чекають понад 10 хв':f==='pre'?'📅 Передзамовлення':ST[f][0];return '<div class="row" style="margin-bottom:14px;justify-content:space-between"><h3 style="font-size:18px">'+title+' <span class="muted" style="font-family:var(--body);font-weight:500">· '+l.length+'</span></h3><button class="btn ghost sm" data-act="ofil" data-id="all">← Усі колонки</button></div>'+(l.length?'<div class="ogrid">'+l.map(oCard).join('')+'</div>':'<div class="card empty" style="padding:50px">'+(f==='new'?'Нових замовлень немає ☕':'Тут поки порожньо')+'</div>')}
-function setOrder(id,to){var sid=oShort(id);evDoneOrder(id);return api('orders.status',{id:id,status:to}).then(function(){S.orders.forEach(function(o){if(String(o.id)===String(id)){o.status=to;o.fresh=false}});var o=S.orders.filter(function(x){return String(x.id)===String(id)})[0];toast(to==='preparing'?'Замовлення #'+sid+' прийнято, клієнт отримав повідомлення':to==='ready'?'#'+sid+' готове: клієнту надіслано «Можна забирати» ☕':to==='cancelled'?'Замовлення #'+sid+' скасовано':'#'+sid+' видано');badge();render()})}
 
 /* ===== 03.12 «Автоматизація та зростання»: відгуки в Google, повернення клієнтів, тижневий звіт =====
    Налаштування — Coffee_AI_Settings «growth» (Admin API growth.get / growth.save); тест — growth.test (повідомлення вам у Telegram);
@@ -665,29 +641,110 @@ function grEdit(){if(!S.grEdit)S.grEdit=clone((S.growth&&S.growth.growth)||growD
 function grGet(path){var o=grEdit();path.split('.').forEach(function(k){o=o==null?o:o[k]});return o==null?'':o}
 function grSet(path,v){var o=grEdit(),k=path.split('.');for(var i=0;i<k.length-1;i++)o=o[k[i]];o[k[k.length-1]]=v}
 var GR_NUM=['google.min','winback.days','winback.gift.pct','winback.gift.maxValue','winback.gift.itemMax','winback.validDays','winback.perDay','winback.quietFrom','winback.quietTo','weekly.dow'];
-function growthCard(){var G=grEdit(),st=(S.growth&&S.growth.stats)||null,W=G.winback,DOW=['Понеділок','Вівторок','Середа','Четвер','Пʼятниця','Субота','Неділя'];
-  var sec=function(key,ico,title,desc,body,showBody){return '<div class="card scard'+(G[key].on?'':' off')+'">'+sHead(ico,title,desc,tgl(G[key].on,'grtog',key))+(showBody===false?'':'<div class="sbody">'+body+'</div>')+'</div>'};
+/* ===== 05.12 «Автоматизація»: усе, що бот робить сам =====
+   Ключі Coffee_AI_Settings і ендпоїнти ті самі, що й раніше в «Налаштуваннях»:
+   нагадування про бронь і звіт за день — settings.save (booking.reminders / remindMin, general.report);
+   повернення клієнтів, відгуки в Google, звіт тижня — growth.save («growth»); подарунок на ДН — loyalty.save («loyalty».birthday);
+   неприйняті замовлення — staff_group_notify (barista.save, той самий перемикач «Дублювати в Telegram-групу»).
+   Цифри — growth.stats (журнал Coffee_AI_Growth_Log + замовлення), clients.list, events.list; чого сервер не рахує — «—».
+   Приклади повідомлень — тексти з шаблонів бота (n8n: «Нагадування про бронювання», «Повернення клієнтів», «Подарунки на ДН», бот 01 «Google Review», «Звіт за день», «Звіт тижня», «Неприйняті замовлення»). */
+var DOW_UA=['Понеділок','Вівторок','Середа','Четвер','Пʼятниця','Субота','Неділя'],DOW_IN=['щопонеділка','щовівторка','щосереди','щочетверга','щоп’ятниці','щосуботи','щонеділі'];
+function auBase(){var c=S.cfgSaved||S.cfg||{},L=S.loySaved||loyNorm(null),b=L.birthday||{};return {rem:!!c.reminders,remMin:+c.remindMin||120,rep:!!c.report,bd:!!b.enabled,bdValid:+b.validDays||7,bdBefore:b.daysBefore==null||b.daysBefore===''?3:+b.daysBefore}}
+function auEd(){return S.au||(S.au=auBase())}
+function remLab(m){m=+m;return m<60?m+' хв':m===60?'1 год':m===90?'1,5 год':'2 год'}
+function ddmmIn(days){var d=new Date(Date.now()+days*864e5);return pad(d.getDate())+'.'+pad(d.getMonth()+1)}
+function auGift(g){return g.type==='pct'?'−'+g.pct+'% (до '+g.maxValue+' ₴)':'безкоштовна позиція ('+((g.cats||[]).join(' / ')||'—')+', до '+g.itemMax+' ₴)'}
+// бульбашка повідомлення бота в стилі Telegram + інлайн-кнопки під нею
+function auBub(text,btns,isHtml){return '<div class="abub">'+(isHtml?text:esc(text)).replace(/\n/g,'<br>')+'<span class="tm">'+hhmm(new Date())+'</span></div>'+(btns&&btns.length?'<div class="abtns">'+btns.map(function(b){return '<span>'+esc(b)+'</span>'}).join('')+'</div>':'')}
+function auCard(o){var pv=S.auPv&&S.auPv[o.k];S.auMore=S.auMore||{};
+  return '<div class="card ac'+(o.on?'':' off')+'" id="au-'+o.k+'"><div class="ach"><div class="aci">'+o.ic+'</div><div class="acn"><h3>'+o.t+'</h3><span class="muted sm">'+o.d+'</span></div><div class="acr"><span class="badge '+(o.on?'ok':'warn')+'">'+(o.on?'Увімкнено':'Вимкнено')+'</span>'+o.sw+'</div></div>'
+  +'<div class="flow"><div><small>Коли</small><b>'+o.w+'</b></div><span class="fa">→</span><div><small>Що робить бот</small><b>'+o.a+'</b></div></div>'
+  +(o.ctl?'<div class="acc">'+o.ctl+'</div>':'')
+  +(o.more?'<details class="amore" data-k="'+o.k+'"'+(S.auMore[o.k]?' open':'')+'><summary>Усі налаштування</summary><div class="amb">'+o.more+'</div></details>':'')
+  +'<div class="acf"><span class="stt">'+o.s+'</span><button class="btn ghost sm" type="button" data-act="auprev" data-id="'+o.k+'">'+(pv?'Сховати':'Переглянути повідомлення')+'</button></div>'
+  +(pv?'<div class="apb"><div class="xs muted" style="margin-bottom:8px">'+(o.pn||'Так це отримає клієнт у Telegram (клієнти з англійською мовою — англійською):')+'</div>'+o.p+'</div>':'')+'</div>'}
+function vAuto(){var E=auEd(),B=auBase(),G=grEdit(),GS=(S.growth&&S.growth.growth)||growDef(),W=G.winback,st=(S.growth&&S.growth.stats)||null,w30=st&&st.winback30,g30=st&&st.google?st.google.offered30:null,L=S.loySaved||loyNorm(null),bdName=(L.birthday&&L.birthday.name)||'Кава в подарунок';
+  if(!S.bar&&!S.barLoad){S.barLoad=1;setTimeout(barLoad,0)}
+  var staff=S.bar?!!S.bar.staffGroup:null;
+  // поля (ті самі data-gr, що були в «Налаштуваннях»)
   var inp=function(p,l,a){return '<div class="fld"><label>'+l+'</label><input class="in" data-gr="'+p+'" '+(a||'')+' value="'+esc(grGet(p))+'"></div>'};
   var num=function(p,l,mn,mx){return inp(p,l,'type="number" min="'+mn+'" max="'+mx+'"')};
   var ta=function(p,l){return '<div class="fld"><label>'+l+'</label><textarea class="in" data-gr="'+p+'" style="min-height:96px">'+esc(grGet(p))+'</textarea></div>'};
   var sel=function(p,l,opts){var v=String(grGet(p));return '<div class="fld"><label>'+l+'</label><select class="in" data-gr="'+p+'">'+opts.map(function(o){return '<option value="'+esc(o[0])+'"'+(String(o[0])===v?' selected':'')+'>'+esc(o[1])+'</option>'}).join('')+'</select></div>'};
-  var test=function(part,l){return '<div class="sfoot"><button type="button" class="btn ghost sm stest" data-act="grtest" data-id="'+part+'">'+(l||'Надіслати тест мені')+'</button></div>'};
-  var gs=st&&st.google?'<p class="xs muted" style="margin:0 0 10px">Запропоновано за 30 днів: <b>'+st.google.offered30+'</b> · усього: '+st.google.offered+'</p>':'';
-  var w30=st&&st.winback30;var ws=w30?'<p class="xs muted" style="margin:0 0 10px">За 30 днів: надіслано <b>'+w30.sent+'</b>, повернулось <b>'+w30.returned+'</b> ('+w30.pct+'%), використано подарунків '+w30.giftsUsed+'</p>':'';
+  var inl=function(lab,ctl){return '<label class="aci2"><span class="muted sm">'+lab+'</span>'+ctl+'</label>'};
+  var nIn=function(attr,v,mn,mx){return '<input class="in" type="number" min="'+mn+'" max="'+mx+'" '+attr+' value="'+esc(v)+'" style="width:88px;padding:8px 10px">'};
   var giftBody=W.gift.type==='pct'?'<div class="two">'+num('winback.gift.pct','Знижка, %',1,90)+num('winback.gift.maxValue','Не більше, ₴',1,10000)+'</div>'
     :'<label class="xs muted">Безкоштовна позиція — найдорожча з вибраних категорій</label><div class="chips" style="margin:6px 0 12px">'+allCats().map(function(c){return '<button type="button" class="chip'+(W.gift.cats.indexOf(c)>-1?' on':'')+'" data-act="grcat" data-id="'+esc(c)+'">'+esc(c)+'</button>'}).join('')+'</div>'+num('winback.gift.itemMax','Безкоштовно до, ₴',1,10000);
-  return '<section class="sgrow" id="growth"><div class="ssec"><div><h2>🚀 Автоматизація та зростання</h2><p>Відгуки в Google, повернення клієнтів і тижневий звіт. Кожна функція вмикається окремо; тексти — українською й англійською (клієнт отримує своєю мовою).</p></div><button class="btn" data-act="grsave">Зберегти</button></div>'
-  +sec('google','⭐','Відгуки в Google','Після високої оцінки бот дякує клієнту й пропонує залишити відгук у Google — одному клієнту не частіше 1 разу на 30 днів. Без посилання кнопка не показується.',
-    (gs?sGrp('Статистика',gs):'')+sGrp('Посилання й умови',inp('google.link','Посилання на відгук Google','placeholder="https://g.page/r/…/review" inputmode="url"')+sel('google.min','Пропонувати після оцінки',[[5,'⭐5'],[4,'⭐4 і вище']]))+sGrp('Тексти повідомлень','<div class="two">'+ta('google.text_uk','Текст подяки (UA)')+ta('google.text_en','Текст подяки (EN)')+'</div>')+test('google'))
-  +sec('winback','💛','Повернення клієнтів','Щодня об 11:00 бот пише клієнтам, які давно не заходили (щонайменше 2 замовлення раніше), і дарує персональний подарунок. Тихі години, ліміт на день і відписка («Більше не надсилати акції», /stop_promo) враховуються.',
-    (ws?sGrp('Статистика',ws):'')+sGrp('Умови','<div class="two">'+num('winback.days','Скільки днів без візиту',7,365)+num('winback.perDay','Не більше повідомлень на день',1,500)+'</div>')
-    +sGrp('Подарунок','<div class="two">'+sel('winback.gift.type','Подарунок',[['pct','Знижка % на наступне замовлення'],['item','Безкоштовна позиція']])+num('winback.validDays','Подарунок діє, днів',1,60)+'</div>'+giftBody)
-    +sGrp('Тихі години','<div class="two">'+num('winback.quietFrom','Тихі години: з (година)',0,23)+num('winback.quietTo','до (година)',0,23)+'</div>')
-    +sGrp('Тексти повідомлень','<p class="xs muted" style="margin:0 0 12px">Одному клієнту — не частіше 1 разу на 30 днів; хто заблокував бота — більше не отримує. У тексті: {name} — ім’я, {gift} — подарунок, {until} — до якої дати діє.</p>'
-    +'<div class="two">'+ta('winback.text_uk','Текст (UA)')+ta('winback.text_en','Текст (EN)')+'</div>')+test('winback'))
-  +sec('weekly','📈','Звіт тижня','Раз на тиждень надсилає власнику в Telegram підсумок: виручка, замовлення, топ позицій, нові клієнти.',
-    sGrp('Розклад','<p class="xs muted" style="margin:0 0 12px">Приходить у той самий чат, що й «Звіт за день». Також: повернулось клієнтів, середня оцінка, запропоновано відгуків у Google.</p><div class="two">'+sel('weekly.dow','День',DOW.map(function(d,i){return [i+1,d]}))+inp('weekly.time','Час (Київ)','type="time"')+'</div>')+test('weekly','Надіслати тестовий звіт зараз'),G.weekly.on)
-  +'<p class="xs muted snote">Не забудьте натиснути «Зберегти». Кнопки тесту надсилають повідомлення вам у Telegram (з тими налаштуваннями, що зараз на екрані).</p></section>'}
+  var lowN=(S.reviews||[]).filter(function(r){return +r.rating>=1&&+r.rating<=3}).length,bdN=(S.clients||[]).filter(function(c){return c.bd}).length;
+  // підсумок — лише збережені (чинні) налаштування
+  var onL=[B.rem,GS.winback.on,B.bd,GS.google.on,B.rep,GS.weekly.on,staff===true],act=onL.filter(Boolean).length;
+  var msgs=w30&&g30!=null?(+w30.sent||0)+(+g30||0):null;
+  var kp=function(l,v,d){return '<div class="card kpi"><div class="l">'+l+'</div><div class="v">'+v+'</div><div class="d'+(v==='—'?'':' up')+'" style="'+(v==='—'?'color:var(--muted)':'')+'">'+d+'</div></div>'};
+  var exOrder='F82';
+  return '<div class="top"><div><h1>Автоматизація</h1><div class="sub">Бот працює за вас: нагадує, повертає клієнтів, просить відгуки й шле звіти</div></div><button class="btn" data-act="ausave">Зберегти</button></div>'
+  +'<div class="grid g4 asum">'+kp('Активних сценаріїв',act+' з 7',staff===null?'завантажую стан групи…':'працюють без вас')
+  +kp('Повідомлень за 30 днів',msgs==null?'—':msgs,msgs==null?'даних поки немає':'повернення клієнтів + відгуки Google')
+  +kp('Повернулося клієнтів',w30?w30.returned:'—',w30?'з '+w30.sent+' запрошених за 30 днів':'даних поки немає')
+  +kp('Дохід від автоматизацій','—','сервер поки цього не рахує')+'</div>'
+  +'<h3 class="ash">👥 Для клієнтів</h3><div class="grid g2 agrid">'
+  +auCard({k:'rem',ic:'⏰',t:'Нагадування про бронь',d:'Гість приходить частіше, а порожніх столиків менше',on:E.rem,sw:tgl(E.rem,'autog','rem'),
+    w:'Підтверджена бронь на сьогодні: до візиту '+remLab(E.remMin),a:'Пише гостю в Telegram і дає кнопку «Скасувати бронювання»',
+    ctl:inl('Нагадати за','<select class="in" data-au="remMin" style="width:130px;padding:8px 10px">'+[15,30,45,60,90,120].map(function(m){return '<option value="'+m+'"'+(+E.remMin===m?' selected':'')+'>'+remLab(m)+'</option>'}).join('')+'</select>'),
+    s:'За 30 днів: — · бот перевіряє броні кожні 15 хв',
+    p:auBub('⏰ Нагадуємо: сьогодні о 19:00 на вас чекає столик на 2 гост. Якщо плани змінились — скасуйте бронювання.',['Скасувати бронювання'])})
+  +auCard({k:'winback',ic:'💌',t:'Повернення клієнтів',d:'Сам нагадує про вас тим, хто давно не заходив',on:W.on,sw:tgl(W.on,'grtog','winback'),
+    w:'Клієнт не замовляв '+W.days+' дн. (раніше мав щонайменше 2 замовлення)',a:'Об 11:00 пише «Сумуємо!» і дарує '+esc(auGift(W.gift))+' на '+W.validDays+' дн.',
+    ctl:inl('Якщо не був, днів',nIn('data-gr="winback.days"',W.days,7,365))+inl('Подарунок діє, днів',nIn('data-gr="winback.validDays"',W.validDays,1,60)),
+    more:sGrp('Умови',num('winback.perDay','Не більше повідомлень на день',1,500))
+      +sGrp('Подарунок',sel('winback.gift.type','Подарунок',[['pct','Знижка % на наступне замовлення'],['item','Безкоштовна позиція']])+giftBody)
+      +sGrp('Тихі години','<div class="two">'+num('winback.quietFrom','Тихі години: з (година)',0,23)+num('winback.quietTo','до (година)',0,23)+'</div>')
+      +sGrp('Тексти повідомлень','<p class="xs muted" style="margin:0 0 12px">Одному клієнту — не частіше 1 разу на 30 днів; хто заблокував бота або натиснув «Більше не надсилати акції» (/stop_promo) — не отримує. У тексті: {name} — ім’я, {gift} — подарунок, {until} — до якої дати діє.</p><div class="two">'+ta('winback.text_uk','Текст (UA)')+ta('winback.text_en','Текст (EN)')+'</div>'),
+    s:w30?'За 30 днів: надіслано '+w30.sent+' · повернулось '+w30.returned+(w30.sent?' ('+w30.pct+'%)':'')+' · подарунків використано '+w30.giftsUsed:'За 30 днів: —',
+    p:auBub(String(W.text_uk||'').replace(/\{name\}/g,'Олена').replace(/\{gift\}/g,auGift(W.gift)).replace(/\{until\}/g,ddmmIn(+W.validDays||7)),['☕ Відкрити кав\'ярню','🔕 Більше не надсилати акції'])})
+  +auCard({k:'bd',ic:'🎂',t:'Подарунки на день народження',d:'Приємний привід зайти й привести друзів',on:E.bd,sw:tgl(E.bd,'autog','bd'),
+    w:'До дня народження клієнта '+(+E.bdBefore?E.bdBefore+' дн. або менше':'— сьогодні'),a:'Вітає в боті й дарує «'+esc(bdName)+'» (раз на рік)',
+    ctl:inl('За скільки днів до свята',nIn('data-au="bdBefore"',E.bdBefore,0,14))+inl('Подарунок діє, днів',nIn('data-au="bdValid"',E.bdValid,1,30)),
+    more:'<p class="sm muted" style="margin:0">Що саме дарувати (назва, категорії, «безкоштовно до, ₴») — у вкладці <a href="#loyalty" style="color:var(--accent)">«Лояльність»</a> → «День народження». Дату клієнт один раз вказує в Mini App. Перевірка — щодня о 10:00.</p>',
+    s:'За 30 днів: — · дату народження вказали: '+bdN+' клієнт.',
+    p:auBub('🎂 Скоро ваш день народження ('+ddmmIn(+E.bdBefore||0)+') — вітаємо заздалегідь! 🎉\nВаш подарунок: «'+bdName+'». Діє до '+ddmmIn((+E.bdBefore||0)+(+E.bdValid||7))+'.\nЗастосуйте його в кошику Mini App.',['🎁 Мої подарунки'])})
+  +auCard({k:'google',ic:'⭐',t:'Відгуки в Google',d:'Задоволені гості лишають відгук, невдоволені пишуть вам',on:G.google.on,sw:tgl(G.google.on,'grtog','google'),
+    w:'Гість поставив оцінку '+(+G.google.min===5?'⭐5':'⭐4 або ⭐5')+' (оцінки ⭐1–3 йдуть вам)',a:'Дякує й просить відгук у Google; низьку оцінку одразу надсилає в групу персоналу',
+    ctl:'<input class="in" data-gr="google.link" placeholder="Посилання на відгук: https://g.page/r/…/review" inputmode="url" value="'+esc(G.google.link)+'" style="flex:1 1 220px;min-width:0"><select class="in" data-gr="google.min" style="width:auto;padding:8px 10px"><option value="5"'+(+G.google.min===5?' selected':'')+'>після ⭐5</option><option value="4"'+(+G.google.min===4?' selected':'')+'>після ⭐4 і вище</option></select>',
+    more:'<p class="xs muted" style="margin:0 0 12px">Одному клієнту — не частіше 1 разу на 30 днів. Без посилання кнопка не показується.</p><div class="two">'+ta('google.text_uk','Текст подяки (UA)')+ta('google.text_en','Текст подяки (EN)')+'</div>',
+    s:'За 30 днів: запропоновано відгук '+(g30==null?'—':g30)+' раз · низьких оцінок (⭐1–3) за 14 днів: '+lowN+(G.google.link?'':' · <span class="badge warn">немає посилання</span>'),
+    p:auBub(G.google.text_uk||'',G.google.link?['⭐ Залишити відгук на Google']:[])+(G.google.link?'':'<div class="xs muted" style="margin-top:6px">Кнопка з’явиться, коли вкажете посилання.</div>')})
+  +'</div><h3 class="ash">🧾 Для власника</h3><div class="grid g2 agrid">'
+  +auCard({k:'rep',ic:'📊',t:'Звіти в Telegram',d:'Підсумки приходять самі, зайвих екранів не треба',on:E.rep||G.weekly.on,sw:tgl(E.rep,'autog','rep'),
+    w:(E.rep?'Щодня о 21:30':'')+(E.rep&&G.weekly.on?' і ':'')+(G.weekly.on?DOW_IN[(+G.weekly.dow||1)-1]+' о '+esc(G.weekly.time):'')+(!E.rep&&!G.weekly.on?'Звіти вимкнено':''),
+    a:'Надсилає підсумок у чат «Звіт за день»: замовлення, виручка, топ-позиції, броні, оцінки',
+    ctl:inl('Звіт тижня',tgl(G.weekly.on,'grtog','weekly'))+'<select class="in" data-gr="weekly.dow" style="width:auto;padding:8px 10px">'+DOW_UA.map(function(d,i){return '<option value="'+(i+1)+'"'+(+G.weekly.dow===i+1?' selected':'')+'>'+d+'</option>'}).join('')+'</select><input class="in" type="time" data-gr="weekly.time" value="'+esc(G.weekly.time)+'" style="width:120px;padding:8px 10px">',
+    s:'Звіт за день: '+(E.rep?'увімкнено':'вимкнено')+' · звіт тижня: '+(G.weekly.on?'увімкнено':'вимкнено'),
+    pn:'Так виглядає звіт за день (цифри для прикладу):',
+    p:auBub('📊 Звіт за '+ddmmIn(0)+'\n\n🧾 Замовлень: 23 (видано 21, скасовано 1, в роботі 1)\n💰 Виручка: 2 140 грн · середній чек: 102 грн\n🏆 Топ-5 позицій:\n1. Капучино — 9 шт\n2. Лате — 6 шт\n3. Круасан мигдальний — 4 шт\n📅 Бронювань на завтра: 3 (підтверджено 2, очікує 1)\n⭐ Середня оцінка: 4.8 (6 оцін.)\n🎁 Бали: нараховано 210, обміняно на нагороди 70 (1 обм.) · подарунків застосовано: 2')})
+  +auCard({k:'unacc',ic:'🚨',t:'Довго не прийняте замовлення',d:'Ви помітите затримку раніше, ніж клієнт',on:staff===true,sw:staff===null?'<span class="xs muted">…</span>':tgl(staff,'bagroup'),
+    w:'Замовлення не прийняте 10 хв (передзамовлення — за 45 хв до часу)',a:'Один раз нагадує в Telegram-групу персоналу з номером, складом і сумою',
+    ctl:inl('Нагадати через','<b>10 хв</b>')+'<span class="xs muted">Працює, коли увімкнено «Дублювати замовлення й броні в Telegram-групу» (той самий перемикач, що в «Налаштуваннях» → «Екран баристи»). Зберігається одразу.</span>',
+    s:'За 30 днів: —',pn:'Так це приходить у групу персоналу:',
+    p:auBub('⏰ <b>Замовлення №'+exOrder+' не прийняте вже 10 хв</b> (оформлене о 12:40).\n2×Капучино, 1×Круасан мигдальний\nСума: 255 грн.\nПрийміть або скасуйте його кнопками під карткою замовлення.',[],true)})
+  +'</div><div class="card atest"><div class="row" style="justify-content:space-between;gap:14px;flex-wrap:wrap"><div><h3 style="margin:0 0 2px">🧪 Перевірити, що отримає клієнт</h3><span class="muted sm">Надішле вам у Telegram тестові повідомлення українською й англійською — з налаштуваннями, що зараз на екрані</span></div><div class="row" style="gap:8px;flex-wrap:wrap">'
+  +[['google','⭐ Відгук у Google'],['winback','💌 Повернення клієнта'],['weekly','📈 Звіт тижня']].map(function(x){return '<button type="button" class="btn ghost sm stest" data-act="grtest" data-id="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div></div></div>'
+  +'<p class="xs muted" style="margin:14px 2px 0">Не забудьте натиснути «Зберегти» вгорі. Перемикач «Довго не прийняте замовлення» зберігається одразу.</p>'}
+document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-act^="au"]');if(!t)return;var a=t.dataset.act,id=t.dataset.id;
+  if(a==='autog'){var E=auEd();E[id]=!E[id];render(true);return}
+  if(a==='auprev'){S.auPv=S.auPv||{};S.auPv[id]=!S.auPv[id];render(true);return}
+  if(a==='ausave'){var E2=auEd(),B=auBase(),jobs=[],gOld=JSON.stringify((S.growth&&S.growth.growth)||null),gNew=JSON.stringify(grEdit());
+    if(!(+E2.bdValid>=1&&+E2.bdValid<=30)){toast('Подарунок на ДН діє від 1 до 30 днів',1);return}if(!(+E2.bdBefore>=0&&+E2.bdBefore<=14)){toast('За скільки днів до ДН — від 0 до 14',1);return}
+    if(E2.rem!==B.rem||+E2.remMin!==+B.remMin||E2.rep!==B.rep){var cf=clone(S.cfgSaved||S.cfg);cf.reminders=E2.rem;cf.remindMin=+E2.remMin;cf.report=E2.rep;if(cf.booking){cf.booking.reminders=E2.rem;cf.booking.remindMin=+E2.remMin}
+      jobs.push(api('settings.save',{cfg:cf}).then(function(r){if(r&&r.ok===false)throw new Error(r.error||'');S.cfgSaved=cf;['reminders','remindMin','report'].forEach(function(k){S.cfg[k]=cf[k]});if(S.cfg.booking){S.cfg.booking.reminders=cf.reminders;S.cfg.booking.remindMin=cf.remindMin}}))}
+    if(gNew!==gOld){if(!CFG.apiBase){S.growth={growth:clone(grEdit()),stats:S.growth&&S.growth.stats};S.grEdit=null}
+      else jobs.push(api('growth.save',{growth:grEdit()}).then(function(r){if(r&&r.ok===false)throw new Error(r.error||'');S.growth={growth:r.growth,stats:r.stats};S.grEdit=null}))}
+    if(E2.bd!==B.bd||+E2.bdValid!==+B.bdValid||+E2.bdBefore!==+B.bdBefore){var LV=clone(S.loySaved||loyNorm(null));LV.birthday.enabled=E2.bd;LV.birthday.validDays=+E2.bdValid;LV.birthday.daysBefore=+E2.bdBefore;
+      jobs.push(api('loyalty.save',{loy:LV}).then(function(r){if(r&&r.ok===false)throw new Error(r.error||'');S.loySaved=LV;S.loy=loyNorm(S.loy);if(S.loy&&S.loy.birthday){S.loy.birthday.enabled=LV.birthday.enabled;S.loy.birthday.validDays=LV.birthday.validDays;S.loy.birthday.daysBefore=LV.birthday.daysBefore}}))}
+    if(!jobs.length&&gNew===gOld){toast('Змін немає');return}
+    t.disabled=true;Promise.all(jobs).then(function(){S.au=null;toast('Збережено. Бот застосує налаштування одразу');render(true)}).catch(function(x){t.disabled=false;toast(x&&x.message?x.message:'Не вдалося зберегти',1)});return}});
+document.addEventListener('input',function(e){var t=e.target;if(!t.dataset||!t.dataset.au)return;auEd()[t.dataset.au]=t.value===''?'':+t.value});
+document.addEventListener('change',function(e){var t=e.target;if(!t.dataset||!t.dataset.au)return;auEd()[t.dataset.au]=t.value===''?'':+t.value;render(true)});
+document.addEventListener('toggle',function(e){var d=e.target;if(d&&d.matches&&d.matches('details.amore')){S.auMore=S.auMore||{};S.auMore[d.dataset.k]=d.open}},true);
 /* 04.12: статистика рахує всі джерела — бот, Mini App і касу екрана баристи (Admin API «stats»); розбивка «Каса / Mini App» і за оплатою */
 function srcPayCard(st){if(!st||!st.split||!st.pay)return '';
 function rows(L){var mx=Math.max.apply(null,L.map(function(x){return x[2]}))||1;return L.map(function(x){return '<div class="hrow"><span>'+x[0]+' <span class="xs muted">· '+x[1]+' зам.</span></span><b>'+money(x[2])+'</b><div class="bar"><i style="width:'+Math.round(x[2]/mx*100)+'%"></i></div></div>'}).join('')}
@@ -696,13 +753,13 @@ return '<div class="card"><h3>Каса / Mini App</h3>'+rows(src)+'<h3 style="ma
 function daysCard(st){if(!st||S.range==='today'||!Array.isArray(st.days)||!st.days.length)return '';var mx=Math.max.apply(null,st.days.map(function(d){return d.v}))||1,td=kyivNowA().date,few=st.days.length<=7,W=['нд','пн','вт','ср','чт','пт','сб'];
 return '<div class="card" style="margin-top:16px"><div class="row" style="justify-content:space-between"><h3>Виручка за днями, грн</h3><span class="xs muted">'+st.days.reduce(function(a,d){return a+d.n},0)+' замовлень</span></div><div class="bars">'+st.days.map(function(d){return '<div class="b'+(d.d===td?' cur':'')+'" title="'+d.d.slice(8,10)+'.'+d.d.slice(5,7)+' · '+d.n+' зам."><i data-v="'+d.v+'" style="height:'+Math.max(2,Math.round(d.v/mx*100))+'%"></i><small>'+(few?W[new Date(d.d+'T12:00:00').getDay()]+' '+d.d.slice(8,10):d.d.slice(8,10))+'</small></div>'}).join('')+'</div></div>'}
 function growthStatsCard(){var st=S.growth&&S.growth.stats,on=S.growth&&S.growth.growth&&S.growth.growth.winback&&S.growth.growth.winback.on,w=st&&st.winback30;
-  return '<div class="card"><h3>💛 Повернулось клієнтів</h3>'+(w?'<div style="font:700 34px var(--disp);line-height:1">'+w.returned+'</div><div class="muted" style="margin-top:6px">з '+w.sent+' запрошених за 30 днів'+(w.sent?' · '+w.pct+'%':'')+'</div>':'<div class="muted">Даних ще немає</div>')+(on?'':'<div class="xs muted" style="margin-top:8px">Повернення вимкнено — <a href="#setup" style="color:var(--accent)">увімкнути в Налаштуваннях</a></div>')+'</div>'}
+  return '<div class="card"><h3>💛 Повернулось клієнтів</h3>'+(w?'<div style="font:700 34px var(--disp);line-height:1">'+w.returned+'</div><div class="muted" style="margin-top:6px">з '+w.sent+' запрошених за 30 днів'+(w.sent?' · '+w.pct+'%':'')+'</div>':'<div class="muted">Даних ще немає</div>')+(on?'':'<div class="xs muted" style="margin-top:8px">Повернення вимкнено — <a href="#auto" style="color:var(--accent)">увімкнути в «Автоматизації»</a></div>')+'</div>'}
 function growthPostsCard(){var st=S.growth&&S.growth.stats,a=st&&st.winback,b=st&&st.winback30,on=S.growth&&S.growth.growth&&S.growth.growth.winback&&S.growth.growth.winback.on;
   var cell=function(l,v){return '<div><div class="xs muted">'+l+'</div><b style="font-size:20px">'+v+'</b></div>'};
   return '<div class="card" style="margin-bottom:16px"><div class="row" style="justify-content:space-between"><h3 style="margin:0">💛 Повернення клієнтів</h3><span class="badge'+(on?' ok':'')+'">'+(on?'увімкнено':'вимкнено')+'</span></div>'
   +(a?'<div class="grid g4" style="margin-top:12px">'+cell('Надіслано',a.sent)+cell('Повернулось',a.returned)+cell('Відсоток',a.pct+'%')+cell('Використано подарунків',a.giftsUsed)+'</div><div class="xs muted" style="margin-top:8px">За останні 30 днів: надіслано '+b.sent+', повернулось '+b.returned+' ('+b.pct+'%). Повернулось = замовлення протягом строку дії подарунка.</div>':'<div class="muted" style="margin-top:8px">Даних ще немає.</div>')
-  +'<div class="xs muted" style="margin-top:6px"><a href="#setup" style="color:var(--accent)">Налаштувати в «Налаштуваннях» → «Автоматизація та зростання»</a></div></div>'}
-function growthRefresh(){if(!CFG.apiBase||!CFG.token||['overview','posts','setup'].indexOf(S.view)<0)return;api('growth.stats').then(function(r){if(!r||!r.stats)return;var ch=JSON.stringify(r.stats)!==JSON.stringify(S.growth&&S.growth.stats);S.growth={growth:(S.growth&&S.growth.growth)||r.growth,stats:r.stats,defaults:r.defaults};if(ch&&liveSafe())render(true)}).catch(function(){})}
+  +'<div class="xs muted" style="margin-top:6px"><a href="#auto" style="color:var(--accent)">Налаштувати у вкладці «Автоматизація»</a></div></div>'}
+function growthRefresh(){if(!CFG.apiBase||!CFG.token||['overview','posts','auto'].indexOf(S.view)<0)return;api('growth.stats').then(function(r){if(!r||!r.stats)return;var ch=JSON.stringify(r.stats)!==JSON.stringify(S.growth&&S.growth.stats);S.growth={growth:(S.growth&&S.growth.growth)||r.growth,stats:r.stats,defaults:r.defaults};if(ch&&liveSafe())render(true)}).catch(function(){})}
 document.addEventListener('input',function(e){var t=e.target;if(!t.dataset||!t.dataset.gr)return;var p=t.dataset.gr,v=t.value;grSet(p,GR_NUM.indexOf(p)>-1?(v===''?'':Number(v)):v)});
 document.addEventListener('change',function(e){var t=e.target;if(!t.dataset||!t.dataset.gr)return;var p=t.dataset.gr;grSet(p,GR_NUM.indexOf(p)>-1?Number(t.value):t.value);if(p==='winback.gift.type')render(true)});
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-act^="gr"]');if(!t)return;var a=t.dataset.act,id=t.dataset.id;
@@ -768,7 +825,7 @@ function prevUp(){$('#mprev').innerHTML=menuPrev(S.edit);$('#phb').innerHTML=thu
 
 /* ===== Клієнти ===== */
 function vClients(){var q=S.cliQ.toLowerCase();var qd=q.replace(/\D/g,''),l=S.clients.filter(function(c){return !q||c.name.toLowerCase().indexOf(q)>-1||c.tg.toLowerCase().indexOf(q)>-1||(qd.length>=3&&String(c.phone||'').replace(/\D/g,'').indexOf(qd)>-1)});
-return '<div class="top"><div><h1>Клієнти</h1><div class="sub">'+S.clients.length+' у базі · '+S.clients.filter(function(c){return c.sub===false}).length+' вимкнули розсилки</div></div><input class="in" id="cq" style="max-width:280px" placeholder="Пошук: ім’я, @нік або телефон…" value="'+esc(S.cliQ)+'"></div><div class="tw"><table><thead><tr><th>Клієнт</th><th>Штампи</th><th class="r">Бали</th><th class="r">Замовлень</th><th class="r">Витрачено</th><th>Останнє</th></tr></thead><tbody>'+l.map(function(c){return '<tr class="clk'+(isFresh('c:'+c.id)?' fresh-row':'')+'" data-act="cview" data-id="'+c.id+'"><td><b style="font-weight:600">'+esc(c.name)+'</b><div class="xs muted">'+esc(c.tg)+(c.sub===false?' · 🔕':'')+'</div></td><td>'+(c.stamps!=null?'☕ '+c.stamps:'<span class="muted">—</span>')+'</td><td class="r">'+c.bonus+'</td><td class="r">'+c.orders+'</td><td class="r">'+money(c.spent)+'</td><td class="muted">'+(c.last===0?'сьогодні':c.last+' дн тому')+'</td></tr>'}).join('')+'</tbody></table></div>'}
+return '<div class="top"><div><h1>Клієнти</h1><div class="sub">'+S.clients.length+' у базі · '+S.clients.filter(function(c){return c.sub===false}).length+' вимкнули розсилки</div></div><input class="in" id="cq" style="max-width:280px" placeholder="Пошук: ім’я, @нік або телефон…" value="'+esc(S.cliQ)+'"></div><div class="tw"><table><thead><tr><th>Клієнт</th><th>Штампи</th><th class="r">Бали</th><th class="r">Замовлень</th><th class="r">Витрачено</th><th>Останнє</th></tr></thead><tbody>'+l.map(function(c){return '<tr class="clk'+(isFresh('c:'+c.id)?' fresh-row':'')+'" data-act="cview" data-id="'+c.id+'"><td><b style="font-weight:600">'+esc(c.name)+'</b><div class="xs muted">'+esc(c.tg)+(c.sub===false?' · 🔕':'')+'</div></td><td>'+(c.stamps!=null?'☕ '+c.stamps:'<span class="muted">—</span>')+'</td><td class="r">'+c.bonus+'</td><td class="r">'+c.orders+'</td><td class="r">'+money(c.spent)+'</td><td class="muted">'+(c.last==null||c.last===''?'—':c.last===0?'сьогодні':c.last+' дн тому')+'</td></tr>'}).join('')+'</tbody></table></div>'}
 function clientDrawer(id){var c=S.clients.filter(function(x){return x.id===id})[0];if(!c)return;
 modal('<div class="row" style="justify-content:space-between;margin-bottom:18px"><h2 style="margin:0">'+esc(c.name)+'</h2><button class="btn ghost sm" data-act="close">Закрити ✕</button></div><div class="row" style="margin-bottom:16px">'+lvlBadge(c.level)+'<span class="muted sm">'+esc(c.tg)+'</span>'+(c.phone?'<a class="badge" href="tel:'+esc(String(c.phone).replace(/[^\d+]/g,''))+'" style="text-decoration:none">📞 '+esc(c.phone)+'</a>':'')+(c.bd?'<span class="badge gold">🎂 '+esc(c.bd)+'</span>':'')+'</div><div class="grid g3" style="gap:10px;margin-bottom:18px"><div class="card kpi" style="padding:14px"><div class="l">Бали</div><div class="v" style="font-size:22px">'+c.bonus+'</div></div><div class="card kpi" style="padding:14px"><div class="l">Замовлень</div><div class="v" style="font-size:22px">'+c.orders+'</div>'+(c.pos?'<div class="xs muted">з них на касі: '+c.pos+'</div>':'')+'</div><div class="card kpi" style="padding:14px"><div class="l">Витрачено</div><div class="v" style="font-size:22px">'+money(c.spent)+'</div></div></div>'
 +(Array.isArray(c.history)?'<h3 style="font-size:14px;margin-bottom:10px">Історія бонусів</h3>'+(c.history.length?'<div style="margin-bottom:18px">'+c.history.map(function(h){var d=h.earned-h.spent,dt=new Date(h.at);return '<div class="line"><div><b>'+esc(h.note||h.type)+'</b><span>'+(isNaN(dt)?'':dt.toLocaleString('uk-UA',{timeZone:'Europe/Kyiv',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}))+(h.order?' · №'+esc(oShort(h.order)):'')+(h.stamps?' · ☕ '+(h.stamps>0?'+':'')+h.stamps:'')+'</span></div><div style="text-align:right"><b style="color:'+(d>0?'var(--ok)':d<0?'var(--bad)':'inherit')+'">'+(d>0?'+':'')+d+'</b><div class="xs muted">баланс '+h.balance+'</div></div></div>'}).join('')+'</div>':'<div class="empty" style="margin-bottom:18px">Поки немає операцій</div>'):'')
@@ -796,6 +853,10 @@ return '<div class="top"><div><h1>Лояльність</h1><div class="sub">Ба
 
 /* ===== Розсилки ===== */
 function segCount(s){return S.clients.filter(function(c){return segMatch(c,s)}).length}
+/* 05.12: плитки аудиторії — [іконка, назва, пояснення, як у кнопці «Надіслати: …»]. Числа рахуються так само, як на сервері (PS Plan): відписані від акцій (Coffee_AI_Marketing off) не входять ніде.
+   Рівень «Свій» показуємо, лише коли в ньому хтось є (рівні в новій лояльності не використовуються). Тихі години й ліміт 2 на тиждень перевіряє сервер. */
+var AUD={all:['👥','Всім клієнтам','Усі, хто не відписався від акцій','всім клієнтам'],active:['🔥','Активним','Замовляли за 30 днів','активним'],lapsed:['💤','Тим, хто давно не був','14+ днів без замовлень','тим, хто давно не був'],top:['⭐','Рівень «Свій»','Найлояльніші гості','рівню «Свій»']};
+function audKeys(){return Object.keys(AUD).filter(function(k){return k!=='top'||segCount('top')>0||S.draft.segment==='top'})}
 function inQuiet(d){var h=d.getHours();return h<9||h>=21}
 function weekSent(){var w=Date.now()-7*864e5;return S.posts.filter(function(p){return new Date(p.at)>w&&new Date(p.at)<=Date.now()&&p.status==='sent'}).length}
 function mkHtml(x){return esc(x||'').replace(/\*\*([\s\S]+?)\*\*/g,'<b>$1</b>').replace(/__([\s\S]+?)__/g,'<i>$1</i>')}
@@ -804,62 +865,13 @@ function pLimit(){return S.draft.photo?1024:4000}
 function pdata(){var d=Object.assign({},S.draft);d.html=mkHtml(d.text);if(String(d.text_en||'').trim())d.html_en=mkHtml(d.text_en);else delete d.text_en;return d}
 function readPhoto(f){if(!f)return;if(!/^image\//.test(f.type)){toast('Оберіть зображення (JPG або PNG)',1);return}var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var m=1280,k=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);S.draft.photo=c.toDataURL('image/jpeg',.86);if(S.draft.text.length>1024)S.draft.text=S.draft.text.slice(0,1024);render(true)};im.onerror=function(){toast('Не вдалося прочитати фото',1)};im.src=r.result};r.readAsDataURL(f)}
 function vPosts(){var d=S.draft,n=segCount(d.segment),ws=weekSent(),quiet=inQuiet(new Date());
-return '<div class="top"><div><h1>Розсилки</h1><div class="sub">Напишіть текст і надішліть клієнтам прямо в бот</div></div></div>'+growthPostsCard()+'<div class="grid g12"><div class="grid" style="gap:16px"><div class="card"><h3>Нове повідомлення</h3><div class="fld"><label>Фото <span class="xs">· необов’язково, буде над текстом</span></label>'+(d.photo?'<div class="row" style="gap:12px;flex-wrap:nowrap"><img src="'+d.photo+'" style="width:96px;height:96px;object-fit:cover;border-radius:12px;border:1px solid var(--line)"><div><button class="btn ghost sm" data-act="pphoto">Замінити фото</button> <button class="btn bad sm" data-act="pdel">Прибрати</button></div></div>':'<button class="btn ghost" data-act="pphoto" style="width:100%;padding:22px;border-style:dashed">📷 Додати фото</button>')+'<input type="file" id="pf" accept="image/*" hidden></div><div class="fld"><label>Текст <span class="xs">· змінна {імʼя} підставить ім’я клієнта</span></label><div class="row" style="margin-bottom:6px"><button class="chip" data-act="fmt" data-id="**"><b>Ж</b> жирний</button><button class="chip" data-act="fmt" data-id="__"><i>К</i> курсив</button><span class="xs muted">виділіть слово й натисніть</span></div><textarea class="in" id="pt" style="min-height:150px">'+esc(d.text)+'</textarea><div class="row"><button class="chip" data-act="ins" data-id="{імʼя}">+ {імʼя}</button><button class="chip" data-act="ins" data-id="☕">☕</button><button class="chip" data-act="ins" data-id="🎫">🎫</button><button class="chip" data-act="ins" data-id="🔥">🔥</button><span class="xs muted" id="pc" style="margin-left:auto">'+d.text.length+' / '+pLimit()+'</span></div></div><div class="fld"><label>Текст англійською <span class="xs">· необов’язково: клієнти з англійською мовою отримають його; порожньо = усім українською</span></label><textarea class="in" id="pte" style="min-height:90px" placeholder="Hi, {імʼя}! …">'+esc(d.text_en||'')+'</textarea></div><div class="two"><div class="fld"><label>Текст кнопки (необов’язково)</label><input class="in" id="pb" value="'+esc(d.btn)+'" placeholder="Відкрити меню"></div><div class="fld"><label>Кому</label><select class="in" id="ps">'+Object.keys(SEG).map(function(k){return '<option value="'+k+'"'+(d.segment===k?' selected':'')+'>'+SEG[k]+' ('+segCount(k)+')</option>'}).join('')+'</select></div></div>'
+return '<div class="top"><div><h1>Розсилки</h1><div class="sub">Напишіть текст і надішліть клієнтам прямо в бот</div></div></div>'+growthPostsCard()+'<div class="grid g12"><div class="grid" style="gap:16px"><div class="card"><h3>Нове повідомлення</h3><div class="fld"><label>Фото <span class="xs">· необов’язково, буде над текстом</span></label>'+(d.photo?'<div class="row" style="gap:12px;flex-wrap:nowrap"><img src="'+d.photo+'" style="width:96px;height:96px;object-fit:cover;border-radius:12px;border:1px solid var(--line)"><div><button class="btn ghost sm" data-act="pphoto">Замінити фото</button> <button class="btn bad sm" data-act="pdel">Прибрати</button></div></div>':'<button class="btn ghost" data-act="pphoto" style="width:100%;padding:22px;border-style:dashed">📷 Додати фото</button>')+'<input type="file" id="pf" accept="image/*" hidden></div><div class="fld"><label>Текст <span class="xs">· змінна {імʼя} підставить ім’я клієнта</span></label><div class="row" style="margin-bottom:6px"><button class="chip" data-act="fmt" data-id="**"><b>Ж</b> жирний</button><button class="chip" data-act="fmt" data-id="__"><i>К</i> курсив</button><span class="xs muted">виділіть слово й натисніть</span></div><textarea class="in" id="pt" style="min-height:150px">'+esc(d.text)+'</textarea><div class="row"><button class="chip" data-act="ins" data-id="{імʼя}">+ {імʼя}</button><button class="chip" data-act="ins" data-id="☕">☕</button><button class="chip" data-act="ins" data-id="🎫">🎫</button><button class="chip" data-act="ins" data-id="🔥">🔥</button><span class="xs muted" id="pc" style="margin-left:auto">'+d.text.length+' / '+pLimit()+'</span></div></div><div class="fld"><label>Текст англійською <span class="xs">· необов’язково: клієнти з англійською мовою отримають його; порожньо = усім українською</span></label><textarea class="in" id="pte" style="min-height:90px" placeholder="Hi, {імʼя}! …">'+esc(d.text_en||'')+'</textarea></div><div class="fld"><label>Кому надіслати</label><div class="aud" role="radiogroup" aria-label="Кому надіслати">'+audKeys().map(function(k){var A=AUD[k];return '<button type="button" role="radio" aria-checked="'+(d.segment===k)+'" class="au'+(d.segment===k?' on':'')+'" data-act="pseg" data-id="'+k+'"><i>'+A[0]+'</i><b>'+A[1]+'</b><span>'+A[2]+'</span><em>'+segCount(k)+'</em></button>'}).join('')+'</div><span class="xs muted" style="margin-top:6px;display:block">Хто відписався від акцій («🔕 Більше не надсилати акції»), не отримає розсилку в жодному разі.</span></div><div class="fld"><label>Текст кнопки (необов’язково)</label><input class="in" id="pb" value="'+esc(d.btn)+'" placeholder="Відкрити меню"></div>'
 +'<div class="fld"><label>Посилання кнопки <span class="xs">· куди веде кнопка, зазвичай Mini App</span></label><input class="in" id="pl" value="'+esc(d.link||'')+'" placeholder="https://…"></div><div class="fld"><label>Коли надіслати</label><div class="row"><div class="tabs"><button type="button" data-act="when" data-id="now" class="'+(d.when==='now'?'on':'')+'">Зараз</button><button type="button" data-act="when" data-id="later" class="'+(d.when==='later'?'on':'')+'">Запланувати</button></div>'+(d.when==='later'?'<input class="in" id="pa" type="datetime-local" style="max-width:230px" value="'+esc(d.at)+'">':'')+'</div></div>'
 +'<div class="sm" style="background:var(--panel2);border-radius:12px;padding:12px 14px;margin-bottom:16px;line-height:1.6"><b>Правила, щоб не дратувати клієнтів:</b><br>• Реклама йде лише з 9:00 до 21:00'+(quiet&&d.when==='now'?' — зараз тиха година, тому повідомлення піде завтра о 9:00':'')+'<br>• Не більше 2 рекламних на тиждень: надіслано <b style="color:'+(ws>=2?'var(--bad)':'var(--ok)')+'">'+ws+' з 2</b><br>• Хто натиснув «🔕 Менше повідомлень», не отримає розсилку</div>'
-+'<div class="row"><button class="btn ghost" data-act="ptest">Надіслати тест собі</button><button class="btn" data-act="psend"'+(!d.text.trim()?' disabled':'')+'>'+(d.when==='later'?'Запланувати для ':'Надіслати ')+n+' клієнтам</button></div></div></div>'
++'<div class="row"><button class="btn ghost" data-act="ptest">Надіслати тест собі</button><button class="btn" data-act="psend"'+(!d.text.trim()?' disabled':'')+'>'+(d.when==='later'?'Запланувати: ':'Надіслати: ')+AUD[d.segment][3]+' ('+n+')</button></div></div></div>'
 +'<div class="card" style="position:sticky;top:20px;align-self:start"><h3 style="text-align:center">Як побачить клієнт</h3><div id="pprev">'+postPrev()+'</div></div></div>'
 +'<h3 style="margin:30px 0 14px;font-size:16px">Історія розсилок</h3><div class="tw"><table><thead><tr><th>Дата</th><th>Текст</th><th>Кому</th><th class="r">Доставлено</th><th class="r">Кліків</th><th>Статус</th></tr></thead><tbody>'+S.posts.map(function(p){return '<tr><td class="muted" style="white-space:nowrap">'+new Date(p.at).toLocaleDateString('uk-UA',{day:'numeric',month:'short'})+'</td><td style="max-width:340px">'+esc(p.text.length>70?p.text.slice(0,70)+'…':p.text)+'</td><td class="muted">'+esc(SEG[p.seg]||p.seg)+'</td><td class="r">'+p.sent+'</td><td class="r">'+p.clicks+'</td><td><span class="badge '+(p.status==='sent'?'ok':'warn')+'">'+(p.status==='sent'?'Надіслано':'Заплановано')+'</span></td></tr>'}).join('')+'</tbody></table></div>'}
 
-/* ===== Бронювання ===== */
-// дата броні «РРРР-ММ-ДД»: з API (date) або з номера дня (демо)
-function bkDate(b){if(b.date)return b.date;var d=new Date(Date.now()+(+b.day||0)*864e5);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
-// нові заявки (очікують підтвердження) на всі майбутні дні, за датою й часом
-function bkNew(){var now=Date.now();return (S.bookings||[]).filter(function(b){if(b.status!=='new')return false;var t=Date.parse(bkDate(b)+'T'+(/^\d{1,2}:\d{2}$/.test(b.time||'')?('0'+b.time).slice(-5):'23:59')+':00');return isNaN(t)||t>now}).sort(function(a,b){var x=bkDate(a)+' '+a.time,y=bkDate(b)+' '+b.time;return x<y?-1:x>y?1:0})}
-function bkNewBlock(){var L=bkNew();
-if(!L.length)return '<div class="card" style="margin-bottom:18px;padding:14px 18px"><b style="font-weight:600;color:var(--ok)">Нових заявок немає ✓</b></div>';
-return '<div class="card" style="margin-bottom:18px;border-color:var(--accent)"><h3>🔔 Нові заявки ('+L.length+')</h3>'+L.map(function(b){var d=new Date(bkDate(b)+'T12:00:00'),dl=isNaN(d)?bkDate(b):d.toLocaleDateString('uk-UA',{weekday:'short',day:'numeric',month:'long'}),tel=String(b.phone||'').replace(/[^\d+]/g,'');
-return '<div class="line'+(isFresh('b:'+b.id)?' fresh-row':'')+'"><div><b>'+esc(dl)+' · '+esc(b.time)+' · '+esc(b.name||'Без імені')+'</b><span>'+b.guests+' гост.'+(b.zone?' · '+esc(b.zone):'')+(b.kids?' · дит. стільці: '+b.kids:'')+(b.phone?' · <a href="tel:'+esc(tel)+'" style="color:inherit">'+esc(b.phone)+'</a>':'')+(b.note?' · '+esc(b.note):'')+'</span></div><div class="row" style="gap:6px;flex-wrap:nowrap"><button class="btn sm" data-act="bk" data-id="'+b.id+'" data-to="confirmed">Підтвердити</button><button class="btn bad sm" data-act="bk" data-id="'+b.id+'" data-to="declined">Відхилити</button></div></div>'}).join('')+'</div>'}
-/* «Бронювання» (01.12): лічильники дня, плитки по робочих годинах, список дня, картка вибраної броні.
-   Вибрана бронь — S.bkSel (id); автооновлення перемальовує вкладку з тією ж бронню, тож картка не закривається і показує свіжий статус. */
-var BKST={new:['Чекає','warn','st-new'],confirmed:['Підтверджено','ok','st-ok'],cancelled:['Скасовано клієнтом','bad','st-x'],declined:['Відхилено','bad','st-x']};
-function bkStatus(b){return BKST[b.status]||BKST.new}
-function bkDayDate(i){return new Date(Date.now()+i*864e5)}
-// години плиток: «Графік роботи» з Налаштувань для дня тижня; немає — 09:00–21:00; плюс години броней поза графіком
-function bkHours(i,list){var d=bkDayDate(i),h=(S.cfg&&S.cfg.hours||[])[(d.getDay()+6)%7],a=9,z=21,closed=false;
-  if(h&&/^\d{1,2}:\d{2}$/.test(h.from||'')&&/^\d{1,2}:\d{2}$/.test(h.to||'')){if(h.closed)closed=true;else{a=+h.from.split(':')[0];var tz=h.to.split(':');z=+tz[0]+(+tz[1]>0?1:0);if(z<=a)z=24}}
-  var hs=[];if(!closed)for(var k=a;k<z;k++)hs.push(k);
-  list.forEach(function(b){var x=parseInt(String(b.time||'').split(':')[0],10);if(!isNaN(x)&&hs.indexOf(x)<0)hs.push(x)});
-  return {hours:hs.sort(function(p,q){return p-q}),closed:closed}}
-function bkHourOf(b){return parseInt(String(b.time||'').split(':')[0],10)}
-function bkChipsOf(b){return '👥'+(+b.guests||0)+(+b.kids>0?' 🍼':'')+(String(b.note||'').trim()?' 💬':'')}
-function bkWhenLabel(b){var dt=new Date(bkDate(b)+'T12:00:00');return (isNaN(dt)?bkDate(b):dt.toLocaleDateString('uk-UA',{weekday:'long',day:'numeric',month:'long'}))+', '+esc(b.time)}
-function bkCreated(b){var v=String(b.created||'').trim();if(!v)return '';var t=Date.parse(/^\d{4}-\d{2}-\d{2} \d/.test(v)?v.replace(' ','T')+'Z':v);if(isNaN(t))return '';var d=new Date(t);return 'Створено '+pad(d.getDate())+'.'+pad(d.getMonth()+1)+' о '+pad(d.getHours())+':'+pad(d.getMinutes())+(b.source?' через '+esc(b.source):'')}
-function bkDetail(b){var st=bkStatus(b),tel=String(b.phone||'').replace(/[^\d+]/g,''),un=String(b.username||'').replace(/^@/,''),tg=/^[A-Za-z0-9_]{5,32}$/.test(un)?'https://t.me/'+un:(/^\d{4,}$/.test(String(b.client_chat_id||''))?'tg://user?id='+b.client_chat_id:'');
-  var c=(S.clients||[]).filter(function(x){return String(x.id)===String(b.client_chat_id||'')})[0],fut=Date.parse(bkDate(b)+'T'+(('0'+b.time).slice(-5))+':00')>Date.now();
-  var f=function(l,v,w){return '<div'+(w?' class="wide"':'')+'><span>'+l+'</span>'+v+'</div>'};
-  return '<div class="card bkd" id="bkd"><div class="row" style="justify-content:space-between;align-items:flex-start;gap:12px"><div><h3 style="margin:0 0 4px">Бронь № '+esc(b.id)+' · '+esc(b.name||'Клієнт')+'</h3><div class="xs muted">'+bkCreated(b)+'</div></div><div class="row" style="gap:8px;flex-wrap:nowrap"><span class="badge '+st[1]+'">'+st[0]+'</span><button type="button" class="btn ghost sm" data-act="bksel" data-id="'+b.id+'" aria-label="Закрити">×</button></div></div>'
-  +'<div class="bkf">'+f('Час і день',bkWhenLabel(b))+f('Гостей',esc(b.guests))+f('Дитячий стілець',+b.kids>0?'Так'+(+b.kids>1?' · '+(+b.kids):''):'Ні')+f('Телефон',b.phone?'<a href="tel:'+esc(tel)+'" style="color:inherit">'+esc(b.phone)+'</a>':'—')+(String(b.zone||'').trim()?f('Зона',esc(b.zone)):'')+f('Побажання',String(b.note||'').trim()?esc(b.note):'—',true)+'</div>'
-  +(c?'<div class="xs muted" style="margin:-4px 0 14px">Клієнт: '+(+c.orders||0)+' '+(c.orders%10===1&&c.orders%100!==11?'візит':c.orders%10>=2&&c.orders%10<=4&&(c.orders%100<12||c.orders%100>14)?'візити':'візитів')+' · '+(+(c.points!=null?c.points:c.bonus)||0)+' балів</div>':'')
-  +'<div class="row" style="gap:8px">'+(b.status==='new'?'<button class="btn sm" data-act="bk" data-id="'+b.id+'" data-to="confirmed">✅ Підтвердити</button><button class="btn bad sm" data-act="bk" data-id="'+b.id+'" data-to="declined">✕ Відхилити</button>':'')
-  +(b.status==='confirmed'&&fut?'<button class="btn bad sm" data-act="bkcx" data-id="'+b.id+'">✕ Скасувати</button>':'')
-  +(tel?'<a class="btn ghost sm" href="tel:'+esc(tel)+'">📞 Зателефонувати</a>':'')+(tg?'<a class="btn ghost sm" href="'+esc(tg)+'" target="_blank" rel="noopener">💬 Написати в Telegram</a>':'')+'</div></div>'}
-function vBookings(){var days=[],i;for(i=0;i<7;i++){var d=new Date(Date.now()+i*864e5);days.push(i===0?'Сьогодні':i===1?'Завтра':d.toLocaleDateString('uk-UA',{weekday:'short',day:'numeric'}))}
-var tb=+S.cfg.tables||3,all=S.bookings.filter(function(b){return b.day===S.bookDay}).sort(function(a,b){return a.time<b.time?-1:a.time>b.time?1:0});
-var live=all.filter(function(b){return b.status==='new'||b.status==='confirmed'}),wait=all.filter(function(b){return b.status==='new'}).length,conf=all.filter(function(b){return b.status==='confirmed'}).length,guests=live.reduce(function(s,b){return s+(+b.guests||0)},0);
-var H=bkHours(S.bookDay,all),sel=S.bkSel!=null?S.bookings.filter(function(b){return String(b.id)===String(S.bkSel)})[0]:null;
-var chip=function(b){return '<button type="button" class="bkc '+bkStatus(b)[2]+(sel&&sel.id===b.id?' sel':'')+'" data-act="bksel" data-id="'+b.id+'" title="'+esc(b.time+' · '+(b.name||'')+' · '+bkStatus(b)[0])+'">'+esc(String(b.name||'Клієнт').split(' ')[0])+' · '+bkChipsOf(b)+'</button>'};
-var tiles=H.hours.map(function(h){var bs=all.filter(function(b){return bkHourOf(b)===h}),g=bs.filter(function(b){return b.status==='new'||b.status==='confirmed'}).reduce(function(s,b){return s+(+b.guests||0)},0);
-  return '<div class="bkt'+(bs.length?' busy':'')+'"><div class="bkt-h"><b>'+pad(h)+':00</b>'+(g?'<span>👥 '+g+'</span>':'')+'</div>'+(bs.length?bs.map(chip).join(''):'<div class="xs muted">вільно</div>')+'</div>'}).join('');
-return '<div class="top"><div><h1>Бронювання</h1><div class="sub">Столиків на один час: '+tb+' · до '+S.cfg.maxGuests+' гостей</div></div></div>'+bkNewBlock()
-+'<div class="chips" style="margin-bottom:14px">'+days.map(function(d,i){return '<button class="chip'+(S.bookDay===i?' on':'')+'" data-act="bday" data-id="'+i+'">'+d+'</button>'}).join('')+'</div>'
-+'<div class="bkk"><div class="card"><span class="xs muted">Усього броней</span><b>'+all.length+'</b></div><div class="card"><span class="xs muted">Чекають відповіді</span><b style="color:var(--warn)">'+wait+'</b></div><div class="card"><span class="xs muted">Підтверджено</span><b style="color:var(--ok)">'+conf+'</b></div><div class="card"><span class="xs muted">Гостей очікуємо</span><b>'+guests+'</b></div></div>'
-+'<div class="bkgrid"><div class="card"><div class="row" style="justify-content:space-between;align-items:baseline;margin-bottom:12px"><h3 style="margin:0">Бронювання по годинах</h3><div class="bkleg"><span><i style="background:var(--warn)"></i>чекає</span><span><i style="background:var(--ok)"></i>підтверджено</span><span><i style="background:var(--bad);opacity:.6"></i>скасовано</span></div></div>'
-+(H.closed?'<div class="xs muted" style="margin-bottom:10px">За графіком у цей день вихідний'+(all.length?' — показано лише години з бронями':'')+'.</div>':'')
-+(H.hours.length?'<div class="bkts">'+tiles+'</div>':'<div class="empty">Броней немає</div>')+'</div>'
-+'<div class="card"><div class="row" style="justify-content:space-between;align-items:baseline;margin-bottom:6px"><h3 style="margin:0">Заявки на цей день</h3>'+(wait?'<span class="badge warn">'+wait+' '+(wait%10===1&&wait%100!==11?'нова':wait%10>=2&&wait%10<=4&&(wait%100<12||wait%100>14)?'нові':'нових')+'</span>':'')+'</div>'
-+(all.length?all.map(function(b){var st=bkStatus(b);return '<div class="line clk bkr'+(isFresh('b:'+b.id)?' fresh-row':'')+(sel&&sel.id===b.id?' sel':'')+'" data-act="bksel" data-id="'+b.id+'"'+(st[2]==='st-x'?' style="opacity:.55"':'')+'><div><b>'+esc(b.time)+' · '+esc(b.name||'Клієнт')+'</b><span>👥 '+(+b.guests||0)+(+b.kids>0?' · 🍼':'')+(String(b.note||'').trim()?' · 💬':'')+'</span></div><span class="badge '+st[1]+'">'+st[0]+'</span></div>'}).join(''):'<div class="empty">На цей день броней немає</div>')+'</div></div>'
-+(sel?bkDetail(sel):'')}
 
 /* ===== Налаштування ===== */
 function zonesBlock(c){var b=c.booking;if(!b||!b.zones)return '';return '<div class="sgt" style="margin-top:20px">Зони (де сидять гості)</div>'+b.zones.map(function(z,i){return '<div class="row" style="gap:8px;flex-wrap:nowrap;margin-bottom:8px"><input class="in" data-z="'+i+'" data-zk="name" value="'+esc(z.name)+'" style="flex:1;min-width:0"><input class="in" type="number" min="1" max="500" data-z="'+i+'" data-zk="seats" value="'+z.seats+'" style="width:84px"><span class="xs muted">місць</span>'+tgl(z.enabled,'zon',i)+'<button class="btn bad sm" data-act="zdel" data-id="'+i+'">✕</button></div>'}).join('')+(b.zones.length<10?'<button class="chip" data-act="zadd">+ Додати зону</button>':'')+'<div class="line"><div><b>Дитячі стільці</b><span>Клієнт вказує, скільки потрібно</span></div>'+tgl(b.kidsChairs,'kid')+'</div><p class="xs muted" style="margin:8px 0 0">Вимкнена зона не показується клієнтам. Хоча б одна має бути увімкнена.</p>'}
@@ -878,14 +890,16 @@ function appSame(k){var p=APP_P[k],A=S.cfg.appearance;return A.preset===k&&p.bg=
 function appCard(){var A=S.cfg.appearance;function clr(k,l){return '<div class="fld"><label>'+l+'</label><div class="aclr"><input type="color" data-ap="'+k+'" value="'+A[k]+'"><code data-hx="'+k+'">'+A[k].toUpperCase()+'</code></div></div>'}
 return '<div class="card scard">'+sHead('🎨','Вигляд Mini App','Кольори, шрифт і форма для клієнтів')+'<div class="grid g12" style="align-items:start"><div><div class="sgrp"><div class="sgt">Тема</div><div class="fld"><label>Готові теми</label><div class="chips">'+Object.keys(APP_P).map(function(k){var p=APP_P[k];return '<button class="chip'+(appSame(k)?' on':'')+'" data-act="apr" data-id="'+k+'"><span class="asw"><i style="background:'+p.bg+'"></i><i style="background:'+p.card+'"></i><i style="background:'+p.ac+'"></i></span>'+p.n+'</button>'}).join('')+'</div></div></div><div class="sgrp"><div class="sgt">Кольори</div><div class="two">'+clr('ac','Акцент (кнопки, ціни)')+clr('bg','Фон')+'</div><div class="two">'+clr('card','Картки')+clr('tx','Текст')+'</div><div id="apw">'+appWarn()+'</div></div><div class="sgrp"><div class="sgt">Шрифт і форма</div><div class="fld"><label>Шрифт заголовків</label><div class="chips">'+APP_F.map(function(f){return '<button class="chip'+(A.font===f?' on':'')+'" style="font-family:\''+f+'\'" data-act="afont" data-id="'+f+'">'+f+'</button>'}).join('')+'</div></div><div class="fld" style="margin-top:14px"><label>Заокруглення кутів: <b id="arv">'+A.radius+'</b> px</label><input type="range" min="4" max="28" data-ap="radius" value="'+A.radius+'" style="width:100%;accent-color:var(--accent)"></div><div class="fld"><label>Вигляд меню</label><div class="chips">'+[['list','Список'],['tiles','Плитки']].map(function(v){return '<button class="chip'+(A.view===v[0]?' on':'')+'" data-act="aview" data-id="'+v[0]+'">'+v[1]+'</button>'}).join('')+'</div></div></div><div class="row" style="margin-top:20px"><button class="btn" data-act="ssave">Зберегти та застосувати</button><button class="btn ghost" data-act="ares">Скинути до теми'+(S.appBase&&APP_P[S.appBase]?' «'+APP_P[S.appBase].n+'»':'')+'</button></div><p class="xs muted" style="margin:10px 0 0">Зміни застосовуються в Mini App одразу після збереження.</p></div><div style="position:sticky;top:20px"><div class="xs muted" style="text-align:center;margin-bottom:10px">Так це бачить клієнт</div><div id="apv">'+appPrev()+'</div></div></div></div>'}
 function vSetup(){var c=S.cfg;if(!c.appearance)c.appearance=appDef();if(!S.appBase&&APP_P[c.appearance.preset])S.appBase=c.appearance.preset;
-return '<div class="top"><div><h1>Налаштування</h1><div class="sub">Графік, бронювання, сповіщення та вигляд Mini App</div></div><button class="btn" data-act="ssave">Зберегти</button></div><div class="sset">'+infoCard()+growthCard()+'<div class="grid g2 sgrid"><div class="card scard">'+sHead('🕐','Графік роботи','Коли кав’ярня працює і коли бот приймає замовлення')+'<div class="sgrp"><div class="sgt">Дні тижня</div>'+c.hours.map(function(h,i){return '<div class="line"><b style="width:36px;font-weight:600">'+h.d+'</b><div class="row hrs" style="gap:8px;flex:1;justify-content:flex-end">'+(h.closed?'<span class="muted sm">вихідний</span>':'<input class="in" type="time" data-h="'+i+'" data-k="from" value="'+h.from+'" style="width:130px;padding:8px 10px"><span class="muted">–</span><input class="in" type="time" data-h="'+i+'" data-k="to" value="'+h.to+'" style="width:130px;padding:8px 10px">')+tgl(!h.closed,'hday',i)+'</div></div>'}).join('')+'</div><div class="sgrp"><div class="sgt">Замовлення та чат</div><div class="line"><div><b>Приймати замовлення поза графіком</b><span>Якщо вимкнено, бот приймає замовлення лише в робочі години</span></div>'+tgl(c.ignoreHours,'ign',null,true)+'</div><div class="line"><div><b>AI-помічник у чаті</b><span>'+(c.aiEnabled?'Увімкнено: AI відповідає на питання про заклад (графік, адреса, меню, алергени), але не оформлює замовлень і броней — дає кнопки застосунку':'Вимкнено: на будь-яке повідомлення бот відповідає кнопками «☕ Меню», «📅 Забронювати столик», «💬 Написати адміністратору»')+'</span></div>'+tgl(!!c.aiEnabled,'aion')+'</div></div></div>'
+return '<div class="top"><div><h1>Налаштування</h1><div class="sub">Про заклад: інформація, графік, бронювання, екран баристи й вигляд Mini App. Нагадування, звіти й повернення клієнтів — у <a href="#auto" style="color:var(--accent)">«Автоматизації»</a></div></div><button class="btn" data-act="ssave">Зберегти</button></div><div class="sset">'+infoCard()+'<div class="grid g2 sgrid"><div class="card scard">'+sHead('🕐','Графік роботи','Коли кав’ярня працює і коли бот приймає замовлення')+'<div class="sgrp"><div class="sgt">Дні тижня</div>'+c.hours.map(function(h,i){return '<div class="line"><b style="width:36px;font-weight:600">'+h.d+'</b><div class="row hrs" style="gap:8px;flex:1;justify-content:flex-end">'+(h.closed?'<span class="muted sm">вихідний</span>':'<input class="in" type="time" data-h="'+i+'" data-k="from" value="'+h.from+'" style="width:130px;padding:8px 10px"><span class="muted">–</span><input class="in" type="time" data-h="'+i+'" data-k="to" value="'+h.to+'" style="width:130px;padding:8px 10px">')+tgl(!h.closed,'hday',i)+'</div></div>'}).join('')+'</div><div class="sgrp"><div class="sgt">Замовлення та чат</div><div class="line"><div><b>Приймати замовлення поза графіком</b><span>Якщо вимкнено, бот приймає замовлення лише в робочі години</span></div>'+tgl(c.ignoreHours,'ign',null,true)+'</div><div class="line"><div><b>AI-помічник у чаті</b><span>'+(c.aiEnabled?'Увімкнено: AI відповідає на питання про заклад (графік, адреса, меню, алергени), але не оформлює замовлень і броней — дає кнопки застосунку':'Вимкнено: на будь-яке повідомлення бот відповідає кнопками «☕ Меню», «📅 Забронювати столик», «💬 Написати адміністратору»')+'</span></div>'+tgl(!!c.aiEnabled,'aion')+'</div></div></div>'
 +'<div class="grid sgrid"><div class="card scard">'+sHead('📅','Бронювання','Час, столики й зони для броні столика')+'<div class="sgrp"><div class="sgt">Параметри</div><div class="fld"><label>Доступний час (через кому)</label><input class="in" id="st" value="'+esc(c.times)+'"></div><div class="three"><div class="fld"><label>Столиків</label><input class="in" type="number" min="1" data-c="tables" value="'+c.tables+'"></div><div class="fld"><label>Днів уперед</label><input class="in" type="number" min="1" data-c="daysAhead" value="'+c.daysAhead+'"></div><div class="fld"><label>Макс. гостей</label><input class="in" type="number" min="1" data-c="maxGuests" value="'+c.maxGuests+'"></div></div></div>'+zonesBlock(c)+'</div>'
-+'<div class="card scard">'+sHead('🔔','Сповіщення персоналу','Звіти й нагадування в Telegram')+'<div class="sgrp"><div class="sgt">Звіти та нагадування</div><div class="line"><div><b>Підсумок дня о 21:30</b><span>Замовлення, виручка, топ-позиції, броні на завтра</span></div>'+tgl(c.report,'rep')+'</div><div class="line"><div><b>Нагадування клієнту про бронь</b><span>Надійде в бот перед візитом. Коли нагадати:</span></div><div class="row" style="gap:10px;flex-wrap:nowrap"><select class="in" data-c="remindMin" style="width:140px;padding:8px 10px"'+(c.reminders?'':' disabled')+'>'+[15,30,45,60,90,120].map(function(m){return '<option value="'+m+'"'+(+c.remindMin===m?' selected':'')+'>за '+(m<60?m+' хв':m===60?'1 год':m===90?'1,5 год':'2 год')+'</option>'}).join('')+'</select>'+tgl(c.reminders,'rem')+'</div></div></div><div class="sgrp"><div class="sgt">Підключення</div><div class="line"><div><b>Група персоналу в Telegram</b><span>ID: '+esc(c.chat)+'</span></div><span class="badge ok">Підключено</span></div></div></div>'
++'<div class="card scard">'+sHead('🔐','Підключення, вхід і бонуси','Telegram-група персоналу, вхід в адмінку, бонуси')+'<div class="sgrp"><div class="sgt">Підключення</div><div class="line"><div><b>Група персоналу в Telegram</b><span>ID: '+esc(c.chat)+'</span></div><span class="badge ok">Підключено</span></div></div>'
++'<div class="sgrp"><div class="sgt">Вхід в адмінку</div><div class="line"><div><b>Пароль адміністратора</b><span>Задається на сервері. Вхід запам’ятовується на цьому пристрої; «Вийти» в меню забуває його. Після 5 невдалих спроб вхід блокується на 15 хв.</span></div><span class="badge ok">Захищено</span></div></div>'
++'<div class="sgrp"><div class="sgt">Бонуси та подарунки</div><div class="line"><div><b>Бали, нагороди, штампи, день народження</b><span>Правила лояльності налаштовуються на окремій вкладці</span></div><a class="btn ghost sm" href="#loyalty">Лояльність →</a></div></div></div>'
 +'</div></div>'+baristaCard()+appCard()+'</div>'}
 
 /* ===== 04.12 Екран баристи: PIN, посилання, автопідтвердження броней (Admin API barista.get / barista.save) ===== */
 var BAR_URL='https://coffeeai-nazar.github.io/coffee-barista/';
-function barLoad(){S.barErr='';(CFG.apiBase?api('barista.get'):Promise.resolve({ok:true,pin:'1234',url:BAR_URL,auto:true,perHour:3,maxGuests:6})).then(function(r){if(!r||r.ok===false)throw new Error((r&&r.error)||'');S.bar=r;S.barEdit=null;if(S.view==='setup')render(true)}).catch(function(x){S.barErr=(x&&x.message)||'Не вдалося завантажити';S.barLoad=0;if(S.view==='setup')render(true)})}
+function barLoad(){S.barErr='';(CFG.apiBase?api('barista.get'):Promise.resolve({ok:true,pin:'1234',url:BAR_URL,auto:true,perHour:3,maxGuests:6,staffGroup:false})).then(function(r){if(!r||r.ok===false)throw new Error((r&&r.error)||'');S.bar=r;S.barEdit=null;if(S.view==='setup'||S.view==='auto')render(true)}).catch(function(x){S.barErr=(x&&x.message)||'Не вдалося завантажити';S.barLoad=0;if(S.view==='setup'||S.view==='auto')render(true)})}
 function barEd(){var B=S.bar;return S.barEdit||(S.barEdit={pin:B.pin,show:false,auto:B.auto,perHour:B.perHour,maxGuests:B.maxGuests})}
 function baristaCard(){var B=S.bar,h=sHead('🧑‍🍳','Екран баристи','Вхід за PIN, посилання на екран і правила бронювання');
  if(!B){if(!S.barLoad){S.barLoad=1;setTimeout(barLoad,0)}return '<div class="card scard">'+h+'<div class="muted sm">'+(S.barErr?esc(S.barErr)+' <button class="chip" data-act="baretry">Спробувати ще</button>':'Завантажую…')+'</div></div>'}
@@ -893,11 +907,12 @@ function baristaCard(){var B=S.bar,h=sHead('🧑‍🍳','Екран барис�
  return '<div class="card scard">'+h+'<div class="grid g2" style="align-items:start"><div>'
  +'<div class="sgrp"><div class="sgt">Вхід баристи</div><div class="fld"><label>PIN (4–6 цифр)</label><div class="row" style="gap:8px;flex-wrap:nowrap"><input class="in" id="bapin" type="'+(E.show?'text':'password')+'" inputmode="numeric" maxlength="6" autocomplete="off" value="'+esc(E.pin)+'" style="flex:1;min-width:0;letter-spacing:.2em"><button class="btn ghost sm" data-act="baeye" type="button">'+(E.show?'Сховати':'Показати')+'</button><button class="btn sm" data-act="bapin" type="button">Зберегти</button></div><span class="xs muted">Після зміни PIN усі відкриті екрани баристи вийдуть, і знадобиться новий PIN.</span></div></div>'
  +'<div class="sgrp"><div class="sgt">Посилання на екран</div><div class="fld"><label>Відкрийте на планшеті й додайте на головний екран</label><div class="row" style="gap:8px;flex-wrap:nowrap"><input class="in" id="baurl" readonly value="'+esc(url)+'" style="flex:1;min-width:0"><button class="btn ghost sm" data-act="bacopy" type="button">Копіювати</button></div></div></div>'
+ +'<div class="sgrp"><div class="sgt">Telegram-група</div><div class="line"><div><b>Дублювати замовлення й броні в Telegram-групу</b><span>Потрібно лише якщо хочете отримувати сповіщення ще й в Telegram</span></div>'+tgl(!!B.staffGroup,'bagroup')+'</div></div>'
  +'</div><div><div class="sgrp"><div class="sgt">Бронювання</div><div class="line"><div><b>Автопідтвердження</b><span>Бронь підтверджується сама, якщо на цю годину є вільний столик і компанія не більша за ліміт</span></div>'+tgl(E.auto,'baauto')+'</div>'
  +'<div class="two"><div class="fld"><label>Максимум броней на годину</label><input class="in" type="number" min="1" max="50" data-ba="perHour" value="'+esc(E.perHour)+'"></div><div class="fld"><label>Максимум гостей для автопідтвердження</label><input class="in" type="number" min="1" max="100" data-ba="maxGuests" value="'+esc(E.maxGuests)+'"></div></div>'
  +'<button class="btn" data-act="basave" type="button">Зберегти бронювання</button></div></div></div></div>'}
 function barSave(p,ok,btn){if(btn)btn.disabled=true;var done=function(r){S.bar=r;S.barEdit=null;toast(ok(r));render(true)};
- if(!CFG.apiBase){var B=S.bar;if(p.newPin!==undefined)B.pin=p.newPin;['auto','perHour','maxGuests'].forEach(function(k){if(p[k]!==undefined)B[k]=p[k]});done(Object.assign({},B,{logout:p.newPin!==undefined}));return}
+ if(!CFG.apiBase){var B=S.bar;if(p.newPin!==undefined)B.pin=p.newPin;['auto','perHour','maxGuests','staffGroup'].forEach(function(k){if(p[k]!==undefined)B[k]=p[k]});done(Object.assign({},B,{logout:p.newPin!==undefined}));return}
  api('barista.save',p).then(function(r){if(!r||r.ok===false)throw new Error((r&&r.error)||'');done(r)}).catch(function(x){if(btn)btn.disabled=false;toast(x&&x.message?x.message:'Не вдалося зберегти',1)})}
 document.addEventListener('input',function(e){var t=e.target;if(!S.bar||!S.barEdit)return;if(t.id==='bapin')S.barEdit.pin=t.value.replace(/\D/g,'').slice(0,6);else if(t.dataset&&t.dataset.ba)S.barEdit[t.dataset.ba]=t.value});
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-act^="ba"]');if(!t)return;var a=t.dataset.act;
@@ -906,6 +921,7 @@ document.addEventListener('click',function(e){var t=e.target.closest&&e.target.c
  if(a==='baeye'){E.show=!E.show;render(true);return}
  if(a==='bacopy'){var u=(S.bar.url||BAR_URL);try{navigator.clipboard.writeText(u).then(function(){toast('Посилання скопійовано')},function(){var i=$('#baurl');i.select();toast('Виділено: скопіюйте вручну')})}catch(x){toast(u)}return}
  if(a==='baauto'){E.auto=!E.auto;render(true);return}
+ if(a==='bagroup'){var on=!S.bar.staffGroup;barSave({staffGroup:on},function(r){return r.staffGroup?'Замовлення й броні дублюватимуться в Telegram-групу':'Telegram-групу вимкнено: сповіщення лише на екрані баристи'},t);return}
  if(a==='bapin'){var pin=String(E.pin||'').trim();if(!/^\d{4,6}$/.test(pin)){toast('PIN — від 4 до 6 цифр',1);return}if(pin===String(S.bar.pin)){toast('Це той самий PIN');return}
   barSave({newPin:pin},function(r){return r.logout?'PIN змінено. Усі екрани баристи вийшли — увійдіть новим PIN':'Збережено'},t);return}
  if(a==='basave'){var ph=Number(E.perHour),mg=Number(E.maxGuests);if(!Number.isInteger(ph)||ph<1||ph>50){toast('Максимум броней на годину — від 1 до 50',1);return}if(!Number.isInteger(mg)||mg<1||mg>100){toast('Максимум гостей — від 1 до 100',1);return}
@@ -921,19 +937,16 @@ return '<div class="card scard">'+sHead('🏪','Інформація про за
 /* ===== Рендер та події ===== */
 // 03.12: nav() перемальовує меню з порожніми значками — одразу рахуємо їх знову
 (function(){var n0=nav;nav=function(){n0.apply(this,arguments);try{badge()}catch(e){}}})();
-var VIEWS={overview:vOverview,orders:vOrders,menu:vMenu,clients:vClients,reviews:vReviews,loyalty:vLoyalty,posts:vPosts,bookings:vBookings,setup:vSetup};
-function nav(){$('#nav').innerHTML='<div class="logo"><i style="position:relative">☕<span class="steam"></span><span class="steam"></span><span class="steam"></span></i><b>Coffee AI</b></div>'+NAV.map(function(n){return '<a class="nv'+(NAV_MAIN.indexOf(n[0])<0?' nv-x':'')+(S.view===n[0]?' on':'')+'" title="'+n[1]+'" href="#'+n[0]+'">'+ic(n[2])+'<span>'+n[1]+'</span>'+(n[0]==='orders'?'<span class="bd" id="bdo"></span>':n[0]==='bookings'?'<span class="bd" id="bdb" title="Нові заявки на бронювання"></span>':n[0]==='reviews'?'<span class="bd" id="bdr" title="Нові оцінки"></span>':'')+'</a>'}).join('')+'<button type="button" class="nv nv-more'+(NAV_MAIN.indexOf(S.view)<0?' on':'')+'" id="nvmore" title="Ще" aria-label="Ще" aria-haspopup="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></svg><span>Ще</span></button><div class="sp"></div><div class="shop"><b>Coffee AI</b><span class="muted">вул. Кавова, 7, Київ</span><div class="live"><span class="dot"></span>'+(CFG.apiBase?'на зв’язку з ботом':'демо-режим')+'</div></div><a class="nv nv-x" title="Вийти" href="#out" id="out">'+'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg><span>Вийти</span></a>';badge()}
+var VIEWS={overview:vOverview,menu:vMenu,clients:vClients,reviews:vReviews,loyalty:vLoyalty,posts:vPosts,auto:vAuto,setup:vSetup};
+function nav(){$('#nav').innerHTML='<div class="logo"><i style="position:relative">☕<span class="steam"></span><span class="steam"></span><span class="steam"></span></i><b>Coffee AI</b></div>'+NAV.map(function(n){return '<a class="nv'+(NAV_MAIN.indexOf(n[0])<0?' nv-x':'')+(S.view===n[0]?' on':'')+'" title="'+n[1]+'" href="#'+n[0]+'">'+ic(n[2])+'<span>'+n[1]+'</span>'+(n[0]==='reviews'?'<span class="bd" id="bdr" title="Нові оцінки"></span>':'')+'</a>'}).join('')+'<button type="button" class="nv nv-more'+(NAV_MAIN.indexOf(S.view)<0?' on':'')+'" id="nvmore" title="Ще" aria-label="Ще" aria-haspopup="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></svg><span>Ще</span></button><div class="sp"></div><div class="shop"><b>Coffee AI</b><span class="muted">вул. Кавова, 7, Київ</span><div class="live"><span class="dot"></span>'+(CFG.apiBase?'на зв’язку з ботом':'демо-режим')+'</div></div><a class="nv nv-x" title="Вийти" href="#out" id="out">'+'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg><span>Вийти</span></a>';badge()}
 function render(keepScroll){var y=window.scrollY,v=$('#view'),f=VIEWS[S.view]||vOverview;Promise.resolve(f()).then(function(h){v.dataset.view=S.view;v.innerHTML=h;v.classList.remove('view');void v.offsetWidth;v.classList.add('view');window.scrollTo(0,keepScroll?y:0);nav();if(S.view==='overview'&&!keepScroll)countUp();$('#cr').textContent=(NAV.filter(function(n){return n[0]===S.view})[0]||NAV[0])[1]});}
 function route(){var h=location.hash.replace('#','');if(h==='out')return;S.view=VIEWS[h]?h:'overview';render();growthRefresh()}
 window.addEventListener('hashchange',route);
 
-document.addEventListener('click',function(e){var t=e.target.closest('[data-act]');if(e.target.id==='ov')return closeModal();if(e.target.closest('#out')){e.preventDefault();$('#app').hidden=true;$('#login').hidden=false;history.replaceState(null,'',' ');return}if(!t)return;var a=t.dataset.act,id=t.dataset.id;
+document.addEventListener('click',function(e){var t=e.target.closest('[data-act]');if(e.target.id==='ov')return closeModal();if(e.target.closest('#out')){e.preventDefault();tokSave('');CFG.token='';$('#app').hidden=true;$('#login').hidden=false;history.replaceState(null,'',' ');return}if(!t)return;var a=t.dataset.act,id=t.dataset.id;
 switch(a){
 case 'close':closeModal();break;
 case 'range':S.range=id;render(true);break;
-case 'ost':setOrder(id,t.dataset.to);break;
-case 'ofil':S.ordF=id;render(true);break;
-case 'sim':api('orders.simulate').then(function(o){S.orders.unshift(o);toast('🔔 Нове замовлення #'+oShort(o.id)+' від '+o.name);beep();badge();if(S.view==='orders'||S.view==='overview')render(true)});break;
 case 'mcat':S.menuCat=id;render(true);break;
 case 'mstop':var m=S.menu.filter(function(x){return x.id==id})[0];api('menu.stop',{id:m.id,stop:!m.stop}).then(function(){m.stop=!m.stop;toast(m.stop?'«'+m.name+'» у стоп-листі: у боті більше не замовляється':'«'+m.name+'» знову в наявності');render(true)});break;
 case 'madd':menuForm();break;
@@ -957,7 +970,7 @@ case 'cview':clientDrawer(+id);break;
 case 'bonus':var v=Math.abs(+$('#bn').value)*(+t.dataset.s);if(!v){toast('Вкажіть кількість бонусів',1);break}api('clients.bonus',{id:+id,delta:v}).then(function(){S.clients.forEach(function(c){if(c.id==id)c.bonus=Math.max(0,c.bonus+v)});toast(v>0?'Нараховано '+v+' бонусів':'Списано '+(-v)+' бонусів');clientDrawer(+id);render(true)});break;
 case 'cmsg':var tx=$('#cm').value.trim();if(!tx){toast('Напишіть текст',1);break}api('clients.message',{id:+id,text:tx}).then(function(){toast('Повідомлення надіслано клієнту в бот');closeModal()});break;
 case 'stamps':S.loy.stamps=!S.loy.stamps;render(true);break;
-case 'lsave':var LV=S.loy,bad=LV.rewards.filter(function(r){return !String(r.name).trim()||!(+r.cost>0)}).length;if(!(+LV.pointsPer>=1)){toast('Вкажіть, за скільки гривень 1 бал',1);break}if(bad){toast('У кожної нагороди має бути назва й ціна в балах',1);break}api('loyalty.save',{loy:LV}).then(function(){toast('Правила лояльності збережено та застосовано')}).catch(function(e){toast(e&&e.message?e.message:'Не вдалося зберегти',1)});break;
+case 'lsave':var LV=S.loy,bad=LV.rewards.filter(function(r){return !String(r.name).trim()||!(+r.cost>0)}).length;if(!(+LV.pointsPer>=1)){toast('Вкажіть, за скільки гривень 1 бал',1);break}if(bad){toast('У кожної нагороди має бути назва й ціна в балах',1);break}api('loyalty.save',{loy:LV}).then(function(r){if(r&&r.ok===false)throw new Error(r.error||'');S.loySaved=clone(LV);S.au=null;toast('Правила лояльності збережено та застосовано')}).catch(function(e){toast(e&&e.message?e.message:'Не вдалося зберегти',1)});break;
 case 'rtog':S.loy.rewards[+id].active=!S.loy.rewards[+id].active;render(true);break;
 case 'rdel':S.loy.rewards.splice(+id,1);render(true);break;
 case 'radd':S.loy.rewards.push({emoji:'🎁',name:'Нова нагорода',cost:100,free:[],maxValue:100,active:true});render(true);break;
@@ -970,14 +983,11 @@ case 'ins':var ta=$('#pt');ta.setRangeText(id,ta.selectionStart,ta.selectionEnd,
 case 'fmt':var tx=$('#pt'),a=tx.selectionStart,b=tx.selectionEnd;if(a===b){toast('Спершу виділіть слово або фразу',1);break}tx.setRangeText(id+tx.value.slice(a,b)+id,a,b,'end');S.draft.text=tx.value;$('#pprev').innerHTML=postPrev();$('#pc').textContent=tx.value.length+' / '+pLimit();tx.focus();break;
 case 'pphoto':$('#pf').click();break;
 case 'pdel':S.draft.photo='';render(true);break;
+case 'pseg':if(AUD[id]){S.draft.segment=id;render(true)}break;
 case 'when':S.draft.when=id;if(id==='later'&&!S.draft.at){var d=new Date(Date.now()+864e5);d.setHours(12,0,0,0);S.draft.at=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'T12:00'}render(true);break;
 case 'ptest':api('posts.send',{draft:pdata(),test:true}).then(function(){toast('Тест надіслано вам у Telegram')});break;
-case 'psend':var cnt=segCount(S.draft.segment);modal('<h2>Підтвердіть розсилку</h2><p class="muted" style="margin-top:0">Повідомлення '+(S.draft.when==='later'?'буде надіслано '+esc(S.draft.at.replace('T',' о '))+' ':'піде одразу ')+'для <b style="color:var(--text)">'+cnt+' клієнтів</b> ('+esc(SEG[S.draft.segment])+'). Скасувати відправлену розсилку не можна.</p><div class="ft"><button class="btn ghost" data-act="close">Назад</button><button class="btn" data-act="pgo">Так, надіслати</button></div>');break;
+case 'psend':var cnt=segCount(S.draft.segment);modal('<h2>Підтвердіть розсилку</h2><p class="muted" style="margin-top:0">Повідомлення '+(S.draft.when==='later'?'буде надіслано '+esc(S.draft.at.replace('T',' о '))+' ':'піде одразу ')+'<b style="color:var(--text)">'+esc(AUD[S.draft.segment][3])+' ('+cnt+')</b>. Відписані від акцій не отримають. Скасувати відправлену розсилку не можна.</p><div class="ft"><button class="btn ghost" data-act="close">Назад</button><button class="btn" data-act="pgo">Так, надіслати</button></div>');break;
 case 'pgo':api('posts.send',{draft:pdata()}).catch(function(e){closeModal();toast(e&&e.message?e.message:'Не вдалося надіслати',1);return null}).then(function(r){if(!r)return;return api('posts.list').then(function(l){S.posts=l;closeModal();toast(S.draft.when==='later'?'Розсилку заплановано':'Розсилку надіслано '+r.recipients+' клієнтам ✓');render()})});break;
-case 'bday':S.bookDay=+id;render(true);break;
-case 'bksel':evDoneBooking(id);S.bkSel=String(S.bkSel)===String(id)?null:id;render(true);if(S.bkSel!=null)setTimeout(function(){var x=$('#bkd');if(x)x.scrollIntoView({behavior:'smooth',block:'nearest'})},60);break;
-case 'bkcx':evDoneBooking(id);if(t.disabled)break;var bx=S.bookings.filter(function(b){return b.id==id})[0];if(!window.confirm('Скасувати бронь № '+id+(bx?' ('+bx.name+', '+bx.time+')':'')+'? Клієнт отримає повідомлення.'))break;t.disabled=true;api('bookings.status',{id:+id,status:'cancelled'}).then(function(){S.bookings.forEach(function(b){if(b.id==id)b.status='declined'});toast('Бронь скасовано, клієнт отримав повідомлення');render(true)}).catch(function(e){t.disabled=false;toast(e&&e.message?e.message:'Не вдалося скасувати бронь',1)});break;
-case 'bk':if(t.disabled)break;evDoneBooking(id);$$('[data-act="bk"][data-id="'+id+'"]').forEach(function(x){x.disabled=true});api('bookings.status',{id:+id,status:t.dataset.to}).then(function(){S.bookings.forEach(function(b){if(b.id==id)b.status=t.dataset.to});toast(t.dataset.to==='confirmed'?'Бронь підтверджено, клієнт отримав повідомлення':'Бронь відхилено, клієнт отримав повідомлення');render(true)}).catch(function(e){$$('[data-act="bk"][data-id="'+id+'"]').forEach(function(x){x.disabled=false});toast(e&&e.message?e.message:'Не вдалося змінити статус броні',1)});break;
 case 'hday':S.cfg.hours[+id].closed=!S.cfg.hours[+id].closed;render(true);break;
 case 'ign':S.cfg.ignoreHours=!S.cfg.ignoreHours;render(true);break;
 case 'aion':S.cfg.aiEnabled=!S.cfg.aiEnabled;render(true);break;
@@ -990,7 +1000,7 @@ case 'kid':S.cfg.booking.kidsChairs=!S.cfg.booking.kidsChairs;render(true);break
 case 'apr':case 'ares':var pk=(t.dataset.act==='ares')?(S.appBase||(APP_P[S.cfg.appearance.preset]?S.cfg.appearance.preset:'A')):id,pp=APP_P[pk];S.appBase=pk;Object.assign(S.cfg.appearance,{preset:pk,bg:pp.bg,card:pp.card,tx:pp.tx,ac:pp.ac,font:pp.font,radius:pp.radius});render(true);break;
 case 'afont':S.cfg.appearance.font=id;S.cfg.appearance.preset='custom';render(true);break;
 case 'aview':S.cfg.appearance.view=id;render(true);break;
-case 'ssave':S.cfg.times=$('#st').value;if(S.cfg.booking){S.cfg.booking.times=S.cfg.times.split(',').map(function(x){return x.trim()}).filter(Boolean);if(!S.cfg.booking.zones.some(function(z){return z.enabled})){toast('Увімкніть хоча б одну зону',1);break}}api('settings.save',{cfg:S.cfg}).then(function(r){if(r&&r.warning)toast(r.warning);else toast('Збережено. Бот і Mini App оновлять дані одразу');return api('settings.get').then(function(c){if(c&&c.hours&&c.info){S.cfg=c;render(true)}})}).catch(function(e){toast('Не збережено: '+(e&&e.message?e.message:'помилка'))});break;
+case 'ssave':S.cfg.times=$('#st').value;if(S.cfg.booking){S.cfg.booking.times=S.cfg.times.split(',').map(function(x){return x.trim()}).filter(Boolean);if(!S.cfg.booking.zones.some(function(z){return z.enabled})){toast('Увімкніть хоча б одну зону',1);break}}api('settings.save',{cfg:S.cfg}).then(function(r){if(r&&r.warning)toast(r.warning);else toast('Збережено. Бот і Mini App оновлять дані одразу');return api('settings.get').then(function(c){if(c&&c.hours&&c.info){S.cfg=c;S.cfgSaved=clone(c);render(true)}})}).catch(function(e){toast('Не збережено: '+(e&&e.message?e.message:'помилка'))});break;
 }});
 document.addEventListener('input',function(e){var t=e.target;
 if(t.id==='mq'){S.menuQ=t.value;var p=t.selectionStart;render(true);setTimeout(function(){var x=$('#mq');if(x){x.focus();x.setSelectionRange(p,p)}},60)}
@@ -1022,18 +1032,11 @@ document.addEventListener('change',function(e){var t=e.target;if(t.id==='f_c'){i
 if(t.id==='f_ph'&&t.files&&t.files[0]){var fr=new FileReader();fr.onload=function(){var im=new Image();im.onload=function(){var mx=900,r=Math.min(1,mx/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=Math.round(im.width*r);cv.height=Math.round(im.height*r);cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);S.edit.photo=cv.toDataURL('image/jpeg',.82);prevUp();toast('Фото додано')};im.onerror=function(){toast('Не вдалося прочитати зображення',1)};im.src=fr.result};fr.readAsDataURL(t.files[0])}});
 document.addEventListener('change',function(e){var zt=e.target;if(zt.dataset&&zt.dataset.z!=null&&S.cfg&&S.cfg.booking){var zz=S.cfg.booking.zones[+zt.dataset.z];if(zt.dataset.zk==='seats')zz.seats=Math.max(1,Math.min(500,+zt.value||1));else zz.name=zt.value.trim().slice(0,30)||zz.name;render(true);return}if(e.target.id==='pf'){readPhoto(e.target.files&&e.target.files[0]);return}if(e.target.id==='sc'){S.sampleClient=+e.target.value;$('#lprev').innerHTML=loyPreview()}});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('#ov').hidden)closeModal()});
-/* drag & drop карток */
-var dragId=null;
-document.addEventListener('dragstart',function(e){var c=e.target.closest&&e.target.closest('.oc');if(c){dragId=c.dataset.oid;e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',String(dragId))}catch(x){}}});
-document.addEventListener('dragover',function(e){var c=e.target.closest&&e.target.closest('.col');if(c&&dragId!=null){e.preventDefault();$$('.col').forEach(function(x){x.classList.toggle('over',x===c)})}});
-document.addEventListener('drop',function(e){var c=e.target.closest&&e.target.closest('.col');if(c&&dragId!=null){e.preventDefault();var o=S.orders.filter(function(x){return String(x.id)===String(dragId)})[0];dragId=null;if(o&&o.status!==c.dataset.col)setOrder(o.id,c.dataset.col);else render(true)}});
-document.addEventListener('dragend',function(){dragId=null;$$('.col').forEach(function(x){x.classList.remove('over')})});
 
 /* ===== Глобальний пошук ===== */
 function gsearch(q){q=q.trim().toLowerCase();var box=$('#gsr');if(!q){box.hidden=true;return}var r=[];
 S.menu.forEach(function(m){if(m.name.toLowerCase().indexOf(q)>-1)r.push(['🍰',m.name,'Меню',"menu",m.name])});
 S.clients.forEach(function(c){if(c.name.toLowerCase().indexOf(q)>-1||c.tg.toLowerCase().indexOf(q)>-1)r.push(['👤',c.name,'Клієнт','clients',c.id])});
-S.orders.forEach(function(o){if(('#'+o.id).toLowerCase().indexOf(q)>-1||('#'+oShort(o.id)).toLowerCase().indexOf(q)>-1||o.name.toLowerCase().indexOf(q)>-1)r.push(['🧾','#'+oShort(o.id)+' · '+o.name,'Замовлення · '+o.id,'orders',o.id])});
 box.innerHTML=r.length?r.slice(0,9).map(function(x,i){return '<button data-act="go" data-v="'+x[3]+'" data-id="'+esc(x[4])+'"><span>'+x[0]+'</span><span>'+esc(x[1])+'</span><small>'+x[2]+'</small></button>'}).join(''):'<div class="empty xs">Нічого не знайдено</div>';box.hidden=false}
 $('#gs').addEventListener('input',function(e){gsearch(e.target.value)});
 document.addEventListener('click',function(e){if(!e.target.closest('.gsw'))$('#gsr').hidden=true;var g=e.target.closest('[data-act=go]');if(!g)return;var v=g.dataset.v,id=g.dataset.id;$('#gsr').hidden=true;$('#gs').value='';if(v==='menu'){S.menuQ=id;S.menuCat='Усі'}if(v==='clients'){S.cliQ=''}if(location.hash==='#'+v)route();else location.hash=v;if(v==='clients')setTimeout(function(){clientDrawer(+id)},400)});
@@ -1042,14 +1045,14 @@ document.addEventListener('click',function(e){if(!e.target.closest('.gsw'))$('#g
 /* ===== Звук, тема, гарячі клавіші ===== */
 var snd={on:true,ctx:null};
 function beep(){if(!snd.on)return;try{if(!snd.ctx)snd.ctx=new (window.AudioContext||window.webkitAudioContext)();var c=snd.ctx,t=c.currentTime;[[880,0],[1175,.14]].forEach(function(n){var o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=n[0];g.gain.setValueAtTime(0,t+n[1]);g.gain.linearRampToValueAtTime(.18,t+n[1]+.02);g.gain.exponentialRampToValueAtTime(.001,t+n[1]+.35);o.connect(g);g.connect(c.destination);o.start(t+n[1]);o.stop(t+n[1]+.4)})}catch(e){}}
-function paintTools(){var s=$('#snd'),th=$('#thm');if(s){s.innerHTML=snd.on?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4zM22 9l-6 6M16 9l6 6"/></svg>';s.title=snd.on?'Звук нових замовлень: увімкнено':'Звук вимкнено'}if(th){var l=document.documentElement.dataset.theme==='light';th.innerHTML=l?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';th.title=l?'Темна тема':'Світла тема'}}
+function paintTools(){var s=$('#snd'),th=$('#thm');if(s){s.innerHTML=snd.on?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4zM22 9l-6 6M16 9l6 6"/></svg>';s.title=snd.on?'Звук нових подій: увімкнено':'Звук вимкнено'}if(th){var l=document.documentElement.dataset.theme==='light';th.innerHTML=l?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';th.title=l?'Темна тема':'Світла тема'}}
 document.addEventListener('click',function(e){if(e.target.closest('#snd')){snd.on=!snd.on;paintTools();if(snd.on)beep()}if(e.target.closest('#thm')){var r=document.documentElement;r.dataset.theme=r.dataset.theme==='light'?'dark':'light';paintTools()}});
 document.addEventListener('keydown',function(e){if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||'')&&!$('#app').hidden){e.preventDefault();$('#gs').focus()}});
 paintTools();
 
 /* ===== Живі оновлення: усе нове приходить само, без оновлення сторінки =====
-   замовлення — кожні 10 с; події (events.list), броні, клієнти (і розсилки, коли відкрита їхня вкладка) — кожні 30 с;
-   у неактивній вкладці браузера — усе раз на 30 с. Сторінка не перемальовується, поки в ній щось вводять або відкрите вікно. */
+   події (events.list: відгуки, клієнти…), клієнти (і розсилки, коли відкрита їхня вкладка) — кожні 30 с; «Огляд» — кожні 60 с, поки він відкритий;
+   у неактивній вкладці браузера — лише події раз на 30 с. Сторінка не перемальовується, поки в ній щось вводять або відкрите вікно. */
 var LIVE={tick:0,known:{},init:false,fresh:{},pending:false,busyO:false,busyR:false,off:false};
 /* ----- 03.12 дзвіночок: подія зникає, коли її опрацювали (відкрили / прийняли / підтвердили) або коли її натиснули в дзвіночку -----
    Прочитане: EVR.all (усе до цього часу) + EVR.ids {id події: коли}. Зберігається на пристрої (localStorage «ca_ev_state») і на сервері
@@ -1068,37 +1071,30 @@ function evSync(){if(!CFG.apiBase||!CFG.token)return;clearTimeout(EVR.t);EVR.t=s
   api('events.read',all?{all:true}:{ids:ids.slice(0,300)}).then(function(r){if(r&&r.read)evMerge(r.read)}).catch(function(){ids.forEach(function(k){EVR.pend[k]=1});if(all)EVR.pendAll=true})},1000)}
 function evMark(ids){var ch=false;(ids||[]).forEach(function(k){if(k&&!EVR.ids[k]){EVR.ids[k]=Date.now();EVR.pend[k]=1;ch=true}});if(ch){evSave();evSync();badge();var p=$('#evp');if(p&&!p.hidden)evPanel(true)}return ch}
 // події одного замовлення / броні / усі відгуки
-var EV_ORDER=['order','order_cancel','order_alert','gift_used','sync_error'],EV_BOOK=['booking','booking_cancel'],EV_REV=['rating','rating_comment'];
+// 05.12: події замовлень і броней в адмінці не показуємо — їх опрацьовує екран баристи
+var EV_HIDE=['order','order_cancel','order_alert','booking','booking_cancel'],EV_REV=['rating','rating_comment'];
+function evKeep(e){return !!e&&EV_HIDE.indexOf(e.type)<0}
+function evLink(e){var l=String((e&&e.link)||'');return VIEWS[l.replace('#','')]?l:'#overview'}
 function evIdsOf(types,ref){return (S.events||[]).filter(function(e){return types.indexOf(e.type)>-1&&(ref==null||String(e.ref)===String(ref))}).map(function(e){return e.id})}
-function evDoneOrder(id){if(id!=null)evMark(evIdsOf(EV_ORDER,id))}
-function evDoneBooking(id){if(id!=null)evMark(evIdsOf(EV_BOOK,id))}
 function evDoneReviews(){evMark(evIdsOf(EV_REV))}
-// опрацьовано деінде (у групі персоналу, баристою, на іншому пристрої): замовлення вже не «нове», бронь уже не «очікує»
-function evHandled(e){if(e.type==='order'||e.type==='order_alert'){var o=(S.orders||[]).filter(function(x){return String(x.id)===String(e.ref)})[0];return !!o&&o.status!=='new'}if(e.type==='booking'){var b=(S.bookings||[]).filter(function(x){return String(x.id)===String(e.ref)})[0];return !!b&&b.status!=='new'}return false}
 function evSeen(){return EVR.ids}
 // «Відгуки»: лічильник = оцінки, що прийшли після останнього відкриття вкладки (час — у localStorage цього пристрою, ключ ratingsSeenAt).
 // Поки вкладка «Відгуки» відкрита, усе нове одразу вважається переглянутим.
 function revSeenAt(){var v=0;try{v=+localStorage.getItem('ratingsSeenAt')||0}catch(e){}return v}
 function revMarkSeen(){try{localStorage.setItem('ratingsSeenAt',String(Date.now()))}catch(e){}}
 function revUnseen(){if(S.view==='reviews'&&!$('#app').hidden){revMarkSeen();return 0}var t=revSeenAt();if(!t){revMarkSeen();return 0}return (S.events||[]).filter(function(e){return (e.type==='rating'||e.type==='rating_comment')&&Date.parse(e.at)>t}).length}
-function evUnread(){var lim=Date.now()-7*864e5;return (S.events||[]).filter(function(e){var t=Date.parse(e.at);return !(t<=EVR.all)&&!(t<lim)&&!EVR.ids[e.id]&&!evHandled(e)}).sort(function(a,b){return a.at<b.at?1:a.at>b.at?-1:0})}
+function evUnread(){var lim=Date.now()-7*864e5;return (S.events||[]).filter(function(e){var t=Date.parse(e.at);return !(t<=EVR.all)&&!(t<lim)&&!EVR.ids[e.id]}).sort(function(a,b){return a.at<b.at?1:a.at>b.at?-1:0})}
 function evMarkAll(){EVR.all=Date.now();EVR.ids={};EVR.pend={};EVR.pendAll=true;try{localStorage.setItem('ca_ev_read',String(EVR.all));localStorage.setItem('ca_ev_seen','{}')}catch(e){}evSave();evSync();badge();if(!$('#evp').hidden)evPanel(true)}
 function evMarkOne(id){evMark([id])}
-// клік по події: відкрити її замовлення / бронь / відгуки, подія зникає
-function evOpen(ev){if(!ev)return;evMark([ev.id]);var same=function(v){return location.hash==='#'+v};
-  if(EV_BOOK.indexOf(ev.type)>-1){evDoneBooking(ev.ref);var b=(S.bookings||[]).filter(function(x){return String(x.id)===String(ev.ref)})[0];if(b){S.bkSel=b.id;if(typeof b.day==='number')S.bookDay=b.day}
-    if(same('bookings'))render(true);else location.hash='#bookings';setTimeout(function(){var x=$('#bkd');if(x)x.scrollIntoView({behavior:'smooth',block:'nearest'})},350);return}
-  if(EV_ORDER.indexOf(ev.type)>-1){evDoneOrder(ev.ref);S.ordF='all';S.orders.forEach(function(o){if(String(o.id)===String(ev.ref))o.fresh=true});
-    if(same('orders'))render(true);else location.hash='#orders';setTimeout(function(){var x=document.querySelector('.oc[data-oid="'+String(ev.ref).replace(/"/g,'')+'"]');if(x)x.scrollIntoView({behavior:'smooth',block:'center'})},350);return}
-  if(EV_REV.indexOf(ev.type)>-1){evDoneReviews();if(!same('reviews'))location.hash='#reviews';return}
-  var l=ev.link||'#overview';if(location.hash!==l)location.hash=l}
+// клік по події: відкрити її розділ (відгуки, клієнти…), подія зникає
+function evOpen(ev){if(!ev)return;evMark([ev.id]);if(EV_REV.indexOf(ev.type)>-1){evDoneReviews();if(location.hash!=='#reviews')location.hash='#reviews';return}var l=evLink(ev);if(location.hash!==l)location.hash=l}
 function evTime(at){var d=new Date(at);if(isNaN(d))return '';var t=pad(d.getHours())+':'+pad(d.getMinutes());return d.toDateString()===new Date().toDateString()?t:pad(d.getDate())+'.'+pad(d.getMonth()+1)+' '+t}
 function isFresh(k){return (LIVE.fresh[k]||0)>Date.now()}
-function markFresh(e){var k={order:'o:',booking:'b:',booking_cancel:'b:',client:'c:',gift:'c:',welcome:'c:',marketing:'c:',admin_msg:'c:',rating:'r:',rating_comment:'r:'}[e.type];if(k&&e.ref)LIVE.fresh[k+e.ref]=Date.now()+120000;if(e.type==='order')S.orders.forEach(function(o){if(String(o.id)===String(e.ref))o.fresh=true})}
+function markFresh(e){var k={client:'c:',gift:'c:',welcome:'c:',marketing:'c:',admin_msg:'c:',rating:'r:',rating_comment:'r:'}[e.type];if(k&&e.ref)LIVE.fresh[k+e.ref]=Date.now()+120000}
 // перший список подій після входу: нічого не озвучуємо; при найпершому вході все старе вважаємо прочитаним
-function evLoad(r){if(!r||!Array.isArray(r.events))return;evMerge(r.read);if(!EVR.all&&!Object.keys(EVR.ids).length&&!(r.read&&(r.read.all||(r.read.ids||[]).length))){EVR.all=Date.now();evSave()}
+function evLoad(r){if(!r||!Array.isArray(r.events))return;r=Object.assign({},r,{events:r.events.filter(evKeep)});evMerge(r.read);if(!EVR.all&&!Object.keys(EVR.ids).length&&!(r.read&&(r.read.all||(r.read.ids||[]).length))){EVR.all=Date.now();evSave()}
   LIVE.known={};r.events.forEach(function(e){LIVE.known[e.id]=1});S.events=r.events.slice();S.reviews=r.reviews||[];S.revAvg=r.avg;LIVE.init=true}
-function evIngest(r){if(!r||!Array.isArray(r.events))return false;var nw=[],ids={},rch=evMerge(r.read);
+function evIngest(r){if(!r||!Array.isArray(r.events))return false;r=Object.assign({},r,{events:r.events.filter(evKeep)});var nw=[],ids={},rch=evMerge(r.read);
   r.events.forEach(function(e){ids[e.id]=1;if(!LIVE.known[e.id]){LIVE.known[e.id]=1;nw.push(e)}});
   // свої «нове замовлення», яких сервер ще не встиг віддати, лишаються в списку
   S.events=r.events.concat((S.events||[]).filter(function(e){return e.local&&!ids[e.id]})).sort(function(a,b){return a.at<b.at?1:a.at>b.at?-1:0});
@@ -1110,37 +1106,28 @@ function announce(list){var L=list.filter(function(e){var t=Date.parse(e.at);ret
 function netBar(off){LIVE.off=off;var b=$('#netbar');if(off&&!b){b=document.createElement('div');b.id='netbar';b.setAttribute('role','status');b.textContent='Немає з’єднання з сервером · пробуємо ще раз…';document.body.appendChild(b)}else if(!off&&b)b.remove()}
 function isNet(e){var m=String(e&&e.message||'');return !e||e instanceof TypeError||/^HTTP (404|408|429|5\d\d)$/.test(m)||/fetch|network|load failed/i.test(m)}
 // не збиваємо введення: поки фокус у полі, відкрите вікно, пошук чи перетягування — оновимо пізніше
-function liveSafe(){var a=document.activeElement;if(!$('#ov').hidden)return false;if(!$('#gsr').hidden)return false;if(document.querySelector('.dragging'))return false;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&(a.closest('#view')||a.closest('#md')))return false;return true}
+function liveSafe(){var a=document.activeElement;if(!$('#ov').hidden)return false;if(!$('#gsr').hidden)return false;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&(a.closest('#view')||a.closest('#md')))return false;return true}
 function liveRender(views){badge();if(views&&views.indexOf(S.view)<0)return;if(!liveSafe()){LIVE.pending=true;return}LIVE.pending=false;var y=window.scrollY,v=$('#view'),f=VIEWS[S.view]||vOverview;Promise.resolve(f()).then(function(h){if(v.innerHTML!==h)v.innerHTML=h;window.scrollTo(0,y);nav();if(!$('#evp').hidden)evPanel(true)}).catch(function(){})}
-function strip(a){return JSON.stringify((a||[]).map(function(o){var c={},k;for(k in o)if(k!=='fresh')c[k]=o[k];return c}))}
-function pollOrders(){if(LIVE.busyO)return Promise.resolve();LIVE.busyO=true;return api('orders.list').then(function(r){netBar(false);if(!Array.isArray(r))return;var old={},nw=[];S.orders.forEach(function(o){old[o.id]=o});
-    r.forEach(function(o){var p=old[o.id];if(p)o.fresh=p.fresh;else if(LIVE.init)nw.push(o)});var ch=strip(r)!==strip(S.orders);S.orders=r;
-    var evs=nw.filter(function(o){return !LIVE.known['order:'+o.id]}).map(function(o){LIVE.known['order:'+o.id]=1;return {id:'order:'+o.id,type:'order',quiet:!!o.pre,at:o.at||new Date().toISOString(),title:(o.pre?'📅 Передзамовлення №':'🔔 Нове замовлення №')+o.id,text:[o.pre?'на '+preWord(o):'',o.name,o.total!=null?money(o.total):''].filter(Boolean).join(' · '),link:'#orders',ref:String(o.id),local:true}});
-    if(evs.length){S.events=evs.concat(S.events||[]);announce(evs)}
-    if(ch||evs.length)liveRender(['orders','overview']);else badge()}).catch(function(e){if(isNet(e))netBar(true)}).then(function(){LIVE.busyO=false})}
-function pollRest(){if(LIVE.busyR)return Promise.resolve();LIVE.busyR=true;var calls=[api('events.list'),api('bookings.list'),api('clients.list')];if(S.view==='posts')calls.push(api('posts.list'));
+function pollRest(){if(LIVE.busyR)return Promise.resolve();LIVE.busyR=true;var calls=[api('events.list'),api('clients.list')];if(S.view==='posts')calls.push(api('posts.list'));
   return Promise.all(calls.map(function(p){return p.then(function(v){return {ok:true,v:v}},function(e){return {ok:false,e:e}})})).then(function(R){
     if(R.every(function(x){return !x.ok&&isNet(x.e)})){netBar(true);return}netBar(false);var views=[];
-    if(R[0].ok&&R[0].v&&Array.isArray(R[0].v.events)){if(!LIVE.init){evLoad(R[0].v);views.push('reviews')}else if(evIngest(R[0].v))views.push('reviews','bookings','clients','orders','overview')}
-    if(R[1].ok&&Array.isArray(R[1].v)&&JSON.stringify(R[1].v)!==JSON.stringify(S.bookings)){S.bookings=R[1].v;views.push('bookings','overview')}
-    if(R[2].ok&&Array.isArray(R[2].v)&&JSON.stringify(R[2].v)!==JSON.stringify(S.clients)){S.clients=R[2].v;views.push('clients','overview')}
-    if(R[3]&&R[3].ok&&Array.isArray(R[3].v)&&JSON.stringify(R[3].v)!==JSON.stringify(S.posts)){S.posts=R[3].v;views.push('posts')}
+    if(R[0].ok&&R[0].v&&Array.isArray(R[0].v.events)){if(!LIVE.init){evLoad(R[0].v);views.push('reviews','overview')}else if(evIngest(R[0].v))views.push('reviews','clients','overview')}
+    if(R[1].ok&&Array.isArray(R[1].v)&&JSON.stringify(R[1].v)!==JSON.stringify(S.clients)){S.clients=R[1].v;views.push('clients')}
+    if(R[2]&&R[2].ok&&Array.isArray(R[2].v)&&JSON.stringify(R[2].v)!==JSON.stringify(S.posts)){S.posts=R[2].v;views.push('posts')}
     liveRender(views)}).then(function(){LIVE.busyR=false},function(){LIVE.busyR=false})}
-function liveTick(){setTimeout(liveTick,10000);if($('#app').hidden||!CFG.apiBase||!CFG.token)return;LIVE.tick++;var slow=LIVE.tick%3===0;
-  if(document.hidden){if(slow){pollOrders();pollRest()}return}
-  pollOrders();if(slow||!LIVE.init)pollRest();if(LIVE.pending)liveRender([S.view])}
+function liveTick(){setTimeout(liveTick,10000);if($('#app').hidden||!CFG.apiBase||!CFG.token)return;LIVE.tick++;var slow=LIVE.tick%3===0,minute=LIVE.tick%6===0;
+  if(document.hidden){if(slow)pollRest();return}
+  if(slow||!LIVE.init)pollRest();if(minute&&S.view==='overview')liveRender(['overview']);else if(LIVE.pending)liveRender([S.view])}
 setTimeout(liveTick,10000);
-document.addEventListener('visibilitychange',function(){if(!document.hidden&&!$('#app').hidden&&CFG.apiBase&&CFG.token){pollOrders();pollRest()}});
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&!$('#app').hidden&&CFG.apiBase&&CFG.token){pollRest();if(S.view==='overview')liveRender(['overview'])}});
 document.addEventListener('focusout',function(){setTimeout(function(){if(LIVE.pending)liveRender([S.view])},400)});
 /* ----- дзвіночок: останні події ----- */
 function evPanel(open){var p=$('#evp');if(!p)return;if(open===undefined)open=p.hidden;p.hidden=!open;$('#bellb').setAttribute('aria-expanded',open?'true':'false');if(!open)return;
   var U=evUnread(),L=U.slice(0,30),un=U.length;
-  p.innerHTML='<div class="evh"><b>Події'+(un?' · '+un+' нових':'')+'</b>'+(un?'<button class="chip" type="button" data-evact="read">Позначити все прочитаним</button>':'<span class="xs muted">усе опрацьовано ✓</span>')+'</div>'+(L.length?L.map(function(e){return '<a class="evi un" href="'+esc(e.link||'#overview')+'" data-ev="'+esc(e.id)+'"'+(e.type==='rating_low'?' style="border-left:3px solid var(--bad)"':'')+'><span class="evt">'+evTime(e.at)+'</span><span><b'+(e.type==='rating_low'?' style="color:var(--bad)"':'')+'>'+esc(evT(e.title))+'</b>'+(e.text?'<small>'+esc(e.text)+'</small>':'')+'</span></a>'}).join('')+(un>30?'<div class="xs muted" style="padding:8px 10px">Показано 30 останніх із '+un+'</div>':''):'<div class="empty" style="padding:24px 10px">Нових подій немає ✓</div>')}
+  p.innerHTML='<div class="evh"><b>Події'+(un?' · '+un+' нових':'')+'</b>'+(un?'<button class="chip" type="button" data-evact="read">Позначити все прочитаним</button>':'<span class="xs muted">усе опрацьовано ✓</span>')+'</div>'+(L.length?L.map(function(e){return '<a class="evi un" href="'+esc(evLink(e))+'" data-ev="'+esc(e.id)+'"'+(e.type==='rating_low'?' style="border-left:3px solid var(--bad)"':'')+'><span class="evt">'+evTime(e.at)+'</span><span><b'+(e.type==='rating_low'?' style="color:var(--bad)"':'')+'>'+esc(evT(e.title))+'</b>'+(e.text?'<small>'+esc(e.text)+'</small>':'')+'</span></a>'}).join('')+(un>30?'<div class="xs muted" style="padding:8px 10px">Показано 30 останніх із '+un+'</div>':''):'<div class="empty" style="padding:24px 10px">Нових подій немає ✓</div>')}
 document.addEventListener('click',function(e){var t=e.target;if(t.closest('#bellb')){e.preventDefault();evPanel();return}
   if(t.closest('[data-evact="read"]')){evMarkAll();return}
   var a=t.closest('[data-ev]');if(a){e.preventDefault();var id=a.dataset.ev,ev=(S.events||[]).filter(function(x){return x.id===id})[0]||{id:id,link:a.getAttribute('href')};evPanel(false);evOpen(ev);return}
-  // відкрив картку замовлення (клік по ній, не по кнопці) → події цього замовлення опрацьовано
-  var oc=t.closest('.oc[data-oid]');if(oc&&!t.closest('button'))evDoneOrder(oc.dataset.oid);
   if(!t.closest('#evp')){var p=$('#evp');if(p&&!p.hidden)evPanel(false)}});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){var p=$('#evp');if(p&&!p.hidden)evPanel(false)}});
 /* ----- Відгуки: оцінки ⭐1–5 після замовлення ----- */
@@ -1152,7 +1139,7 @@ function vReviews(){var R=S.reviews||[],avg=S.revAvg,mx=1,d=[5,4,3,2,1].map(func
 document.addEventListener('input',function(e){var a=e.target;if(a.dataset&&a.dataset.ad!=null&&S.addons&&S.addons.list[+a.dataset.ad]){S.addons.list[+a.dataset.ad][a.dataset.k]=a.dataset.k==='price'?(+a.value||0):a.value}});
 
 /* ===== Телефон: «Ще» в нижній панелі — аркуш з рештою розділів і «Вийти» ===== */
-var NAV_MAIN=['orders','bookings','menu','reviews'];
+var NAV_MAIN=['overview','menu','clients','reviews'];
 function moreSheet(open){var x=$('#msh');if(!open){if(x)x.remove();return}if(x)return;var d=document.createElement('div');d.id='msh';d.setAttribute('role','dialog');d.setAttribute('aria-label','Інші розділи');
   d.innerHTML='<div class="shb">'+NAV.filter(function(n){return NAV_MAIN.indexOf(n[0])<0}).map(function(n){return '<a href="#'+n[0]+'" class="'+(S.view===n[0]?'on':'')+'">'+ic(n[2])+'<span>'+n[1]+'</span></a>'}).join('')+'<button type="button" data-msh="out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg><span>Вийти</span></button></div>';
   document.body.appendChild(d)}
@@ -1163,14 +1150,19 @@ window.addEventListener('hashchange',function(){moreSheet(false)});
 /* ===== Показати пароль ===== */
 $('#eye').addEventListener('click',function(){var i=$('#pw'),s=i.type==='password';i.type=s?'text':'password';this.setAttribute('aria-pressed',s?'true':'false');this.title=s?'Сховати пароль':'Показати пароль';this.innerHTML=s?EYE0:EYE1;i.focus()});
 /* ===== Вхід ===== */
-var simT=null;
-$('#lf').addEventListener('submit',function(e){e.preventDefault();var p=$('#pw').value;if(!p){$('#lerr').textContent='Введіть пароль';return}CFG.token=CFG.apiBase?p:'demo';api('login',{password:p}).then(function(r){if(!r.ok)throw 0;if(r.token)CFG.token=r.token;return loadAll()}).then(function(){$('#login').hidden=true;$('#app').hidden=false;$('#lerr').textContent='';$('#pw').value='';route();if(!CFG.apiBase&&!simT){simT=1;(function tick(){setTimeout(function(){if(!document.hidden&&!$('#app').hidden){api('orders.simulate').then(function(o){S.orders.unshift(o);toast('🔔 Нове замовлення #'+oShort(o.id)+' від '+o.name);beep();badge();if(S.view==='orders')render(true)})}tick()},120000+Math.random()*120000)})()}}).catch(function(){$('#lerr').textContent='Невірний пароль або немає зв’язку'})});
+$('#lf').addEventListener('submit',function(e){e.preventDefault();var p=$('#pw').value;if(!p){$('#lerr').textContent='Введіть пароль';return}CFG.token=CFG.apiBase?p:'demo';api('login',{password:p}).then(function(r){if(!r.ok)throw 0;if(r.token)CFG.token=r.token;return loadAll()}).then(function(){if(CFG.apiBase)tokSave(CFG.token);enterApp()}).catch(function(){$('#lerr').textContent='Невірний пароль або немає зв’язку'})});
+/* збережений вхід: токен у localStorage цього пристрою (як в екрані баристи); «Вийти» або 401/403 від сервера його стирають */
+(function(){var t=tokGet();if(!CFG.apiBase||!t){document.documentElement.classList.remove('tok');return}
+  CFG.token=t;$('#login').hidden=true;loadAll().then(enterApp).catch(function(er){if(!er||!er.auth){CFG.token='';$('#lerr').textContent='Немає зв’язку з сервером. Перевірте інтернет і оновіть сторінку або увійдіть знову.'}$('#login').hidden=false;$('#app').hidden=true}).then(function(){document.documentElement.classList.remove('tok')})})();
+function enterApp(){$('#login').hidden=true;$('#app').hidden=false;$('#lerr').textContent='';$('#pw').value='';route()}
+function tokGet(){try{return localStorage.getItem('cai_admin_token')||''}catch(e){return ''}}
+function tokSave(t){try{if(t)localStorage.setItem('cai_admin_token',t);else localStorage.removeItem('cai_admin_token')}catch(e){}}
+function authLost(){tokSave('');CFG.token='';closeModal();$('#app').hidden=true;$('#login').hidden=false;$('#lerr').textContent='Сесію завершено. Введіть пароль ще раз.'}
 if(CFG.apiBase)$('#dtag').textContent='Захищений вхід для адміністратора.';
-/* оновлення часу «хв тому» та живі дані */
-setInterval(function(){if(!$('#app').hidden&&S.view==='orders'&&$('#ov').hidden)render(true)},60000);})();
+})();
 
 
-document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('.btn,.nv,.chip,.strip .p');if(!t)return;var r=t.getBoundingClientRect(),d=Math.max(r.width,r.height)*2,s=document.createElement('span');s.className='rip';s.style.cssText='width:'+d+'px;height:'+d+'px;left:'+(e.clientX-r.left-d/2)+'px;top:'+(e.clientY-r.top-d/2)+'px';t.appendChild(s);setTimeout(function(){s.remove()},650)});
+document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('.btn,.nv,.chip');if(!t)return;var r=t.getBoundingClientRect(),d=Math.max(r.width,r.height)*2,s=document.createElement('span');s.className='rip';s.style.cssText='width:'+d+'px;height:'+d+'px;left:'+(e.clientX-r.left-d/2)+'px;top:'+(e.clientY-r.top-d/2)+'px';t.appendChild(s);setTimeout(function(){s.remove()},650)});
 window.confetti=function(){var c=['#E3A857','#C97B36','#7BC47F','#6FB1D9','#E0675A','#F3EADF'];for(var i=0;i<46;i++){var p=document.createElement('i');p.className='cfx';p.style.cssText='left:'+(10+Math.random()*80)+'vw;background:'+c[i%6]+';--dx:'+((Math.random()-.5)*300)+'px;--rt:'+(Math.random()*720)+'deg;animation-delay:'+(Math.random()*.4)+'s;border-radius:'+(i%3?'2px':'50%');document.body.appendChild(p);(function(q){setTimeout(function(){q.remove()},2400)})(p)}};
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-act="ost"][data-to="done"]');if(b)confetti()});
 

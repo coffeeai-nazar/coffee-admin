@@ -479,6 +479,11 @@ table tbody tr:hover td:first-child{box-shadow:inset 3px 0 var(--accent)}
   .asum{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px}.asum .kpi{padding:14px}.asum .kpi .v{font-size:22px}
   .aud{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+/* 09.12 онлайн-оплата */
+.paydemo{display:flex;gap:10px;align-items:flex-start;background:rgba(232,176,74,.13);border:1px solid var(--warn);color:var(--text);border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.4;margin:10px 0 0}
+.payst{display:inline-block;font-size:11.5px;font-weight:700;border-radius:99px;padding:2px 8px}
+.payst.ok{background:rgba(123,196,127,.16);color:var(--ok)}.payst.rf{background:rgba(224,103,90,.15);color:var(--bad)}
+.prow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--line);font-size:13px}
 </style>
 <div id="login">
   <form class="lg" id="lf" autocomplete="off">
@@ -549,7 +554,8 @@ function topOf(os){var m={};os.forEach(function(o){o.items.forEach(function(i){m
 function segMatch(c,seg){if(c.sub===false)return false;var has=c.last!=null&&c.last!=='';return seg==='all'||(seg==='active'&&has&&c.last<=30)||(seg==='lapsed'&&has&&c.last>=14)||(seg==='top'&&c.level==='Свій')}
 function demo(a,d){switch(a){
 case 'login':return {ok:true,token:'demo'};
-case 'stats':var sx=statsFor(d.range),rv=sx.kpi.revenue,on=sx.kpi.orders;sx.split={pos:{n:Math.round(on*.4),sum:Math.round(rv*.35)},mini:{n:on-Math.round(on*.4),sum:rv-Math.round(rv*.35)},bot:{n:0,sum:0}};sx.pay={card:{n:Math.round(on*.25),sum:Math.round(rv*.22)},cash:{n:Math.round(on*.4)-Math.round(on*.25),sum:Math.round(rv*.35)-Math.round(rv*.22)},online:{n:on-Math.round(on*.4),sum:rv-Math.round(rv*.35)}};if(d.range!=='today'){var nd=d.range==='week'?7:30;sx.days=[];for(var di=nd-1;di>=0;di--){var dd=new Date(Date.now()-di*864e5);sx.days.push({d:dd.toISOString().slice(0,10),v:Math.round(rv/nd*(.7+((di*37)%10)/16)),n:Math.round(on/nd)})}}return sx;
+case 'stats':var sx=statsFor(d.range),rv=sx.kpi.revenue,on=sx.kpi.orders;sx.split={pos:{n:Math.round(on*.4),sum:Math.round(rv*.35)},mini:{n:on-Math.round(on*.4),sum:rv-Math.round(rv*.35)},bot:{n:0,sum:0}};sx.pay={card:{n:Math.round(on*.25),sum:Math.round(rv*.22)},cash:{n:Math.round(on*.4)-Math.round(on*.25),sum:Math.round(rv*.35)-Math.round(rv*.22)},online:{n:Math.round(on*.35),sum:Math.round(rv*.36)},onsite:{n:on-Math.round(on*.4)-Math.round(on*.35),sum:rv-Math.round(rv*.35)-Math.round(rv*.36)}};
+ sx.rows=[{order_id:'COFFEE-0912-1-A7KD',date:'2026-12-09',time:'09:12',source:'Mini App',status:'видано',total:65,pay_method:'online',pay_status:'paid',pay_id:'pay_demo01',paid_at:new Date(Date.now()-36e5).toISOString(),paid_amount:65},{order_id:'COFFEE-0912-2-Q2PL',date:'2026-12-09',time:'09:40',source:'Mini App',status:'скасовано',total:140,pay_method:'online',pay_status:'refunded',pay_id:'pay_demo02',paid_at:new Date(Date.now()-18e5).toISOString(),paid_amount:140},{order_id:'COFFEE-0912-3-ZZ1M',date:'2026-12-09',time:'10:05',source:'бот',status:'видано',total:95,pay_method:'cash',pay_status:'none',pay_id:'',paid_at:'',paid_amount:''}];if(d.range!=='today'){var nd=d.range==='week'?7:30;sx.days=[];for(var di=nd-1;di>=0;di--){var dd=new Date(Date.now()-di*864e5);sx.days.push({d:dd.toISOString().slice(0,10),v:Math.round(rv/nd*(.7+((di*37)%10)/16)),n:Math.round(on/nd)})}}return sx;
 case 'menu.list':return clone(DB.menu);
 case 'menu.save':if(d.item.id){DB.menu=DB.menu.map(function(m){return m.id===d.item.id?Object.assign({},m,d.item):m})}else{d.item.id=Date.now();DB.menu.push(d.item)}return {ok:true};
 case 'menu.stop':DB.menu.forEach(function(m){if(m.id===d.id)m.stop=d.stop});return {ok:true};
@@ -749,7 +755,21 @@ document.addEventListener('toggle',function(e){var d=e.target;if(d&&d.matches&&d
 function srcPayCard(st){if(!st||!st.split||!st.pay)return '';
 function rows(L){var mx=Math.max.apply(null,L.map(function(x){return x[2]}))||1;return L.map(function(x){return '<div class="hrow"><span>'+x[0]+' <span class="xs muted">· '+x[1]+' зам.</span></span><b>'+money(x[2])+'</b><div class="bar"><i style="width:'+Math.round(x[2]/mx*100)+'%"></i></div></div>'}).join('')}
 var sp=st.split,py=st.pay,src=[['🧾 Каса',sp.pos.n,sp.pos.sum],['📱 Mini App',sp.mini.n,sp.mini.sum]];if(sp.bot&&sp.bot.n)src.push(['💬 Бот',sp.bot.n,sp.bot.sum]);
-return '<div class="card"><h3>Каса / Mini App</h3>'+rows(src)+'<h3 style="margin-top:14px">Оплата</h3>'+rows([['💳 Картка',py.card.n,py.card.sum],['💵 Готівка',py.cash.n,py.cash.sum],['🌐 Онлайн',py.online.n,py.online.sum]])+'</div>'}
+var z={n:0,sum:0},on=py.online||z,os=py.onsite||z,cd=py.card||z,cs=py.cash||z,tot=on.sum+os.sum+cd.sum+cs.sum;
+ // 09.12: онлайн = оплачено в Mini App (гроші на рахунку, не в касі); на місці = Mini App / бот, оплата при отриманні
+ var rec=(st.rows||[]).filter(function(r){return r.pay_method==='online'}).sort(function(a,b){return String(b.paid_at||b.date+b.time).localeCompare(String(a.paid_at||a.date+a.time))}).slice(0,5);
+ return '<div class="card"><div class="row" style="justify-content:space-between"><h3>Каса / Mini App</h3>'+(st.rows?'<button class="btn ghost sm" data-act="paycsv" type="button">⬇ CSV</button>':'')+'</div>'+rows(src)
+ +'<div class="row" style="justify-content:space-between;margin-top:14px"><h3>Оплата</h3>'+(on.n?'<span class="xs muted">онлайн-оплат: <b>'+on.n+'</b>'+(tot?' · '+Math.round(on.sum/tot*100)+'% виручки':'')+'</span>':'')+'</div>'
+ +rows([['💳 Онлайн у застосунку',on.n,on.sum],['💵 На місці (Mini App, бот)',os.n,os.sum],['🧾 Каса · картка',cd.n,cd.sum],['🧾 Каса · готівка',cs.n,cs.sum]].filter(function(x,i){return i<2||x[1]}))
+ +(rec.length?'<div class="xs muted" style="margin:14px 0 4px">Останні онлайн-оплати</div>'+rec.map(function(r){var t=r.paid_at?new Date(r.paid_at).toLocaleString('uk-UA',{timeZone:'Europe/Kyiv',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):(r.date+' '+r.time);
+   return '<div class="prow"><span>№ '+esc(String(r.order_id).split('-').slice(-1)[0])+' <span class="muted">· '+esc(t)+'</span></span><span class="payst '+(r.pay_status==='refunded'?'rf':'ok')+'">'+(r.pay_status==='refunded'?'↩️ повернено':'✓ оплачено')+'</span><b>'+money(r.paid_amount||r.total)+'</b></div>'}).join(''):'')+'</div>'}
+// CSV за вибраний період (стовпці оплати як у Google-таблиці «Orders»); ; як роздільник і BOM — щоб Excel відкрив українською
+var CSV_COLS=[['order_id','Замовлення'],['date','Дата'],['time','Час'],['source','Джерело'],['status','Статус'],['total','Сума'],['pay_method','pay_method'],['pay_status','pay_status'],['pay_id','pay_id'],['paid_at','paid_at'],['paid_amount','paid_amount']];
+function payCsv(){var R=(S.stats&&S.stats.rows)||[];if(!R.length){toast('За цей період замовлень немає',1);return}
+ var q=function(v){v=v==null?'':String(v);return /[;"\n\r]/.test(v)||/^[=+\-@]/.test(v)?'"'+(/^[=+\-@]/.test(v)?"'":'')+v.replace(/"/g,'""')+'"':v};
+ var txt='\ufeff'+CSV_COLS.map(function(c){return c[1]}).join(';')+'\r\n'+R.map(function(r){return CSV_COLS.map(function(c){return q(r[c[0]])}).join(';')}).join('\r\n');
+ var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/csv;charset=utf-8'}));a.download='coffee-orders-'+S.range+'-'+new Date().toISOString().slice(0,10)+'.csv';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);toast('CSV: '+R.length+' рядк.')}
+document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-act="paycsv"]');if(t)payCsv()});
 function daysCard(st){if(!st||S.range==='today'||!Array.isArray(st.days)||!st.days.length)return '';var mx=Math.max.apply(null,st.days.map(function(d){return d.v}))||1,td=kyivNowA().date,few=st.days.length<=7,W=['нд','пн','вт','ср','чт','пт','сб'];
 return '<div class="card" style="margin-top:16px"><div class="row" style="justify-content:space-between"><h3>Виручка за днями, грн</h3><span class="xs muted">'+st.days.reduce(function(a,d){return a+d.n},0)+' замовлень</span></div><div class="bars">'+st.days.map(function(d){return '<div class="b'+(d.d===td?' cur':'')+'" title="'+d.d.slice(8,10)+'.'+d.d.slice(5,7)+' · '+d.n+' зам."><i data-v="'+d.v+'" style="height:'+Math.max(2,Math.round(d.v/mx*100))+'%"></i><small>'+(few?W[new Date(d.d+'T12:00:00').getDay()]+' '+d.d.slice(8,10):d.d.slice(8,10))+'</small></div>'}).join('')+'</div></div>'}
 function growthStatsCard(){var st=S.growth&&S.growth.stats,on=S.growth&&S.growth.growth&&S.growth.growth.winback&&S.growth.growth.winback.on,w=st&&st.winback30;
@@ -895,7 +915,7 @@ return '<div class="top"><div><h1>Налаштування</h1><div class="sub">
 +'<div class="card scard">'+sHead('🔐','Підключення, вхід і бонуси','Telegram-група персоналу, вхід в адмінку, бонуси')+'<div class="sgrp"><div class="sgt">Підключення</div><div class="line"><div><b>Група персоналу в Telegram</b><span>ID: '+esc(c.chat)+'</span></div><span class="badge ok">Підключено</span></div></div>'
 +'<div class="sgrp"><div class="sgt">Вхід в адмінку</div><div class="line"><div><b>Пароль адміністратора</b><span>Задається на сервері. Вхід запам’ятовується на цьому пристрої; «Вийти» в меню забуває його. Після 5 невдалих спроб вхід блокується на 15 хв.</span></div><span class="badge ok">Захищено</span></div></div>'
 +'<div class="sgrp"><div class="sgt">Бонуси та подарунки</div><div class="line"><div><b>Бали, нагороди, штампи, день народження</b><span>Правила лояльності налаштовуються на окремій вкладці</span></div><a class="btn ghost sm" href="#loyalty">Лояльність →</a></div></div></div>'
-+'</div></div>'+baristaCard()+appCard()+'</div>'}
++'</div></div>'+baristaCard()+payCard()+appCard()+'</div>'}
 
 /* ===== 04.12 Екран баристи: PIN, посилання, автопідтвердження броней (Admin API barista.get / barista.save) ===== */
 var BAR_URL='https://coffeeai-nazar.github.io/coffee-barista/';
@@ -911,8 +931,20 @@ function baristaCard(){var B=S.bar,h=sHead('🧑‍🍳','Екран барис�
  +'</div><div><div class="sgrp"><div class="sgt">Бронювання</div><div class="line"><div><b>Автопідтвердження</b><span>Бронь підтверджується сама, якщо на цю годину є вільний столик і компанія не більша за ліміт</span></div>'+tgl(E.auto,'baauto')+'</div>'
  +'<div class="two"><div class="fld"><label>Максимум броней на годину</label><input class="in" type="number" min="1" max="50" data-ba="perHour" value="'+esc(E.perHour)+'"></div><div class="fld"><label>Максимум гостей для автопідтвердження</label><input class="in" type="number" min="1" max="100" data-ba="maxGuests" value="'+esc(E.maxGuests)+'"></div></div>'
  +'<button class="btn" data-act="basave" type="button">Зберегти бронювання</button></div></div></div></div>'}
+/* 09.12: онлайн-оплата. Ключі банку зберігаються лише в .env сервера n8n; тут — тільки «увімкнено» і «який сервіс» */
+var PAY_PROV=[['demo','Демо (гроші не списуються)'],['plata','monobank (plata by mono)'],['liqpay','LiqPay (ПриватБанк)']];
+function payCard(){var B=S.bar,h=sHead('💳','Онлайн-оплата','Гість платить карткою, Apple Pay або Google Pay прямо в Mini App');
+ if(!B)return '';var P=B.pay||{enabled:false,provider:'demo',ready:{demo:true},ttl:15},rd=P.ready||{},on=!!P.enabled,pv=P.provider||'demo';
+ return '<div class="card scard">'+h+'<div class="sgrp"><div class="line"><div><b>Приймати онлайн-оплату</b><span>'+(on?'У кошику Mini App є вибір «💳 Онлайн» / «На місці»':'Вимкнено: усі замовлення оплачуються на місці, як раніше')+'</span></div>'+tgl(on,'bapay')+'</div>'
+ +'<div class="fld" style="margin-top:12px"><label>Платіжний сервіс</label><select class="in" id="bapprov">'+PAY_PROV.map(function(o){return '<option value="'+o[0]+'"'+(pv===o[0]?' selected':'')+'>'+esc(o[1])+(o[0]!=='demo'&&!rd[o[0]]?' · ключі не додано':'')+'</option>'}).join('')+'</select>'
+ +(pv!=='demo'&&!rd[pv]?'<span class="xs" style="color:var(--bad)">Ключі цього сервісу ще не додано на сервер — оплата не запрацює. Ключі додає розробник у налаштуваннях сервера, не тут.</span>':'')+'</div>'
+ +(pv==='demo'?'<div class="paydemo"><span>⚠️</span><span><b>Демо-режим: гроші не списуються.</b> Працюють лише тестові картки — для перевірки. Перед запуском для гостей підключіть monobank або LiqPay.</span></div>':'')
+ +'<div class="xs muted" style="margin-top:10px">⏱ Неоплачені замовлення скасовуються за '+(P.ttl||15)+' хвилин. Подарунки й бонуси тоді повертаються гостю.</div>'
+ +'<div class="xs muted" style="margin-top:4px">↩️ Якщо бариста відхилить оплачене замовлення, оплату буде повернено автоматично, а вам прийде повідомлення.</div></div></div>'}
+document.addEventListener('change',function(e){var t=e.target;if(!t||t.id!=='bapprov'||!S.bar)return;var v=t.value,nm=(PAY_PROV.filter(function(o){return o[0]===v})[0]||[])[1]||v;
+ barSave({payProvider:v},function(r){return 'Платіжний сервіс: '+nm},t)});
 function barSave(p,ok,btn){if(btn)btn.disabled=true;var done=function(r){S.bar=r;S.barEdit=null;toast(ok(r));render(true)};
- if(!CFG.apiBase){var B=S.bar;if(p.newPin!==undefined)B.pin=p.newPin;['auto','perHour','maxGuests','staffGroup'].forEach(function(k){if(p[k]!==undefined)B[k]=p[k]});done(Object.assign({},B,{logout:p.newPin!==undefined}));return}
+ if(!CFG.apiBase){var B=S.bar;if(p.newPin!==undefined)B.pin=p.newPin;['auto','perHour','maxGuests','staffGroup'].forEach(function(k){if(p[k]!==undefined)B[k]=p[k]});B.pay=B.pay||{enabled:false,provider:'demo',ready:{demo:true,plata:false,liqpay:false},ttl:15};if(p.payEnabled!==undefined)B.pay.enabled=p.payEnabled;if(p.payProvider!==undefined)B.pay.provider=p.payProvider;done(Object.assign({},B,{logout:p.newPin!==undefined}));return}
  api('barista.save',p).then(function(r){if(!r||r.ok===false)throw new Error((r&&r.error)||'');done(r)}).catch(function(x){if(btn)btn.disabled=false;toast(x&&x.message?x.message:'Не вдалося зберегти',1)})}
 document.addEventListener('input',function(e){var t=e.target;if(!S.bar||!S.barEdit)return;if(t.id==='bapin')S.barEdit.pin=t.value.replace(/\D/g,'').slice(0,6);else if(t.dataset&&t.dataset.ba)S.barEdit[t.dataset.ba]=t.value});
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-act^="ba"]');if(!t)return;var a=t.dataset.act;
@@ -921,6 +953,7 @@ document.addEventListener('click',function(e){var t=e.target.closest&&e.target.c
  if(a==='baeye'){E.show=!E.show;render(true);return}
  if(a==='bacopy'){var u=(S.bar.url||BAR_URL);try{navigator.clipboard.writeText(u).then(function(){toast('Посилання скопійовано')},function(){var i=$('#baurl');i.select();toast('Виділено: скопіюйте вручну')})}catch(x){toast(u)}return}
  if(a==='baauto'){E.auto=!E.auto;render(true);return}
+ if(a==='bapay'){var pon=!(S.bar.pay&&S.bar.pay.enabled);barSave({payEnabled:pon},function(r){return r.pay&&r.pay.enabled?'Онлайн-оплату увімкнено'+(r.pay.provider==='demo'?' (демо: гроші не списуються)':''):'Онлайн-оплату вимкнено: усі замовлення — оплата на місці'},t);return}
  if(a==='bagroup'){var on=!S.bar.staffGroup;barSave({staffGroup:on},function(r){return r.staffGroup?'Замовлення й броні дублюватимуться в Telegram-групу':'Telegram-групу вимкнено: сповіщення лише на екрані баристи'},t);return}
  if(a==='bapin'){var pin=String(E.pin||'').trim();if(!/^\d{4,6}$/.test(pin)){toast('PIN — від 4 до 6 цифр',1);return}if(pin===String(S.bar.pin)){toast('Це той самий PIN');return}
   barSave({newPin:pin},function(r){return r.logout?'PIN змінено. Усі екрани баристи вийшли — увійдіть новим PIN':'Збережено'},t);return}

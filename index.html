@@ -643,7 +643,7 @@ function evT(s){return String(s==null?'':s).replace(/(№|#)(COFFEE-[0-9A-Za-z-]
 /* шапка картки налаштувань (іконка, назва, опис, справа — перемикач/кнопка) і підрозділ з дрібним заголовком; лише оформлення */
 function sHead(ico,t,d,right){return '<div class="shd"><div class="sht"><h3><span class="sic">'+ico+'</span><span>'+t+'</span></h3>'+(d?'<p>'+d+'</p>':'')+'</div>'+(right||'')+'</div>'}
 function sGrp(t,body){return '<div class="sgrp">'+(t?'<div class="sgt">'+t+'</div>':'')+body+'</div>'}
-function growDef(){return {rating:{delay:5},google:{on:false,link:'',min:5,text_uk:'Дякуємо! Нам буде дуже приємно, якщо залишите відгук.',text_en:'Thank you! We would really appreciate a review.'},
+function growDef(){return {rating:{delay:5,notify:'signal'},owner:{on:true},google:{on:false,link:'',min:5,repeatDays:14,text_uk:'Дякуємо! Нам буде дуже приємно, якщо залишите відгук.',text_en:'Thank you! We would really appreciate a review.'},
   winback:{on:false,days:30,gift:{type:'pct',pct:15,maxValue:100,cats:['Кава'],itemMax:90},validDays:7,perDay:20,repeatDays:30,quietFrom:21,quietTo:10,text_uk:'{name}, давно вас не бачили — ми сумуємо! ☕ Тримайте подарунок: {gift} на наступне замовлення. Діє до {until}, застосовується в кошику.',text_en:'{name}, we haven\'t seen you for a while — we miss you! ☕ Here is a gift: {gift} on your next order. Valid until {until}, apply it in the cart.'},
   weekly:{on:false,dow:1,time:'09:00'}}}
 function grEdit(){if(!S.grEdit)S.grEdit=clone((S.growth&&S.growth.growth)||growDef());return S.grEdit}
@@ -686,12 +686,13 @@ function vAuto(){var E=auEd(),B=auBase(),G=grEdit(),GS=(S.growth&&S.growth.growt
     :'<label class="xs muted">Безкоштовна позиція — найдорожча з вибраних категорій</label><div class="chips" style="margin:6px 0 12px">'+allCats().map(function(c){return '<button type="button" class="chip'+(W.gift.cats.indexOf(c)>-1?' on':'')+'" data-act="grcat" data-id="'+esc(c)+'">'+esc(c)+'</button>'}).join('')+'</div>'+num('winback.gift.itemMax','Безкоштовно до, ₴',1,10000);
   var lowN=(S.reviews||[]).filter(function(r){return +r.rating>=1&&+r.rating<=3}).length,bdN=(S.clients||[]).filter(function(c){return c.bd}).length;
   // підсумок — лише збережені (чинні) налаштування
-  var onL=[B.rem,GS.winback.on,B.bd,GS.google.on,B.rep,GS.weekly.on,staff===true],act=onL.filter(Boolean).length;
+  var onL=[B.rem,GS.winback.on,B.bd,GS.google.on,B.rep,GS.weekly.on,staff===true,!(GS.owner&&GS.owner.on===false)],act=onL.filter(Boolean).length;
+  var OWN=!(G.owner&&G.owner.on===false),RN=G.rating&&G.rating.notify==='quiet'?'quiet':'signal';
   var msgs=w30&&g30!=null?(+w30.sent||0)+(+g30||0):null;
   var kp=function(l,v,d){return '<div class="card kpi"><div class="l">'+l+'</div><div class="v">'+v+'</div><div class="d'+(v==='—'?'':' up')+'" style="'+(v==='—'?'color:var(--muted)':'')+'">'+d+'</div></div>'};
   var exOrder='F82';
   return '<div class="top"><div><h1>Автоматизація</h1><div class="sub">Бот працює за вас: нагадує, повертає клієнтів, просить відгуки й шле звіти</div></div><button class="btn" data-act="ausave">Зберегти</button></div>'
-  +'<div class="grid g4 asum">'+kp('Активних сценаріїв',act+' з 7',staff===null?'завантажую…':'працюють без вас')
+  +'<div class="grid g4 asum">'+kp('Активних сценаріїв',act+' з 8',staff===null?'завантажую…':'працюють без вас')
   +kp('Повідомлень за 30 днів',msgs==null?'—':msgs,msgs==null?'даних поки немає':'повернення клієнтів + відгуки Google')
   +kp('Повернулося клієнтів',w30?w30.returned:'—',w30?'з '+w30.sent+' запрошених за 30 днів':'даних поки немає')
   +kp('Дохід від автоматизацій','—','сервер поки цього не рахує')+'</div>'
@@ -718,16 +719,18 @@ function vAuto(){var E=auEd(),B=auBase(),G=grEdit(),GS=(S.growth&&S.growth.growt
     p:auBub('🎂 Скоро ваш день народження ('+ddmmIn(+E.bdBefore||0)+') — вітаємо заздалегідь! 🎉\nВаш подарунок: «'+bdName+'». Діє до '+ddmmIn((+E.bdBefore||0)+(+E.bdValid||7))+'.\nЗастосуйте його в кошику Mini App.',['🎁 Мої подарунки'])})
   +(function(){var RD=G.rating&&G.rating.delay!=null&&G.rating.delay!==''?+G.rating.delay:5;
     return auCard({k:'rating',ic:'💬',t:'Запит оцінки',d:'Після видачі бот питає гостя, як йому замовлення',on:true,sw:'',
-    w:(RD?'Через '+RD+' хв після «Видано»':'Одразу після «Видано»'),a:'Надсилає гостю «Як вам замовлення …?» з кнопками ⭐1–5, один раз на замовлення',
+    w:(RD?'Через '+RD+' хв після «Видано»':'Одразу після «Видано»'),a:'Додає в повідомлення замовлення гостя рядок «Як вам замовлення?» і кнопки 1⭐–5⭐, один раз на замовлення'+(RN==='signal'?'; плюс коротке «⭐ Оцініть замовлення», яке потім зникає':''),
     ctl:'<label class="sm" for="grRd" style="align-self:center;font-weight:600">Просити оцінку через</label><select class="in" id="grRd" data-gr="rating.delay" style="width:auto;padding:8px 10px">'+[[0,'одразу'],[3,'3 хв'],[5,'5 хв'],[10,'10 хв'],[30,'30 хв']].map(function(o){return '<option value="'+o[0]+'"'+(RD===o[0]?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select>'
-      +'<div class="xs muted" style="flex:1 1 100%;margin-top:2px">Відлік іде від натискання «Видано» на екрані баристи. Бот перевіряє кожні 2 хв, тож «одразу» означає протягом 2 хв. Якщо «Видано» не натиснули, запиту не буде. Не забудьте «Зберегти».</div>',
-    s:'За замовчуванням: 5 хв',
-    p:auBub('Як вам замовлення E6Y?',['1⭐','2⭐','3⭐','4⭐','5⭐'])})})()
+      +'<div class="xs muted" style="flex:1 1 100%;margin-top:2px">Відлік іде від натискання «Видано» на екрані баристи. Бот перевіряє кожні 2 хв, тож «одразу» означає протягом 2 хв. Якщо «Видано» не натиснули, запиту не буде. Не забудьте «Зберегти».</div>'
+      +'<label class="sm" for="grRn" style="align-self:center;font-weight:600;margin-top:8px">Сповіщення про оцінку</label><select class="in" id="grRn" data-gr="rating.notify" style="width:auto;padding:8px 10px;margin-top:8px"><option value="quiet"'+(RN==='quiet'?' selected':'')+'>Тихо (лише в повідомленні)</option><option value="signal"'+(RN==='signal'?' selected':'')+'>З сигналом</option></select>'
+      +'<div class="xs muted" style="flex:1 1 100%;margin-top:2px">Зміна вже надісланого повідомлення в Telegram не дзвенить. «З сигналом» — бот ще надсилає коротке «⭐ Оцініть замовлення 8X9», яке саме видаляється після оцінки або через 30 хв.</div>',
+    s:'За замовчуванням: 5 хв, з сигналом',
+    p:auBub('☕ Замовлення E6Y · видано\nКапучино · 85 ₴\nРазом 85 ₴ · оплата на касі\nВидано. Смачного! ●●●\nЯк вам замовлення?',['1⭐','2⭐','3⭐','4⭐','5⭐','☕ Відкрити кав\'ярню'])+(RN==='signal'?auBub('⭐ Оцініть замовлення E6Y',[]):'')})})()
   +auCard({k:'google',ic:'⭐',t:'Відгуки в Google',d:'Задоволені гості лишають відгук, невдоволені пишуть вам',on:G.google.on,sw:tgl(G.google.on,'grtog','google'),
-    w:'Гість поставив оцінку '+(+G.google.min===5?'⭐5':'⭐4 або ⭐5')+' (оцінки ⭐1–3 йдуть вам)',a:'Дякує й просить відгук у Google; про низьку оцінку одразу пише вам в особистий чат з ботом',
+    w:'Гість поставив оцінку '+(+G.google.min===5?'⭐5':'⭐4 або ⭐5')+' (оцінки ⭐1–3 йдуть вам)',a:'Під повідомленням замовлення з’являється кнопка «Залишити відгук у Google»; про низьку оцінку одразу пише вам в особистий чат з ботом',
     ctl:'<input class="in" data-gr="google.link" placeholder="Посилання на відгук: https://g.page/r/…/review" inputmode="url" value="'+esc(G.google.link)+'" style="flex:1 1 220px;min-width:0"><select class="in" data-gr="google.min" style="width:auto;padding:8px 10px"><option value="5"'+(+G.google.min===5?' selected':'')+'>після ⭐5</option><option value="4"'+(+G.google.min===4?' selected':'')+'>після ⭐4 і вище</option></select>'
       +'<div class="xs muted" style="flex:1 1 100%;margin-top:2px">'+(G.google.link?'Гість побачить кнопку «Залишити відгук у Google», що відкриває це посилання.':'<b style="color:var(--warn,#E0A458)">Посилання не вказано</b> — гість отримає лише подяку, без кнопки.')+' Де взяти: Google Карти → ваш заклад (Профіль компанії) → «Попросити відгуки» → «Копіювати посилання». Має починатися з https://</div>',
-    more:'<div class="fld"><label>Просити того самого гостя повторно</label><select class="in" data-gr="google.repeatDays" style="width:auto">'+[[0,'після кожної високої оцінки'],[7,'не частіше 1 разу на 7 днів'],[14,'не частіше 1 разу на 14 днів'],[30,'не частіше 1 разу на 30 днів']].map(function(o){var cur=G.google.repeatDays==null?30:+G.google.repeatDays;return '<option value="'+o[0]+'"'+(cur===o[0]?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select><span class="xs muted"><b>Якщо гостя вже просили, посилання не надсилається.</b> Постійний гість ставить ⭐5 часто — щоб не набридати, бот за замовчуванням просить відгук раз на 30 днів. Без посилання кнопка не показується.</span></div><div class="two">'+ta('google.text_uk','Текст подяки (UA)')+ta('google.text_en','Текст подяки (EN)')+'</div>',
+    more:'<div class="fld"><label>Просити того самого гостя повторно</label><select class="in" data-gr="google.repeatDays" style="width:auto">'+[[0,'щоразу'],[7,'не частіше 1 разу на 7 днів'],[14,'не частіше 1 разу на 14 днів'],[30,'не частіше 1 разу на 30 днів']].map(function(o){var cur=G.google.repeatDays==null?14:+G.google.repeatDays;return '<option value="'+o[0]+'"'+(cur===o[0]?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select><span class="xs muted"><b>Один акаунт Google може залишити лише один відгук. Частіше 14 днів просити не радимо.</b> Якщо гостя вже просили, гість отримає лише подяку, без кнопки. Без посилання кнопка не показується.</span></div><div class="two">'+ta('google.text_uk','Текст подяки (UA)')+ta('google.text_en','Текст подяки (EN)')+'</div>',
     s:'За 30 днів: запропоновано відгук '+(g30==null?'—':g30)+' раз · низьких оцінок (⭐1–3) за 14 днів: '+lowN+(G.google.link?'':' · <span class="badge warn">немає посилання</span>'),
     p:auBub(G.google.text_uk||'',G.google.link?['Залишити відгук у Google']:[])+(G.google.link?'':'<div class="xs muted" style="margin-top:6px">Кнопка з’явиться, коли вкажете посилання.</div>')})
   +'</div><h3 class="ash">🧾 Для власника</h3><div class="grid g2 agrid">'
@@ -743,6 +746,11 @@ function vAuto(){var E=auEd(),B=auBase(),G=grEdit(),GS=(S.growth&&S.growth.growt
     ctl:inl('Нагадати через','<b>10 хв</b>')+'<span class="xs muted">Перемикач зберігається одразу.</span>',
     s:'За 30 днів: —',pn:'Так це приходить вам в особистий чат з ботом:',
     p:auBub('⏰ <b>Замовлення №'+exOrder+' не прийняте вже 10 хв</b> (оформлене о 12:40).\n2×Капучино, 1×Круасан мигдальний\nСума: 255 грн.\nПеревірте екран баристи.',[],true)})
+  +auCard({k:'owner',ic:'🔔',t:'Повідомляти власнику про кожне замовлення',d:'Замовлення видно на екрані баристи. Це лише копія в Telegram',on:OWN,sw:tgl(OWN,'grtog','owner'),
+    w:'Нове замовлення з Mini App (і передзамовлення)',a:OWN?'Пише вам «🆕 …», а після видачі змінює це ж повідомлення на «✅ … видано …»':'Не пише вам про окремі замовлення',
+    ctl:'<span class="xs muted">Незалежно від цього перемикача приходять: звіт о 21:30, збої, низькі оцінки, зв’язок екрана баристи, відгуки. Не забудьте «Зберегти».</span>',
+    s:'За замовчуванням: увімкнено',pn:'Так це приходить вам в особистий чат з ботом:',
+    p:auBub('🆕 <b>'+exOrder+'</b> · 12:40\nКапучино, Круасан мигдальний\n140 ₴ · оплата на касі',[],true)})
   +'</div><div class="card atest"><div class="row" style="justify-content:space-between;gap:14px;flex-wrap:wrap"><div><h3 style="margin:0 0 2px">👀 Надіслати собі приклад</h3><span class="muted sm">Надішле вам у Telegram приклад повідомлення українською й англійською — з налаштуваннями, що зараз на екрані</span></div><div class="row" style="gap:8px;flex-wrap:wrap">'
   +[['google','⭐ Відгук у Google'],['winback','💌 Повернення клієнта'],['weekly','📈 Звіт тижня']].map(function(x){return '<button type="button" class="btn ghost sm stest" data-act="grtest" data-id="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div></div></div>'
   +'<p class="xs muted" style="margin:14px 2px 0">Не забудьте натиснути «Зберегти» вгорі. Перемикач «Довго не прийняте замовлення» зберігається одразу.</p>'}
@@ -792,9 +800,9 @@ function growthPostsCard(){var st=S.growth&&S.growth.stats,a=st&&st.winback,b=st
   +'<div class="xs muted" style="margin-top:6px"><a href="#auto" style="color:var(--accent)">Налаштувати у вкладці «Автоматизація»</a></div></div>'}
 function growthRefresh(){if(!CFG.apiBase||!CFG.token||['overview','posts','auto'].indexOf(S.view)<0)return;api('growth.stats').then(function(r){if(!r||!r.stats)return;var ch=JSON.stringify(r.stats)!==JSON.stringify(S.growth&&S.growth.stats);S.growth={growth:(S.growth&&S.growth.growth)||r.growth,stats:r.stats,defaults:r.defaults};if(ch&&liveSafe())render(true)}).catch(function(){})}
 document.addEventListener('input',function(e){var t=e.target;if(!t.dataset||!t.dataset.gr)return;var p=t.dataset.gr,v=t.value;grSet(p,GR_NUM.indexOf(p)>-1?(v===''?'':Number(v)):v)});
-document.addEventListener('change',function(e){var t=e.target;if(!t.dataset||!t.dataset.gr)return;var p=t.dataset.gr;grSet(p,GR_NUM.indexOf(p)>-1?Number(t.value):t.value);if(p==='winback.gift.type'||p==='rating.delay')render(true)});
+document.addEventListener('change',function(e){var t=e.target;if(!t.dataset||!t.dataset.gr)return;var p=t.dataset.gr;grSet(p,GR_NUM.indexOf(p)>-1?Number(t.value):t.value);if(p==='winback.gift.type'||p==='rating.delay'||p==='rating.notify')render(true)});
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-act^="gr"]');if(!t)return;var a=t.dataset.act,id=t.dataset.id;
-  if(a==='grtog'){var G=grEdit();G[id].on=!G[id].on;render(true);return}
+  if(a==='grtog'){var G=grEdit();if(!G[id])G[id]={on:id==='owner'};G[id].on=!G[id].on;render(true);return}
   if(a==='grcat'){var c=grEdit().winback.gift.cats,i=c.indexOf(id);if(i>-1)c.splice(i,1);else c.push(id);render(true);return}
   if(a==='grsave'){if(!CFG.apiBase){S.growth={growth:clone(grEdit()),stats:S.growth&&S.growth.stats};toast('Збережено');return}t.disabled=true;api('growth.save',{growth:grEdit()}).then(function(r){if(r&&r.ok===false)throw new Error(r.error||'');S.growth={growth:r.growth,stats:r.stats};S.grEdit=null;toast('Збережено. Бот застосує налаштування одразу');render(true)}).catch(function(x){t.disabled=false;toast(x&&x.message?x.message:'Не вдалося зберегти',1)});return}
   if(a==='grtest'){if(!CFG.apiBase){toast('Без зв’язку з ботом приклад не надсилається',1);return}t.disabled=true;api('growth.test',{part:id,growth:grEdit()}).then(function(r){if(r&&r.ok===false)throw new Error(r.error||'');toast('Надіслано вам у Telegram ✓')}).catch(function(x){toast(x&&x.message?x.message:'Не вдалося надіслати приклад',1)}).then(function(){t.disabled=false});return}});
